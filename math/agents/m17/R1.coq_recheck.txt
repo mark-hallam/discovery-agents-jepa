@@ -1,0 +1,48 @@
+pythagoras
+     : forall (l : list triple) (x y : R),
+       sw l > 0 ->
+       loss l x y =
+       floor_val l +
+       sw l * ((x - swa l / sw l) * (x - swa l / sw l) + (y - swb l / sw l) * (y - swb l / sw l))
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+floor_bound
+     : forall (l : list triple) (x y : R), sw l > 0 -> floor_val l <= loss l x y
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+floor_unique
+     : forall (l : list triple) (x y : R),
+       sw l > 0 -> loss l x y = floor_val l -> x = swa l / sw l /\ y = swb l / sw l
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+phase_floor
+     : forall l1 l2 : list triple, dominated l1 l2 -> sw l1 > 0 -> floor_val l1 <= floor_val l2
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+variance_formula
+     : forall k d : R, 3 < k -> 1 + (d - k) / 2 / ((k - 1) / 2 - 1) = (d - 3) / (k - 3)
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+variance_exceeds_trace_match
+     : forall k d : R, 3 < k -> k < d -> d / k < (d - 3) / (k - 3)
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+VERDICT: PASS (compiled; MAIN theorems: pythagoras floor_bound floor_unique phase_floor variance_formula variance_exceeds_trace_match; only standard-library axioms)

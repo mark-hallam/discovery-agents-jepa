@@ -1,0 +1,8 @@
+N=2: min high-precision gap/Var over optimised points = 4.0279635e-19 (var at worst 8.69e-45)
+N=3: min high-precision gap/Var over optimised points = 4.7846196e-20 (var at worst 4.60e-53)
+N=4: min high-precision gap/Var over optimised points = 2.9387059e-16 (var at worst 1.49e-19)
+N=10: min high-precision gap/Var over optimised points = 7.6541078e-16 (var at worst 3.51e-20)
+N=100: min high-precision gap/Var over optimised points = 9.5155236e-16 (var at worst 1.29e-21)
+N=1000: min high-precision gap/Var over optimised points = 1.7899847e-15 (var at worst 3.16e-20)
+N=100000: min high-precision gap/Var over optimised points = 7.4664397e-12 (var at worst 1.26e-17)
+tests 280

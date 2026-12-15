@@ -1,0 +1,2 @@
+tests run: (a) random-W checks 756, (b) descent checks 120
+CHECK PASS

@@ -1,0 +1,31 @@
+[setting] done, tests so far 18
+[A] worst relative identity error 1.67e-15
+[A] Monte Carlo (skewed source, n=6,d=3): 10.0934 vs formula 10.1058
+[A] done, tests so far 967
+COUNTEREXAMPLE / FAIL: B min value n=9 boundary got=1.2917543111064816e-05 claim=1.5543122344752192e-15
+COUNTEREXAMPLE / FAIL: B minimiser characterisation n=9 boundary resid=7.2233557756305e-09 lam=-0.9999935412075864 rho=0.9999999999999992 p=-0.9999935450245453
+[B] done, tests so far 1993
+[C mp] done, tests so far 2569
+[C exact] done, tests so far 2586
+[C enumeration] done, tests so far 2661
+[probe] delay line, d>=2: unconstrained min loss vs noise-erasing (W e_n=0) min loss
+   n=3 d=2: unconstrained 0.87500000   erasing 1.00000000   strict gap
+   n=4 d=2: unconstrained 0.66666667   erasing 0.87500000   strict gap
+   n=4 d=3: unconstrained 0.92382955   erasing 1.00000000   strict gap
+   n=5 d=2: unconstrained 0.49336885   erasing 0.66666667   strict gap
+   n=5 d=3: unconstrained 0.73867130   erasing 0.92382955   strict gap
+   n=5 d=4: unconstrained 0.94843315   erasing 1.00000000   strict gap
+   n=6 d=2: unconstrained 0.37424762   erasing 0.49336885   strict gap
+   n=6 d=3: unconstrained 0.55917554   erasing 0.73867130   strict gap
+   n=6 d=4: unconstrained 0.75000000   erasing 0.94843315   strict gap
+   n=6 d=5: unconstrained 0.96267722   erasing 1.00000000   strict gap
+   n=7 d=2: unconstrained 0.29195204   erasing 0.37424762   strict gap
+   n=7 d=3: unconstrained 0.43745114   erasing 0.55917554   strict gap
+   n=7 d=4: unconstrained 0.58438549   erasing 0.75000000   strict gap
+   n=7 d=5: unconstrained 0.75000000   erasing 0.96267722   strict gap
+   n=7 d=6: unconstrained 0.97169706   erasing 1.00000000   strict gap
+TOTAL TESTS 2661 FAILS 2
+  FAIL ('B min value', 'n=9 boundary got=1.2917543111064816e-05 claim=1.5543122344752192e-15')
+  FAIL ('B minimiser characterisation', 'n=9 boundary resid=7.2233557756305e-09 lam=-0.9999935412075864 rho=0.9999999999999992 p=-0.9999935450245453')
+d>=2 ties (erasing encoder optimal): []
+exit 0

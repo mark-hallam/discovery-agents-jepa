@@ -1,0 +1,9 @@
+t0: tests 4, fails 0
+t1: tests 18, fails 0
+t2: tests 2940, fails 0
+t3: tests 1291, fails 0
+t4: tests 49, fails 0
+t5: tests 258, fails 0
+t6: tests 120, fails 0
+nonsymmetric B: min (best found - bound) = -7.994e-15  max = 1.177
+TOTAL tests 4680 fails 0

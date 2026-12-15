@@ -1,0 +1,22 @@
+{"result": "m13/R2", "referee": "refF",
+ "numeric_attack": {"tests_run": 13073, "counterexample_found": false, "detail": "attack.py (log attack_out.txt): moment/Kronecker formula vs explicit skewed discrete distribution with non-symmetric K; item 1 on 1500 random instances incl. ||K||=1, K=0, K=+-I, cond(Sigma)=1e8, singular/zero P, plus adversarial Nelder-Mead on each slack (min -8e-13, roundoff); item 2 with theta within 1e-3..30% of kappa(P0) on both sides, mpmath descent rays; (0,sO) at s^2 just above theta/gamma-1, ||K|| up to 1-1e-6, negative s; item 3 at 1-rho^2=theta/(1+1e-9); item 4 at/above/below 2(1-rho_1) with BFGS; explicit instance by grid and mpmath. Fixed-radius 1e-2 descents found in 14 cases all had kappa(P)<=theta, consistent with the statement."},
+ "proof": {"verdict": "correct", "first_error": "none", "gaps": ["Boundary kappa(P0)=theta not decided (statement is explicitly strict, so not an error)", "WHY IT MATTERS says 'every data distribution'; the statement correctly restricts to ||K||_op<1"], "citations_relied_on_unverified": []},
+ "coq": {"what_coq_proves_plain": "For n=d=1 with Var=s>0, corr=rho, q(p)=p^2-2p rho+1: F_B(w,p)>=0 whenever q(p)>=mu alpha/2; if q(p0)>mu alpha/2 there is an explicit delta with F_B(0,p0)<=F_B(w,p) for all w and |p-p0|<delta; if 0<=q(p)<mu alpha/2 then F_B(w,p)<0 for all small w!=0; the two branches of item 4 at p=1; (1-k)(1+p^2)<=q(p) for |rho|<=k; F_V>=lam when q(p)>=2lam and F_V<lam for small w!=0 when q(p)<2lam; and Step 2 as real arithmetic taking the matrix inequalities as hypotheses.", "covers": "core", "fidelity_issues": ["Only the scalar case n=d=1; matrix Steps 3,4,6,8,9 (kappa bound, continuity, matrix escape, item 3 witness, item 4 trace bound) are not formalised", "trap_core_matrix_level is trivial arithmetic with the substantive inequalities as hypotheses", "F_V: no neighbourhood-in-p local-minimality theorem (vic_trap is pointwise), so 'every item in full' is slightly overstated", "Item 4 is proved as two separate branches, not as a literal iff about local/global minimality"]},
+ "parts": [
+  {"part": "Item 1: F_B >= (kappa-mu alpha/2)tau and F_V >= lam d+(kappa-2lam)tau", "status": "written_proof_checked_by_referee"},
+  {"part": "Item 1: kappa(P) >= (1-||K||)(1+sigma_min(P)^2)", "status": "written_proof_checked_by_referee"},
+  {"part": "Item 2: kappa(P0)>theta implies (0,P0) local min of F_B and F_V (uniform in W)", "status": "written_proof_checked_by_referee"},
+  {"part": "Item 2: kappa(P0)<theta implies (0,P0) not a local min", "status": "written_proof_checked_by_referee"},
+  {"part": "Item 2: (0,sO) local min when s^2>theta/gamma-1, exists for all data with ||K||<1", "status": "written_proof_checked_by_referee"},
+  {"part": "Item 3: K symmetric, 1-rho^2<theta implies inf below collapsed value", "status": "written_proof_checked_by_referee"},
+  {"part": "Item 4: identity predictor, W=0 local iff global iff 2(1-rho_1)>=theta", "status": "written_proof_checked_by_referee"},
+  {"part": "Explicit instance n=d=1, rho=0.9, mu=1, alpha=4", "status": "machine_checked"}
+ ],
+ "objections": [
+  {"claim": "Near-threshold (0,P0) with kappa(P0)>theta has descent points at distance 1e-2", "test": "attack.py item 2 block (BIGRAD count 14)", "outcome": "refuted"},
+  {"claim": "Coq FORMALISED section overstates: no neighbourhood local-min theorem for F_V, and item 4 is not stated as an iff", "test": "R2.v: vic_trap has no delta; no_predictor_collapse_iff_global is a conjunction of two implications", "outcome": "confirmed"},
+  {"claim": "Coq covers no matrix-level content; trap_core_matrix_level assumes the matrix inequalities", "test": "R2.coq_recheck.txt statement of trap_core_matrix_level (hypotheses gamma(1+sig2)tau<=L, logdet<=alpha tau)", "outcome": "confirmed"}
+ ],
+ "overall": "PASS",
+ "narrowed_statement": "",
+ "one_line_reason": "No counterexample in 13073 adversarial checks, every proof step verified, Coq faithfully proves the n=d=1 case (matrix steps rest on a correct written proof)."}

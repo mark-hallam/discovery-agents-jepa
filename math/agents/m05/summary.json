@@ -1,0 +1,32 @@
+{
+  "agent": "m05",
+  "results": [
+    {
+      "id": "R1",
+      "title": "Scale error versus shape error: exact factorisation and sharp two-sided bound for population SIGReg on Gaussian embeddings, with a provable ranking reversal",
+      "claim_type": "theorem",
+      "statement_one_line": "For z ~ N(0,Sigma) in R^d: S(u) = sqrt(2pi) g(u'Sigma u) with g(v) = rho(v)(v-1)^2, rho positive and decreasing, hence sqrt(2pi) rho(lambda_max) M <= SIGReg_pop <= sqrt(2pi) rho(0) M with M = (tr Sigma/d - 1)^2 + 2 Var_spec(Sigma)/(d+2) (constants attained); so a rank-r variance-compensated collapsed encoder (r >= 14, any d) has strictly lower population LeJEPA loss than a perfect encoder rescaled by sqrt 2.",
+      "coq_main_theorems": ["g_factor", "rho_pos", "rho_antitone", "g_nonneg", "g_zero_iff", "g_upper_sharp", "g_lower", "rho_one", "slices_upper", "slices_lower", "rank_collapse_beats_rescaled"],
+      "coq_verdict": "PASS",
+      "coq_covers": "core",
+      "coq_gap": "Not in Coq: the Gaussian integral giving S(u) = sqrt(2pi) g(u'Sigma u); the sphere moments E X = tau, Var X = 2V/(d+2); the passage from the pointwise sandwich to the expectation over the sphere (Coq proves it for any finite list of slices); the participation-ratio algebra of (d); the probe-risk and L_pred = 0 computations of (e).",
+      "check_script_passes": true,
+      "closest_prior_art": "arXiv 2611.31216 (LeJEPA Features Are Not Isotropic, and Should Not Be): slice-variance 2(d-r)/(r(d+2)) and 1/d dilution for the rank-r family, plus a finite-batch expectation (Prop. B.1, not fully readable to me). Mine adds the exact factorisation, a sharp two-sided population bound for every PSD Sigma, the scale/shape and participation-ratio forms, and the reversal against a rescaled perfect encoder. Also Limits of SIGReg (NeurIPS 2026, text not accessible) and BHEP closed forms for the per-direction integral.",
+      "confidence_true": 0.95,
+      "confidence_new": 0.4
+    }
+  ],
+  "ideas_considered": 11,
+  "ideas_discarded": [
+    "Population SIGReg equals sqrt(2pi) times a Gaussian-kernel MMD^2 to N(0,1): known (Epps-Pulley/BHEP as kernel MMD).",
+    "Exact invariance group of population SIGReg over pointwise maps is O(d) (via sliced kernel 1F1(1/2; d/2; -r^2/2)): true and provable but nearly immediate, low value.",
+    "SIGReg_pop depends on the law of z only through the laws of |z| and |z - z'| (Kummer-function kernel), homometric-set analogy from crystallography: could not turn into a model-selection statement in time.",
+    "Universal scale profile: SIGReg(cz) -> sqrt(2pi)(1 - sqrt2 + 1/sqrt3) as c -> 0 and -> sqrt(2pi/3) as c -> infinity for atomless laws, threshold c* = 2.59 where a perfect Gaussian encoder loses to total collapse: true but elementary and probably inside Limits of SIGReg (162x rescaling shift).",
+    "Equal-loss encoder pairs with different probe accuracy using label-independent Gaussian noise: trivial and already the known chance-level-above-perfect example.",
+    "GL(d)-invariant whitened prediction loss tr(Sigma_z^{-1} Cov(z - z'))/(2d) is exactly affine in average linear-probe risk in a conditionally independent linear multi-view model: true, but essentially CCA / multi-view regression (Kakade-Foster) and LiDAR-style criteria, so likely known.",
+    "Whitened (affine-invariant) SIGReg as corrected criterion: this is the classical BHEP test, known.",
+    "Price equation / breeder's equation for selection on loss versus probe accuracy: analogy only, reduces to regression to the mean.",
+    "Finite-batch expected SIGReg is minimised among centred Gaussians at variance (2r-1)/(2-r), r = (1-1/N)^(2/3), below 1: true by a short computation, but V-statistic bias is known and arXiv 2611.31216 Prop. B.1 already treats finite-batch expectations.",
+    "Rank-r collapse costs O(1/r) as a standalone headline: found to be already in arXiv 2611.31216 Section 2.1; kept only as a corollary and example of the general-Sigma sandwich."
+  ]
+}

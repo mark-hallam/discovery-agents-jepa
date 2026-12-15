@@ -1,0 +1,46 @@
+{
+  "agent": "m63",
+  "results": [
+    {
+      "id": "R1",
+      "title": "Exact, distribution-free collapse threshold of linear LeJEPA with population SIGReg",
+      "claim_type": "theorem",
+      "statement_one_line": "For any centred data law with finite variance, z = W x in R^d and population SIGReg, every centred scalar law satisfies S >= S0 - c0 Var with c0 = sqrt(2 pi)(1 - 2^(-3/2)); hence complete collapse W = 0 is the unique global minimiser of (1-lam) L_pred + lam SIGReg iff lam <= d mu/(d mu + c0), and is not a local minimiser above it, with mu = 2(1 - rho_max) for the identity predictor and mu = 1 - rho_max^2 for a linear predictor.",
+      "coq_main_theorems": ["kernel_pointwise", "finite_law_collapse_bound", "collapse_threshold_assembly"],
+      "coq_verdict": "PASS",
+      "coq_covers": "core",
+      "coq_gap": "Coq proves the pointwise kernel inequality, the scalar bound S >= S0 - c0 Var + remainder for every finitely supported centred law (in kernel form), and the final threshold algebra. Not formalised: the Gaussian integrals giving the kernel form of S, extension to general laws, the average over the sphere, strictness, the Rayleigh/completing-the-square matrix bounds, and the second-order expansion showing sharpness (parts d and f).",
+      "check_script_passes": true,
+      "closest_prior_art": "Drive vs. Decay (arXiv 2610.02344): local, linearised per-mode stability at the collapsed point, including a SIGReg escape condition in a linear model; LeJEPA boundedness results; KerJEPA kernel form of SIGReg. New here: global uniqueness of collapse up to the threshold, for arbitrary centred data, with the closed-form constant c0/d.",
+      "confidence_true": 0.93,
+      "confidence_new": 0.55
+    },
+    {
+      "id": "R2",
+      "title": "SIGReg directions compete: one-sided per-direction drop rule and an explicit counterexample to its converse (Gaussian linear LeJEPA)",
+      "claim_type": "theorem and counterexample",
+      "statement_one_line": "For Gaussian views and identity predictor, removing every whitened direction with mu_j >= theta = lam c0/((1-lam) d) strictly lowers the loss (so global minimisers have rank <= #{mu_j < theta}), the marginal SIGReg drive of a new direction is strictly below c0/d once anything is embedded, and for d = n = 2, mu_1 = 0, (1-lam) mu_2/lam in [0.77, 0.81] both modes are unstable at collapse yet every global minimiser has rank one and ignores x_2.",
+      "coq_main_theorems": ["c0_k0", "SG_derivative", "SG_slope_bound", "SG_slope_strict", "curvature_bound", "slope_upper_caseB", "window_top", "window_A", "window_B", "caseA_assembly"],
+      "coq_verdict": "PASS",
+      "coq_covers": "core",
+      "coq_gap": "Coq proves the scalar real-analysis core: derivative of S_G/sqrt(2 pi), the slope bound S_G' >= -c0 (strict for s > 0), the curvature bound on [0, 0.24], and the numerical window conditions and Case A algebra of the counterexample. Not formalised: the Gaussian integral for S_G, integration of derivative bounds, averages over the sphere/circle and differentiation under them, the projector matrix algebra of part A and the eigenvalue reduction of part C.",
+      "check_script_passes": true,
+      "closest_prior_art": "Drive vs. Decay (unstable-mode count as a local upper bound on rank); ICML 2026 BHEP-surrogate dynamics paper (early features reduce the drive for later ones, convergence to isotropy). New here: exact global drop rule for the sliced Epps-Pulley functional and an explicit proved case where the unstable-mode count strictly over-counts the rank of the global optimum.",
+      "confidence_true": 0.9,
+      "confidence_new": 0.6
+    }
+  ],
+  "ideas_considered": 10,
+  "ideas_discarded": [
+    "Exact value and supremum of population SIGReg at collapse alone (S0, sup = sqrt(2 pi)(1 + 3^(-1/2))): true but too easy and likely rediscovered; S0 folded into R1",
+    "SIGReg_pop as an MMD with a sliced Gaussian (1F1) kernel: known (KerJEPA), used only as a tool",
+    "Gaussian-only local collapse threshold: too close to the linearised analysis in Drive vs. Decay; upgraded to the global distribution-free R1",
+    "Global scalar inequality for non-centred laws or an encoder bias: could not prove (the Jensen step breaks under a mean shift)",
+    "Distribution-free per-direction drop rule with the sharp constant c0: could not prove; without Gaussian independence I only get the weaker constant sqrt(2 pi) + sqrt(pi)/2",
+    "Spontaneous symmetry breaking when all directions are equally predictable: false near threshold (the quartic term is convex and symmetric, optimum is isotropic)",
+    "Closed form for the true competition threshold in d = 2 (tau = 0.3284 numerically, elliptic integrals): could not prove; reported as a numerical remark and replaced by the proved window [0.77, 0.81]",
+    "Sharp threshold for an arbitrary nonlinear predictor via conditional covariance: lower bound holds but sharpness fails for rank-one encoders",
+    "Soft compactness proof (existence of some epsilon window) for the counterexample: replaced by explicit inequalities",
+    "Truncated ([-5,5], 17-point) or finite-sample Epps-Pulley versions of the threshold: not attempted, constants change"
+  ]
+}

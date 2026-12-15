@@ -1,0 +1,10 @@
+T1 worst relative gradient error (40-digit FD): 2.1485e-24
+T2 symbolic d=2: cr residual [[0, 0], [0, 0]]  mo residual [[0, 0], [0, 0]]
+T3 done
+T4 stationary points examined: 576; rank(K) histogram {1: 135, 0: 155, 2: 133, 3: 119, 4: 34}
+  T5: optimiser did not converge (|grad|=1.27e-03), skipped
+T5 jointly-trained nonlinear stationary points examined: 3
+T6 collapse corollary: 162 stationary points examined at/above threshold, non-collapsed found: 0
+T7 done
+
+TOTAL TESTS: 4582  FAILURES: 0

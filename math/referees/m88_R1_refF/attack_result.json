@@ -1,0 +1,6 @@
+{
+ "tests": 4680,
+ "fails": [],
+ "nonsym_gap_min": -7.994e-15,
+ "nonsym_gap_max": 1.177
+}

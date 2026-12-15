@@ -1,0 +1,15 @@
+n=3 d=2 minloss unconstrained=0.875000 erasing=1.000000 gap=1.25e-01
+n=4 d=2 minloss unconstrained=0.666667 erasing=0.875000 gap=2.08e-01
+n=4 d=3 minloss unconstrained=0.923830 erasing=1.000000 gap=7.62e-02
+n=5 d=2 minloss unconstrained=0.493369 erasing=0.666667 gap=1.73e-01
+n=5 d=3 minloss unconstrained=0.738671 erasing=0.923830 gap=1.85e-01
+n=5 d=4 minloss unconstrained=0.948433 erasing=1.000000 gap=5.16e-02
+n=6 d=2 minloss unconstrained=0.374248 erasing=0.493369 gap=1.19e-01
+n=6 d=3 minloss unconstrained=0.559176 erasing=0.738671 gap=1.79e-01
+n=6 d=4 minloss unconstrained=0.750000 erasing=0.948433 gap=1.98e-01
+n=6 d=5 minloss unconstrained=0.962677 erasing=1.000000 gap=3.73e-02
+n=7 d=2 minloss unconstrained=0.291952 erasing=0.374248 gap=8.23e-02
+n=7 d=3 minloss unconstrained=0.437451 erasing=0.559176 gap=1.22e-01
+n=7 d=4 minloss unconstrained=0.584385 erasing=0.750000 gap=1.66e-01
+n=7 d=5 minloss unconstrained=0.750000 erasing=0.962677 gap=2.13e-01
+n=7 d=6 minloss unconstrained=0.971697 erasing=1.000000 gap=2.83e-02

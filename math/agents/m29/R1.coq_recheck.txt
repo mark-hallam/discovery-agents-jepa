@@ -1,0 +1,81 @@
+one_minus_cos_le
+     : forall x : R, 1 - cos x <= x * x / 2
+Axioms:
+ClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+Classical_Prop.classic : forall P : Prop, P \/ ~ P
+integrand_identity
+     : forall a b p q : R,
+       (a - p) * (a - p) + b * b - (1 - p) * (1 - p) + (1 - p) * q =
+       (1 - p) * (q - (1 - (a * a + b * b))) + p * ((1 - a) * (1 - a) + b * b)
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+psi_modulus_bound
+     : forall (l : law) (t : R),
+       is_law l -> 1 - (psi_re l t * psi_re l t + psi_im l t * psi_im l t) <= t * t * var l
+Axioms:
+ClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+Classical_Prop.classic : forall P : Prop, P \/ ~ P
+integrand_tangent
+     : forall (l : law) (t phi : R),
+       is_law l -> 0 <= phi <= 1 -> (1 - phi) * (1 - phi) - (1 - phi) * (t * t) * var l <= integrand l t phi
+Axioms:
+ClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+Classical_Prop.classic : forall P : Prop, P \/ ~ P
+sigreg_tangent_bound
+     : forall (l : law) (q : quad), is_law l -> good_quad q -> S collapsed q - cconst q * var l <= S l q
+Axioms:
+ClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+Classical_Prop.classic : forall P : Prop, P \/ ~ P
+sigreg_collapse_value
+     : forall q : quad,
+       S collapsed q =
+       fold_right
+         (fun (n : R * R * R) (acc : R) => let '(w, _, phi) := n in w * ((1 - phi) * (1 - phi)) + acc) 0 q
+Axioms:
+ClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+threshold_equiv
+     : forall lam mu c d : R,
+       0 < c -> 0 < d -> 0 <= mu -> 0 <= (1 - lam) * mu - lam * c / d <-> lam <= d * mu / (c + d * mu)
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+collapse_is_global_min
+     : forall lam mu c d V Lpred Sig S0 : R,
+       0 <= lam <= 1 ->
+       0 < c ->
+       0 < d ->
+       0 <= mu ->
+       0 <= V ->
+       mu * V <= Lpred ->
+       S0 - c / d * V <= Sig -> lam <= d * mu / (c + d * mu) -> lam * S0 <= (1 - lam) * Lpred + lam * Sig
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+VERDICT: PASS (compiled; MAIN theorems: one_minus_cos_le integrand_identity psi_modulus_bound integrand_tangent sigreg_tangent_bound sigreg_collapse_value threshold_equiv collapse_is_global_min; only standard-library axioms)

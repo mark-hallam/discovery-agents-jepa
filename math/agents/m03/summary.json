@@ -1,0 +1,30 @@
+{
+  "agent": "m03",
+  "results": [
+    {
+      "id": "R1",
+      "title": "The innovation trade-off: a shared-encoder whitened linear JEPA must keep unpredictable directions (exact loss sin^2(pi/(n+1)) on the n-tap delay line, and the exact price of erasing the noise)",
+      "claim_type": "theorem with closed form (also a counterexample to collapse-of-the-unpredictable for shared encoders)",
+      "statement_one_line": "For stationary whitened (x,x') with K=E[x'x^T], a 1-d shared-encoder linear JEPA with predictor under whitening has optimal loss 1-rho((K+K^T)/2)^2; on the n-tap delay line (n-1 future coordinates deterministic, 1 pure noise) this is sin^2(pi/(n+1)), every optimal encoder puts weight (2/(n+1))sin^2(pi/(n+1))>0 on the pure-noise coordinate, erasing it raises the optimum to sin^2(pi/n), and two separate encoders reach loss 0.",
+      "coq_main_theorems": ["path_cert", "delay_upper", "delay_lower", "delay_loss_bound", "delay_min_attained", "erase_loss_bound", "erase_strictly_worse"],
+      "coq_verdict": "PASS",
+      "coq_covers": "core",
+      "coq_gap": "Coq proves, for all n, the lower bound sin^2(pi/(n+1)) on 1-2p w^T J w+p^2 over unit w, its attainment, the erased-class lower bound sin^2(pi/n) and the strict gap. Not in Coq: evaluation of the expectation to that quadratic form, parts (A),(B) for general K (spectral theorem), exactness of the four-minimiser set, the w_n^2 formula, attainment of the erased bound, the product formula for the gap, and the two-encoder zero-loss example.",
+      "check_script_passes": true,
+      "closest_prior_art": "Linear SSL = CCA with symmetric K (Balestriero-LeCun 2022, Tian et al. 2021); TICA symmetrisation and VAMP two-lobe models for non-reversible dynamics (Wu-Noe); numerical radius of the nilpotent Jordan block = cos(pi/(n+1)) (classical). None states the shared-encoder JEPA optimum keeps a pure-noise coordinate or gives these closed forms.",
+      "confidence_true": 0.96,
+      "confidence_new": 0.5
+    }
+  ],
+  "ideas_considered": 9,
+  "ideas_discarded": [
+    "Future noise acts as an exact ridge tr(W N W^T) on the encoder without stop-gradient and is invisible to the gradient with stop-gradient: true but near-trivial (squared loss with fixed target sees only the conditional mean), likely known",
+    "Exact gap between one-mode and two-mode winner-takes-all predictor for Gaussian futures (factor 1-2/pi): known, it is Lloyd-Max quantisation",
+    "Two-mode winner-takes-all predictor gets zero loss on any two-valued embedding without using the context: true but trivial",
+    "Closed-form population SIGReg penalty for a direction carrying a fair-coin future plus Gaussian part: computable but weak, restates that SIGReg penalises non-Gaussianity",
+    "Collapse-of-the-unpredictable theorem for symmetric K under whitening: known (CCA / Ky Fan), kept only as a remark",
+    "Closed form for embedding dimension 2<=d<n on the delay line: could not find one (numerics e.g. n=4,d=2 gives 2/3, n=6,d=4 gives 3/4, no proof)",
+    "Nonlinear single-point predictor on the fair-coin delay line: becomes a combinatorial injectivity problem, no exact statement in the time available",
+    "1-d shared encoder is blind to a pure rotation (antisymmetric K gives loss 1): true, folded into part (B) rather than a separate result"
+  ]
+}

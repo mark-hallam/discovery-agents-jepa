@@ -1,0 +1,91 @@
+r k=2 d=3 lam=1.5
+ok   T2 decomposition k=2 d=3 lam=4.5  0.16822497 0.16822497
+ok   T2 floor k=2 d=3 lam=4.5
+ok   T2 floor positive k=2 d=5  L*=0.05689664
+ok   T2 decomposition k=2 d=5 lam=0  0.40892308 0.40892308
+ok   T2 floor k=2 d=5 lam=0
+ok   T2 decomposition k=2 d=5 lam=1  0.12676774 0.12676774
+ok   T2 floor k=2 d=5 lam=1
+ok   T2 decomposition k=2 d=5 lam=2.5  0.06988857 0.06988857
+ok   T2 floor k=2 d=5 lam=2.5
+ok   T2 decomposition k=2 d=5 lam=7.5  0.17400187 0.17400187
+ok   T2 floor k=2 d=5 lam=7.5
+ok   T2 floor positive k=3 d=4  L*=0.02036848
+ok   T2 decomposition k=3 d=4 lam=0  0.40892308 0.40892291
+ok   T2 floor k=3 d=4 lam=0
+ok   T2 decomposition k=3 d=4 lam=1  0.03035472 0.03035453
+ok   T2 floor k=3 d=4 lam=1
+ok   T2 decomposition k=3 d=4 lam=1.33  0.02193865 0.02193846
+ok   T2 floor k=3 d=4 lam=1.33
+ok   T2 decomposition k=3 d=4 lam=4  0.15776226 0.15776207
+ok   T2 floor k=3 d=4 lam=4
+ok   T2 floor positive k=4 d=9  L*=0.03069925
+ok   T2 decomposition k=4 d=9 lam=0  0.40892308 0.40892308
+ok   T2 floor k=4 d=9 lam=0
+ok   T2 decomposition k=4 d=9 lam=1  0.09182426 0.09182426
+ok   T2 floor k=4 d=9 lam=1
+ok   T2 decomposition k=4 d=9 lam=2.25  0.03491791 0.03491791
+ok   T2 floor k=4 d=9 lam=2.25
+ok   T2 decomposition k=4 d=9 lam=6.75  0.15527157 0.15527157
+ok   T2 floor k=4 d=9 lam=6.75
+ok   T2 floor positive k=8 d=16  L*=0.01479360
+ok   T2 decomposition k=8 d=16 lam=0  0.40892308 0.40892308
+ok   T2 floor k=8 d=16 lam=0
+ok   T2 decomposition k=8 d=16 lam=1  0.06312970 0.06312970
+ok   T2 floor k=8 d=16 lam=1
+ok   T2 decomposition k=8 d=16 lam=2  0.01587284 0.01587284
+ok   T2 floor k=8 d=16 lam=2
+ok   T2 decomposition k=8 d=16 lam=6  0.15095836 0.15095836
+ok   T2 floor k=8 d=16 lam=6
+ok   T2 floor positive k=15 d=16  L*=0.00107093
+ok   T2 decomposition k=15 d=16 lam=0  0.40892308 0.40892308
+ok   T2 floor k=15 d=16 lam=0
+ok   T2 decomposition k=15 d=16 lam=1  0.00159354 0.00159354
+ok   T2 floor k=15 d=16 lam=1
+ok   T2 decomposition k=15 d=16 lam=1.07  0.00107669 0.00107669
+ok   T2 floor k=15 d=16 lam=1.07
+ok   T2 decomposition k=15 d=16 lam=3.2  0.15241207 0.15241207
+ok   T2 floor k=15 d=16 lam=3.2
+ok   T3 decomposition, Gaussian-mixture law, k=1 d=3  MC lhs=0.25712 rhs=0.25818 tol=0.01025
+ok   T3 floor, mixture law, k=1 d=3
+ok   T3 decomposition, Gaussian-mixture law, k=2 d=5  MC lhs=0.20518 rhs=0.20338 tol=0.01236
+ok   T3 floor, mixture law, k=2 d=5
+ok   T3 decomposition, Gaussian-mixture law, k=3 d=4  MC lhs=0.16399 rhs=0.16487 tol=0.02513
+ok   T3 floor, mixture law, k=3 d=4
+ok   T3 decomposition, Gaussian-mixture law, k=4 d=9  MC lhs=0.12254 rhs=0.12131 tol=0.02454
+ok   T3 floor, mixture law, k=4 d=9
+ok   T4 best isotropic Gaussian above floor k=2 d=3  L*=0.036463 best Gaussian=0.041186 at lam=1.4736
+ok   T4 scale mixture reaches floor k=2 d=3  excess=7.95e-10 (Gaussian excess 4.72e-03), sup|cf-phi*|=1.7e-04, weight near tau=1: 0.728 vs 2^(-b)=0.707
+ok   T4 atom at tau=1 k=2 d=3
+ok   T4 best isotropic Gaussian above floor k=2 d=5  L*=0.056897 best Gaussian=0.069889 at lam=2.4997
+ok   T4 scale mixture reaches floor k=2 d=5  excess=4.75e-09 (Gaussian excess 1.30e-02), sup|cf-phi*|=3.3e-04, weight near tau=1: 0.378 vs 2^(-b)=0.354
+ok   T4 atom at tau=1 k=2 d=5
+ok   T4 best isotropic Gaussian above floor k=3 d=4  L*=0.020368 best Gaussian=0.021939 at lam=1.3331
+ok   T4 scale mixture reaches floor k=3 d=4  excess=2.07e-26 (Gaussian excess 1.57e-03), sup|cf-phi*|=1.4e-12, weight near tau=1: 0.712 vs 2^(-b)=0.707
+ok   T4 atom at tau=1 k=3 d=4
+ok   T4 best isotropic Gaussian above floor k=4 d=9  L*=0.030699 best Gaussian=0.034856 at lam=2.3072
+ok   T4 scale mixture reaches floor k=4 d=9  excess=3.26e-23 (Gaussian excess 4.16e-03), sup|cf-phi*|=3.8e-11, weight near tau=1: 0.191 vs 2^(-b)=0.177
+ok   T4 atom at tau=1 k=4 d=9
+ok   T4 best isotropic Gaussian above floor k=8 d=16  L*=0.014794 best Gaussian=0.015829 at lam=2.0403
+ok   T4 scale mixture reaches floor k=8 d=16  excess=1.60e-23 (Gaussian excess 1.04e-03), sup|cf-phi*|=1.0e-10, weight near tau=1: 0.080 vs 2^(-b)=0.062
+ok   T4 atom at tau=1 k=8 d=16
+ok   T4 best isotropic Gaussian above floor k=15 d=16  L*=0.001071 best Gaussian=0.001076 at lam=1.0683
+ok   T4 scale mixture reaches floor k=15 d=16  excess=3.44e-27 (Gaussian excess 5.49e-06), sup|cf-phi*|=1.2e-11, weight near tau=1: 0.726 vs 2^(-b)=0.707
+ok   T4 atom at tau=1 k=15 d=16
+ok   T5 atom limit k=2 d=3  0.70712 vs 0.70711
+ok   T5 atom limit k=2 d=5  0.35358 vs 0.35355
+ok   T5 atom limit k=4 d=9  0.17682 vs 0.17678
+ok   T5 atom limit k=8 d=16  0.06255 vs 0.06250
+ok   T5 atom limit k=3 d=12  0.04422 vs 0.04419
+ok   T5 E tau k=8 d=16  2.5985 vs 2.6000
+ok   T5 E tau k=10 d=12  1.2855 vs 1.2857
+ok   T5 E tau k=9 d=30  4.4956 vs 4.5000
+ok   T5 infinite second moment k=2 d=5  2(1-phi*)/s^2 = 13.31, 132.31, 1322.09 as s -> 0
+ok   T5 infinite second moment k=3 d=7  2(1-phi*)/s^2 = 7.10, 15.90, 25.09 as s -> 0
+ok   T5 infinite second moment k=3 d=4  2(1-phi*)/s^2 = 2.90, 5.16, 7.54 as s -> 0
+CHECK PASS
+./math/agents/m42/R1_check.py:25: IntegrationWarning: The algorithm does not converge.  Roundoff error is detected
+  in the extrapolation table.  It is assumed that the requested tolerance
+  cannot be achieved, and that the returned result (if full_output = 1) is 
+  the best which can be obtained.
+  return integrate.quad(f, 0, 1, limit=400, epsabs=1e-13, epsrel=1e-12)[0]

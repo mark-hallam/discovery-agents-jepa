@@ -1,0 +1,22 @@
+O1: orthogonal K, n odd (rho(S)=1, claimed min loss 0)
+   min over 200x20000 random w of (loss - claimed min): 0.0 (>=0 means no counterexample)
+   last instance: rho = 1.0000000000000007  opposite extreme eigenvalue = -0.9658684004014666  -> local-min loss 0.06709823310591223 (explains attack.py's two optimiser misses)
+O2: d = n-1 on the delay line: min loss vs loss 1 of the noise-erasing encoder
+   n=  3 d=  2: min loss 0.8750000000  (erasing encoder: 1)
+   n=  4 d=  3: min loss 0.9238295520  (erasing encoder: 1)
+   n=  5 d=  4: min loss 0.9484331539  (erasing encoder: 1)
+   n=  6 d=  5: min loss 0.9626772181  (erasing encoder: 1)
+   n=  7 d=  6: min loss 0.9716970578  (erasing encoder: 1)
+   n=  8 d=  7: min loss 0.9777821043  (erasing encoder: 1)
+   n=  9 d=  8: min loss 0.9820864497  (erasing encoder: 1)
+   n= 10 d=  9: min loss 0.9852456868  (erasing encoder: 1)
+   n= 11 d= 10: min loss 0.9876341981  (erasing encoder: 1)
+   n= 12 d= 11: min loss 0.9894845189  (erasing encoder: 1)
+   n= 20 d= 19: min loss 0.9959986462  (erasing encoder: 1)
+   n= 30 d= 29: min loss 0.9981681256  (erasing encoder: 1)
+   n= 40 d= 39: min loss 0.9989536446  (erasing encoder: 1)
+   n with no strict gap found (would falsify the Consequence at d=n-1): []
+   exact n=3,d=2 loss at u=(sqrt(3/8),1/2,sqrt(3/8)): 7/8
+O3: n=2 loss at w=(1,-1)/sqrt2, p=-1/2: 3/4  (equals 3/4, so the n=2 sentence omits two of the four minimisers of C1)
+O4: C3 bound sin^2(pi/n) attained by the padded half-sine window for n=2..11: OK
+exit 0

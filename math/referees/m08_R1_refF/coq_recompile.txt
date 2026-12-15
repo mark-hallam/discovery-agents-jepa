@@ -1,0 +1,90 @@
+mixture_decomposition
+     : forall (l : list (R * R)) (x y : R),
+       0 < sw l ->
+       obj l x y = sw l * ((x - swp l / sw l) * (x - swp l / sw l) + y * y) + (swpp l - swp l * swp l / sw l)
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+mixture_lower_bound
+     : forall (l : list (R * R)) (x y : R),
+       l <> [] -> pos_weights l -> swpp l - swp l * swp l / sw l <= obj l x y
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+mixture_equality_iff
+     : forall (l : list (R * R)) (x y : R),
+       l <> [] -> pos_weights l -> obj l x y = swpp l - swp l * swp l / sw l <-> x = swp l / sw l /\ y = 0
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+floor_nonneg
+     : forall l : list (R * R), l <> [] -> pos_weights l -> 0 <= swpp l - swp l * swp l / sw l
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+floor_pos
+     : forall (l : list (R * R)) (w1 p1 w2 p2 : R),
+       pos_weights l -> In (w1, p1) l -> In (w2, p2) l -> p1 <> p2 -> 0 < swpp l - swp l * swp l / sw l
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+two_point_floor_pos
+     : forall w1 p1 w2 p2 : R,
+       0 < w1 ->
+       0 < w2 ->
+       swpp [(w1, p1); (w2, p2)] -
+       swp [(w1, p1); (w2, p2)] * swp [(w1, p1); (w2, p2)] / sw [(w1, p1); (w2, p2)] =
+       w1 * w2 * (p1 - p2) * (p1 - p2) / (w1 + w2)
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+gaussian_case
+     : forall w p : R,
+       0 < w ->
+       swp [(w, p)] / sw [(w, p)] = p /\ swpp [(w, p)] - swp [(w, p)] * swp [(w, p)] / sw [(w, p)] = 0
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+cm_kernel
+     : forall t x : R,
+       0 < t ->
+       0 <= x ->
+       2 / (2 * t + 2 * x) - 1 / (2 * t + x) = t / ((t + x) * (2 * t + x)) /\ 0 < t / ((t + x) * (2 * t + x))
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+thorin_increment_derivative
+     : forall t x : R, 0 < t -> 0 <= x -> 1 / (t + x) - 1 / (2 * t + x) = t / ((t + x) * (2 * t + x))
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+cov_factor
+     : forall d k : R,
+       3 < k ->
+       k < d ->
+       (k / 2 + (d - k) / 2 - 3 / 2) / (k / 2 - 3 / 2) = (d - 3) / (k - 3) /\ d / k < (d - 3) / (k - 3)
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+VERDICT: PASS (compiled; MAIN theorems: mixture_decomposition mixture_lower_bound mixture_equality_iff floor_nonneg floor_pos two_point_floor_pos gaussian_case cm_kernel thorin_increment_derivative cov_factor; only standard-library axioms)
+exit 0

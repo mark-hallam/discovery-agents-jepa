@@ -1,0 +1,11 @@
+O1: d=1,a=0.5: acc 0.71814857 W 7.7827412e-5
+    d=2,a=0.6: acc 0.77337265 W 0.00010530054
+    cross-dimension order reversed?  True
+O2: Phi(1)= 0.011922914  Phi(1/sqrt3)= 0.00010249816  (2/3)delta0= 0.0078802771  tail= 1.7195969e-8
+    int_pi^inf t^2 e^{-3t^2/2} = 4.0229483e-7 <= bound 4.1585671e-7
+    max |Fcl(s^2)-F(s)| on grid: 8.61e-41
+    s-range of Fcl_incr: [ 0.141421 , 1]
+O3: min F'(s)/s^7 on (0,0.1415]: 0.104222405  (8*C = 0.1042224029 )
+O1b: d=1,a=0.5: acc 0.71814857 W 7.7827412e-5
+     d=20,a=0.95: acc 0.99882664 W 5.5897274e-6
+     same order (W<W' iff acc<acc')? False

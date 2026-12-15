@@ -1,0 +1,31 @@
+{
+  "agent": "m88",
+  "results": [
+    {
+      "id": "R1",
+      "title": "Linear JEPA with a coding-rate (or moments-only) regulariser: exact global minimisers with identity and with trained predictor (rho at cost 2(1-rho) versus |rho| at cost 1-rho^2)",
+      "claim_type": "theorem",
+      "statement_one_line": "For views with E xx^T = E x'x'^T = Sigma and whitened cross-moment R, min_W [E||Wx-Wx'||^2 - (mu/2) logdet(I+alpha W Sigma W^T)] = sum_{j<=d} phi(2(1-rho_j)) with Cov(z) spectrum (mu/(4(1-rho_j)) - 1/alpha)_+ on the top-d eigenvectors of Sigma^{-1}(C+C^T)/2; with a trained linear predictor the loss is >= sum_j phi(1-sigma_j(R)^2), attained for symmetric C on the top-|rho| modes with spectrum (mu/(2(1-rho^2)) - 1/alpha)_+; rank of Cov(z) is the number of costs below mu*alpha/2; explicit instance where PCA, identity-predictor and trained-predictor JEPA pick three orthogonal directions; at mu*alpha=2 the optimal coding rate is -(1/2) sum log(1-rho_j^2).",
+      "coq_main_theorems": ["coding_rate_mode_opt", "coding_rate_mode_inactive", "coding_rate_mode_unique", "moments_mode_opt", "predictor_mode_cost", "predictor_cost_le_identity", "predictor_selects_abs", "rearrangement_two", "critical_coupling_rate", "example_three_way"],
+      "coq_verdict": "PASS",
+      "coq_covers": "core",
+      "coq_gap": "Coq proves the scalar per-mode core (global per-mode minimum, uniqueness, inactive regime, moments-only analogue, one-mode predictor cost 1-rho^2, cost comparison, two-mode rearrangement, critical-coupling identities, example numbers). The matrix reduction (trace/Ky Fan inequality in dimension n, regression bound, singular-value contraction, equality cases) is only in the written proof.",
+      "check_script_passes": true,
+      "closest_prior_art": "MCR2/TCR and Gaussian-channel water-filling; linear SSL = CCA (Balestriero-LeCun 2022, Kakade-Foster 2007); PEIRA (arXiv 2605.17671) thresholded canonical directions for a ridge-regressor objective; Littwin et al. 2407.03475 (stop-gradient dynamics); Gaussian information bottleneck (Chechik et al. 2005). Differs by the JEPA prediction loss plus log-det objective, the identity-versus-trained-predictor contrast, the general-C lower bound, the exact rank law and the critical-coupling identity.",
+      "confidence_true": 0.9,
+      "confidence_new": 0.4
+    }
+  ],
+  "ideas_considered": 9,
+  "ideas_discarded": [
+    "Identity-predictor coding-rate optimum alone (CCA directions + water-filling): true but a direct combination of two listed prior-art items; kept only as part (A) of the stronger result",
+    "Moments-only (VICReg-style) optimum alone: known family (linear VICReg = CCA); kept only as a parallel case",
+    "Universality: any spectral regulariser (including population SIGReg on Gaussian data) selects the same top-CCA subspace: true by the same proof but I did not have time to verify the SIGReg case carefully, so not claimed",
+    "Minimax downstream-probe optimality of the CCA subspace over PCA (Eckart-Young on (I-Pi)R): essentially Kakade-Foster multi-view regression, known",
+    "Unboundedness of the loss when a perfectly predictable direction exists (rho=1): true but trivial",
+    "Closed form for the trained predictor with non-symmetric C (temporal pairs): could only prove the singular-value lower bound; no closed form for the optimal compression, could not prove",
+    "Subspace uniqueness for the trained-predictor case in general: equality-case analysis too long for the budget; proved only for the d=1 example",
+    "Few-shot (ridge) probe risk as a function of the water-filled variance profile: could explain the lab's empirical gain but too complex to prove in time",
+    "Stop-gradient / EMA variants: these are dynamics questions, not minimiser questions; outside what I could prove exactly"
+  ]
+}

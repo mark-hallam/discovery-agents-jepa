@@ -1,0 +1,71 @@
+{
+ "result": "m36/R1",
+ "referee": "refO",
+ "numeric_attack": {
+  "tests_run": 273,
+  "counterexample_found": false,
+  "detail": "attack.py, written from the statement only: direct numerical integral of S(u) from the mixture char. function vs F(a<u,m>) for d in {1,2,3,5,10}, scales 0.01-30, condition numbers to 1e6 (max err 3e-14); Nelder-Mead over (w,b) never exceeds Phi_N(a/sqrt(1-a^2)); MC accuracy; affine invariance via orthogonal relation; sphere MC vs G_d quadrature; F(1)=0.1093573761; F'(s)/s^7>=0.1042 on a 2000-point grid of (0,1]; G_d increasing for d in {1,2,3,5,20}; 200 same-d pairs ordered consistently; Taylor coefficients of F zero below order 8, s^8 coefficient (35/3888)sqrt(2pi/3); d^4 G_d/a^8 -> 1.367919 (d to 1e5). 0 failures."
+ },
+ "proof": {
+  "verdict": "correct_with_minor_gaps",
+  "first_error": "none",
+  "gaps": [
+   "(A) implicitly assumes finite second moments (needed for Cov to exist); not stated in the statement",
+   "Step 4 expands |psi - e^{-t^2/2}|^2 and integrates term by term without stating integrability (trivially fine: all terms are Gaussian-dominated)"
+  ],
+  "citations_relied_on_unverified": []
+ },
+ "coq": {
+  "what_coq_proves_plain": "Real-variable lemmas only: x cos x - sin x <= 0 on [0,pi]; h(x)=cos x e^{x^2/2}-1 nonincreasing and Phi=h^2 nondecreasing on [0,pi]; the pointwise bounds (9a)-(9c) on I(tau)=(Phi(tau)-Phi(sigma))(tau^2-sigma^2); the antiderivative of t^3 e^{-3t^2/2}; the numerical inequality Phi(1/sqrt3) e^6 (pi/3+2/(9pi)) e^{-3pi^2/2} < (2/3)(Phi(1)-Phi(1/sqrt3)); F(0)=0; F (as Fcl in v=s^2, equal to the stated F) strictly increasing for s in [0.1414,1]. No integrals, characteristic functions, sphere averages, probe accuracy, affine invariance or dimension law.",
+  "covers": "core",
+  "fidelity_issues": [
+   "None misrepresented: the FORMALISED section states accurately that the integral steps (differentiation under the integral, assembly into N'>0), monotonicity on s in (0,0.1414), (A), (B), (C), (E) are left to the written proof."
+  ]
+ },
+ "parts": [
+  {
+   "part": "(A) affine invariance of W and of acc",
+   "status": "written_proof_checked_by_referee"
+  },
+  {
+   "part": "(B) closed form S(u)=F(a<u,m>), W=G_d(a)",
+   "status": "written_proof_checked_by_referee"
+  },
+  {
+   "part": "(C) acc = Phi_N(a/sqrt(1-a^2))",
+   "status": "written_proof_checked_by_referee"
+  },
+  {
+   "part": "(D) F(0)=0, F strictly increasing on [0,1] (pointwise lemmas and the s>=0.1414 range machine-checked; the integral assembly is written)",
+   "status": "written_proof_checked_by_referee"
+  },
+  {
+   "part": "(D) G_d strictly increasing; W strictly increasing in acc within a fixed d; unique minimiser delta=0; sup G_d(1); F(1)=0.109357...",
+   "status": "written_proof_checked_by_referee"
+  },
+  {
+   "part": "(E) F(s)/s^8 -> (35/3888)sqrt(2pi/3) and d^4 G_d(a) -> (1225/1296)sqrt(2pi/3) a^8",
+   "status": "written_proof_checked_by_referee"
+  }
+ ],
+ "objections": [
+  {
+   "claim": "The pairwise rank reversal does not extend across dimensions (only valid at fixed d)",
+   "test": "objections.py O1b: d=1,a=0.5 gives acc 0.7181, W 7.78e-5; d=20,a=0.95 gives acc 0.9988, W 5.59e-6",
+   "outcome": "confirmed"
+  },
+  {
+   "claim": "Monotonicity of F might fail on s in (0,0.1414), which Coq does not cover (F'(s) vanishes like s^7)",
+   "test": "objections.py O3: at 80 digits, min F'(s)/s^7 on (0,0.1415] = 0.104222 > 0, matching 8C",
+   "outcome": "refuted"
+  },
+  {
+   "claim": "The Step 10 numerical bracket might be too tight or the tail bound wrong",
+   "test": "objections.py O2: (2/3)delta0 = 7.880e-3, tail = 1.72e-8; direct tail integral 4.023e-7 <= bound 4.159e-7",
+   "outcome": "refuted"
+  }
+ ],
+ "overall": "PASS",
+ "narrowed_statement": "",
+ "one_line_reason": "No counterexample in 273 checks. Steps 1-13 hold, with only routine gaps. Coq faithfully checks the real-variable core of the monotonicity proof (D), as the author claims. Objection O1 is a scope note only: the statement already restricts the reversal to a fixed d."
+}

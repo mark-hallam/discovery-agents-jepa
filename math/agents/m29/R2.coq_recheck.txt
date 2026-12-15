@@ -1,0 +1,59 @@
+h_doubling
+     : forall x : R, h (2 * x) - 2 * h x = (exp (- x) - 1) * (exp (- x) - 1)
+Axioms:
+ClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+kernel_identity
+     : forall N v : R,
+       g N v + cN N / 2 * (v * v) =
+       sqrt PI *
+       ((N - 1) * sqrt 2 * ((exp (- (v * v / 4)) - 1) * (exp (- (v * v / 4)) - 1)) +
+        (2 * sqrt 2 * (N - 1) - N) * h (v * v / 4))
+Axioms:
+ClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+kernel_bound
+     : forall N v : R, 2 <= N -> - (cN N / 2) * (v * v) <= g N v
+Axioms:
+ClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+Classical_Prop.classic : forall P : Prop, P \/ ~ P
+cN_pos
+     : forall N : R, 2 <= N -> 0 < cN N
+Axioms:
+ClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+batch_one_kernel
+     : forall y : R,
+       0 <= 2 * sqrt PI * (1 - exp (- (y * y / 4))) /\ (2 * sqrt PI * (1 - exp (- (y * y / 4))) = 0 -> y = 0)
+Axioms:
+ClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+Classical_Prop.classic : forall P : Prop, P \/ ~ P
+batch_tangent_assembly
+     : forall N EgV EV2 K VarY Delta : R,
+       2 <= N ->
+       - (cN N / 2) * EV2 <= EgV ->
+       EV2 = 2 * VarY -> 0 <= K -> Delta = EgV + N * sqrt PI * K -> - cN N * VarY <= Delta
+Axioms:
+ClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+VERDICT: PASS (compiled; MAIN theorems: h_doubling kernel_identity kernel_bound cN_pos batch_one_kernel batch_tangent_assembly; only standard-library axioms)

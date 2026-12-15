@@ -1,0 +1,4 @@
+B: worst gaps (must be >= 0): {'P': -3.8119854899553496e-16, 'Q': -2.1530457870014116e-16, 'T': -1.6653345369377348e-16}
+D: 840 random (W,b) bounds, 14 minimisations below threshold, 14 escapes above threshold
+constants: c_P = 1.6204013492, c_Q(lab 17-node trapezoid on [-5,5]) = 1.6203376303, c_T(T=3) = 1.5473697914, S_P(0) = 0.4089230819
+CHECK PASS

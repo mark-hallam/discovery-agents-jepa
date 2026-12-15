@@ -1,0 +1,38 @@
+def train(X, seed, time_budget_s):
+    """X: (N, 64) float32 unlabeled images in [0,1]. Return encode(np (M,64)) -> np (M, <=16)."""
+    torch.manual_seed(seed); gen = torch.Generator().manual_seed(seed)
+    enc = Encoder(); pred = nn.Sequential(nn.Linear(EMB_DIM, 64), nn.GELU(), nn.Linear(64, EMB_DIM))
+    protos = nn.Linear(EMB_DIM, 40, bias=False)
+    teacher = copy.deepcopy(enc)
+    for p in teacher.parameters(): p.requires_grad_(False)
+    params = list(enc.parameters()) + list(pred.parameters()) + list(protos.parameters())
+    opt = torch.optim.AdamW(params, lr=1e-3, weight_decay=1e-4)
+    Xt = torch.from_numpy(X.astype(np.float32)); t0 = time.time(); T = time_budget_s * 0.78
+    tau = 0.1
+    def logits(z):
+        return F.normalize(z, dim=1) @ F.normalize(protos.weight, dim=1).t()
+    while True:
+        el = time.time() - t0
+        if el >= T: break
+        frac = el / T
+        set_lr(opt, frac)
+        b = Xt[torch.randint(0, len(Xt), (256,), generator=gen)]
+        za = enc(mask_view(shift(b, gen), gen, 4, 4)); zb = enc(mask_view(shift(b, gen), gen, 4, 6))
+        zs = enc(clean_view(shift(b, gen)))                 # student also sees the clean input it is probed on
+        with torch.no_grad():
+            zt = teacher(clean_view(shift(b, gen)))         # slow clean-image target
+        pa, pb = pred(za), pred(zb)
+        w = min(1.0, frac / 0.1)
+        loss_pred = F.mse_loss(pa, zb) + F.mse_loss(pb, za) + w * (F.mse_loss(pa, zt) + F.mse_loss(pb, zt))
+        qa, qb = sinkhorn(logits(za).detach()), sinkhorn(logits(zb).detach())
+        qt = sinkhorn(logits(zt).detach())
+        lpa, lpb = F.log_softmax(logits(pa) / tau, 1), F.log_softmax(logits(pb) / tau, 1)
+        loss_code = -(qb * lpa).sum(1).mean() - (qa * lpb).sum(1).mean() \
+                    - w * ((qt * lpa).sum(1).mean() + (qt * lpb).sum(1).mean() + (qt * F.log_softmax(logits(zs) / tau, 1)).sum(1).mean())
+        loss = loss_pred + 0.5 * w * loss_code + 1.0 * (cov_reg(za) + cov_reg(zb) + cov_reg(zs))
+        opt.zero_grad(); loss.backward(); opt.step()
+        m = 0.99 + 0.009 * frac                              # EMA momentum 0.99 -> 0.999
+        with torch.no_grad():
+            for pt_, ps_ in zip(teacher.parameters(), enc.parameters()):
+                pt_.mul_(m).add_(ps_.detach(), alpha=1 - m)
+    return make_encode(teacher)

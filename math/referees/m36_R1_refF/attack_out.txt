@@ -1,0 +1,15 @@
+T0 Monte Carlo sanity of the pipeline (empirical characteristic function)
+   a=0.8293 c=0.6035  S exact-integral 4.333872e-04, MC plug-in (N=1e5) 3.966131e-04, F(c) 4.333872e-04
+T1 (B) per-direction closed form S_zt(u) = F(a<u,m>)
+   worst abs error 2.0847e-37
+T2 (B) W(z) = G_d(a) with E_u computed from the definition
+   d=1 a=0.0502776 W_num=5.34105122165e-13 G_d=5.34105122165e-13 rel=3.64e-30
+   d=1 a=0.504561 W_num=8.43889001635e-5 G_d=8.43889001635e-5 rel=3.42e-37
+   d=1 a=0.970455 W_num=0.0730607961214 G_d=0.0730607961214 rel=1.77e-40
+   d=2 a=0.403009 W_num=3.16006720504e-6 G_d=3.16006720504e-6 rel=1.59e-34
+   d=2 a=0.95853 W_num=0.0139143783299 G_d=0.0139143783299 rel=1.9e-14
+   d=2 a=0.997383 W_num=0.0230912600837 G_d=0.0230912600837 rel=2.78e-13
+   d=3 a=0.326991 W_num=2.18350742204e-7 G_d=2.18350742204e-7 rel=1.54e-15
+   d=3 a=0.778785 W_num=0.000492322348492 G_d=0.000492322347556 rel=1.9e-9
+  FAIL T2 W=G_d d=3 rel=1.9009e-9
+exit 124

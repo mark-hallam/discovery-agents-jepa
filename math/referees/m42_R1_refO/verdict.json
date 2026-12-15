@@ -1,0 +1,19 @@
+{"result": "m42/R1", "referee": "refO",
+ "numeric_attack": {"tests_run": 87, "counterexample_found": false, "detail": "Direct sphere-quadrature S(mu) vs L*+remainder for (k,d)=(1,2),(1,3),(2,3) and 7 laws incl. point masses, shifted Gaussian, Cauchy, asymmetric atoms: agree (two initial mismatches were quadrature artefacts, refuted to 1e-11 in attack2.py). S>=L*, S(phi*)=L*, best isotropic Gaussian > L*. Tricomi form of M verified. Part (c): complete monotonicity to order 6, P(tau=1)=2^-(d-k)/2, E tau=(d-3)/(k-3) for k>=4, divergence for k=2,3 all confirmed numerically. Quoted L*(2,5)=0.05690, L*(8,16)=0.01479 reproduced."},
+ "proof": {"verdict": "correct", "first_error": "none", "gaps": ["Step 12 relies on the cited HCM => GGC => self-decomposable chain for the beta prime law (standard, not re-proved)", "Step 6/9 measurability and polar-coordinates a.e. arguments stated briefly but routine"], "citations_relied_on_unverified": ["Bondesson 1992 (LNS 76): beta-prime density is HCM, HCM subset GGC subset self-decomposable; checked to be a real and correctly applied result, not re-derived"]},
+ "coq": {"what_coq_proves_plain": "For a finite list of positive weights c_i and positive values G_i: sum c_i G_i((p-G_i)^2+q^2) = A((p-B/A)^2+q^2) + (C - B^2/A); this is >= its value at (B/A,0) with equality iff p=B/A, q=0; the floor is >0 if two G_i differ; B^2 <= AC; and the rational identity ((k-1)/2+(d-k)/2-1)/((k-1)/2-1) = (d-3)/(k-3) for k != 3, plus an unused half-step identity.", "covers": "core", "fidelity_issues": ["Finite sum replaces the Beta expectation and the integral over s; no characteristic functions, no Gaussian exclusion (step 10), nothing of part (c). R1.md states this scope accurately."]},
+ "parts": [
+  {"part": "(a) exact decomposition S = L* + weighted remainder", "status": "written_proof_checked_by_referee"},
+  {"part": "(a) L*(k,d) > 0, floor S >= L*", "status": "written_proof_checked_by_referee"},
+  {"part": "(a)/(b) pointwise algebraic core (completing the square, equality case)", "status": "machine_checked"},
+  {"part": "(b) S = L* iff psi = phi*(|xi|) on V", "status": "written_proof_checked_by_referee"},
+  {"part": "(b) no Gaussian on V attains L*", "status": "written_proof_checked_by_referee"},
+  {"part": "(c) phi* is the cf of sqrt(tau) g, unique minimiser, for 2<=k<d", "status": "relies_on_citation"},
+  {"part": "(c) P(tau=1)=2^-(d-k)/2", "status": "relies_on_citation"},
+  {"part": "(c) E tau=(d-3)/(k-3) for k>=4, infinite for k=2,3", "status": "relies_on_citation"}],
+ "objections": [
+  {"claim": "Decomposition fails for k=1,d=3 with Cauchy law (S=0.10314 vs 0.09775)", "test": "attack.py vs attack2.py (adaptive quadrature: diff -1.3e-11)", "outcome": "refuted"},
+  {"claim": "S(phi*) != L* for k=1,d=3 (0.09564 vs 0.09340)", "test": "attack2.py (adaptive quadrature: diff 1.0e-11)", "outcome": "refuted"}],
+ "overall": "PASS",
+ "narrowed_statement": "",
+ "one_line_reason": "No counterexample in 87 checks; proof correct with one real, correctly applied classical citation (beta prime self-decomposable) for part (c); Coq faithfully covers the stated algebraic core only."}

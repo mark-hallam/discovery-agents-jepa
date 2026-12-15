@@ -1,0 +1,44 @@
+{
+  "agent": "m13",
+  "results": [
+    {
+      "id": "R1",
+      "title": "Linear JEPA with a coding-rate regulariser: exact global minimisers (reverse water-filling on the canonical-correlation spectrum), exact embedding rank, the effect of a learned predictor, and a rotation counterexample",
+      "claim_type": "theorem with closed form, plus counterexample (Part C)",
+      "statement_one_line": "For E||Wx-Wx'||^2 - (mu/2) logdet(I + alpha W Sigma W^T) the global minimisers are exactly Sigma^{1/2}W^T W Sigma^{1/2} = sum_{i<=min(d,n)} max(0, mu/(4(1-rho_i)) - 1/alpha) q_i q_i^T over the top eigenpairs (rho_i, q_i) of the symmetrised whitened cross-moment (rank = #{rho_i > 1 - mu alpha/4} capped by d); with a learned linear predictor and symmetric cross-moment the per-mode cost 2(1-rho) becomes 1-rho^2 (rank never smaller); for a 2-d rotation world with d=1 the optimum is h(1 - rho^2 cos^2 theta), so symmetry cannot be dropped.",
+      "coq_main_theorems": ["mode_min_global", "mode_min_unique", "mode_value_closed_form", "mode_value_inactive", "value_monotone_in_cost", "diagonal_problem_lower_bound", "two_mode_rearrangement", "predictor_cost_le", "rank_predictor_ge", "rotation_d1_pred_loss", "rotation_d1_lower_bound", "rotation_quarter_turn_collapse"],
+      "coq_verdict": "PASS",
+      "coq_covers": "core",
+      "coq_gap": "Coq proves the one-mode minimisation (existence, uniqueness, closed-form value, monotonicity), the diagonalised m-mode bound, the scalar predictor-vs-no-predictor inequalities, and Part C in full once the expectation is written as a polynomial. Not formalised: evaluation of expectations as traces, Sylvester's identity, the trace lemma (Cauchy interlacing + Abel summation + equality case), the singular-value inequality for compressions, hence the matrix statements A1, A2, A3, B1, B2.",
+      "check_script_passes": true,
+      "closest_prior_art": "Gaussian information bottleneck (Chechik et al. 2005: CCA directions switching on at critical trade-offs); linear SSL = CCA (Balestriero and LeCun 2022; Van Assel et al. 2505.12477); MCR2/TCR water-filling. Not found: this objective's exact minimiser set, variance profile, rank threshold, and the predictor comparison.",
+      "confidence_true": 0.9,
+      "confidence_new": 0.4
+    },
+    {
+      "id": "R2",
+      "title": "A learned predictor turns complete collapse into a non-global local minimum of linear JEPA with a coding-rate or VICReg-type regulariser; with the identity predictor collapse is a local minimum only when it is global",
+      "claim_type": "theorem (sharp criterion) used as a counterexample",
+      "statement_one_line": "With kappa(P) the smallest eigenvalue of V -> E||P V xi - V xi'||^2, the collapsed point (W=0, P0) is a local minimiser of E||PWx-Wx'||^2 - (mu/2) logdet(I + alpha W Sigma W^T) if kappa(P0) > mu alpha/2 and is not if kappa(P0) < mu alpha/2 (threshold 2 lam for lam||W Sigma W^T - I||_F^2); kappa(P) >= (1-||K||_op)(1+sigma_min(P)^2), so such non-global collapsed minima exist for all data and hyperparameters, whereas with P = I collapse is a local minimum iff it is global.",
+      "coq_main_theorems": ["trap_nonneg", "trap_local_min", "escape_small_w", "no_predictor_collapse_iff_global", "q_lower_bound", "trap_core_matrix_level", "vic_trap", "vic_escape"],
+      "coq_verdict": "PASS",
+      "coq_covers": "core",
+      "coq_gap": "Coq proves every item in the scalar case n = d = 1 (where kappa(p) = p^2 - 2 p rho + 1), and the arithmetic step of the matrix proof with the two matrix inequalities as hypotheses. Not formalised: expectations as traces, the matrix inequalities logdet <= alpha tr and Q_P >= gamma(1+sigma_min^2) tr, continuity of the smallest eigenvalue, and the matrix versions of the escape and no-predictor arguments.",
+      "check_script_passes": true,
+      "closest_prior_art": "Drive vs Decay (NeurIPS 2026, arXiv 2610.02344): linearised per-mode stability ratio of JEPA gradient flow, same drive-versus-decay type of threshold; I could not verify its exact setting, so the criterion in item 2 may overlap with it. Also Tian, Chen, Ganguli 2021 (collapse fixed points under stop-gradient). Differences claimed: global-in-W inequality giving true local minimality, explicit existence bound for all data, exact contrast with identity predictor, VICReg-type case.",
+      "confidence_true": 0.9,
+      "confidence_new": 0.4
+    }
+  ],
+  "ideas_considered": 10,
+  "ideas_discarded": [
+    "Closed-form optimum of linear JEPA with squared VICReg-type regulariser (top-CCA directions, variances 1 - c/(2 lam)): dropped as a standalone result, known in substance (Balestriero and LeCun 2022, linear VICReg = spectral/CCA); only its collapse landscape is used in R2.",
+    "Minimax optimality of the JEPA+coding-rate subspace for downstream linear probes (Eckart-Young on the whitened cross-covariance): dropped, known as CCA/reduced-rank regression (Kakade and Foster 2007).",
+    "All local minima of the identity-predictor objective F_A are global (strict-saddle landscape): believed true and consistent with numerics (all BFGS runs reached the global value), could not prove in the time; only the W = 0 case is proved (R2 item 4).",
+    "Closed form for the learned-predictor optimum with a general non-symmetric cross-moment: no closed form found; false in the naive singular-value form (R1 Part C is the counterexample).",
+    "Characterisation of all minimising subspaces in R1 Part B: could not prove the equality case in the time; only value, one minimiser and spectrum are claimed.",
+    "Partially collapsed (rank-deficient, nonzero) non-global local minima with a predictor: observed numerically (about half of joint BFGS runs), not proved; only total collapse is claimed in R2.",
+    "Gradient-flow basin of the collapsed minima (open set of initialisations converging to collapse): illustrated numerically in the scalar case, not proved.",
+    "Unboundedness of the objective when a canonical correlation equals 1: trivial, kept only as a hypothesis (rho_1 < 1)."
+  ]
+}

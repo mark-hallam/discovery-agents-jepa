@@ -1,0 +1,17 @@
+{"result": "m51/R1", "referee": "refO",
+ "numeric_attack": {"tests_run": 634, "counterexample_found": false, "detail": "Kernel form checked vs mpmath quadrature; 300 optimisations of (S-s0+kappa*EY^2)/EY^2 over centred discrete laws (2-10 atoms); 15 heavy-tail two-point laws; Gaussian family; 200 random full (x,x') discrete instances n<=3,d<=2 for (a), one third at exact threshold; second-order limit (b) at t=1e-3. 206 double-precision negatives all were cancellation artefacts, positive at 60 digits. Zero genuine failures."},
+ "proof": {"verdict": "correct", "first_error": "none", "gaps": ["Cosmetic: decimal approximations in SETTING wrong at 5th-6th digit (kappa=1.6204013, not 1.620415; s0=0.4089231, not 0.408864); exact formulas correct and used"], "citations_relied_on_unverified": []},
+ "coq": {"what_coq_proves_plain": "(1) for all real y,c: h((y-c)^2/2)+c*y*(1-exp(-y^2/2))-sqrt2*h(y^2/4) >= (2-sqrt2)*h(y^2/4), h(x)=e^{-x}-1+x; (2) RHS >0 for y!=0; (3) algebraic identity linking kernel form, s0, kappa with expectations as free reals; (4) real-number arithmetic assembling the threshold inequality of step 5. Standard-library axioms only.", "covers": "core", "fidelity_issues": ["Not covered: Fourier/Fubini kernel formula (step 1), passage to expectations, E_u uu^T=I/d, Rayleigh bound, measure-zero strictness, all of part (b). The author states this accurately."]},
+ "parts": [
+  {"part": "Kernel (Epps-Pulley) closed form of population S", "status": "written_proof_checked_by_referee"},
+  {"part": "Key lemma S(Y) >= s0 - kappa Var Y, strict unless Y=0 (pointwise core)", "status": "machine_checked"},
+  {"part": "Key lemma: expectation step and strictness", "status": "written_proof_checked_by_referee"},
+  {"part": "(a) global bound L(W)-L(0) >= (a mu_min - b kappa/d) tr(W Sigma W^T), collapse unique global minimiser at/above threshold", "status": "written_proof_checked_by_referee"},
+  {"part": "(b) second-order limit and non-local-minimality below threshold", "status": "written_proof_checked_by_referee"},
+  {"part": "LeJEPA lam* reformulation and no-metastable-regime corollary", "status": "written_proof_checked_by_referee"}],
+ "objections": [
+  {"claim": "Double-precision optimiser found negative (S-s0+kappa v)/v for near-degenerate two-atom laws", "test": "attack.py ratio search + 60-digit re-evaluation (attack_output.txt)", "outcome": "refuted"},
+  {"claim": "Stated decimals of kappa and s0 are wrong (kappa=1.62040135, s0=0.40892308)", "test": "decimals.txt (mpmath 30 digits)", "outcome": "confirmed"}],
+ "overall": "PASS",
+ "narrowed_statement": "",
+ "one_line_reason": "No counterexample in 634 tests, every proof step checks out (only the printed decimals are off), and Coq faithfully proves the deterministic core of part (a), as the author says."}

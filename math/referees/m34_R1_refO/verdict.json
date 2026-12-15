@@ -1,0 +1,19 @@
+{"result": "m34/R1", "referee": "refO",
+ "numeric_attack": {"tests_run": 11550, "counterexample_found": false, "detail": "The kernel form matched quadrature. (T) held on 5000 random and 150 adversarially optimised discrete laws. Float64 negatives (as low as -43) were all cancellation at tiny v: every one was >= 0 in 50-digit mpmath recheck (attack2.py). Sharpness ratio at eps=1e-6 was -1.62040134917059 against -c0. The inequality in (a) held on 6000 random two-future worlds. The threshold flip was confirmed in a scalar two-future world for G_id, G_lin and G_meas. In (c), the v* root matched the grid argmin of F in 200 cases, and kappa=0 gave v*=1."},
+ "proof": {"verdict": "correct", "first_error": "none", "gaps": ["Statement (c) says 'w is a minimiser iff ...' with g implicitly attaining u_G(w). The written step 15 makes this explicit. Wording only."], "citations_relied_on_unverified": []},
+ "coq": {"what_coq_proves_plain": "support_line and half_scale are the pointwise inequalities exp(-(a-y)^2/2) >= exp(-a^2/2)(1+ay) - y^2/2 and exp(-a^2/2) >= sqrt2 exp(-a^2/4) + 1 - sqrt2 - (1/2 - sqrt2/4)a^2 for all reals. tangent_finite is: for every finitely supported zero-mean probability law, Sn >= Sn0 - (1 - sqrt2/4) Var, where Sn is the kernel form of S/sqrt(2pi). collapse_threshold_finite is: for such a law, any pred >= kappa Var and lam in [0,1], (1-lam)pred + lam Sn >= lam Sn0 + ((1-lam)kappa - lam cn) Var. Sn_collapsed is Sn(delta_0) = Sn0. gauss_convex_01 and gauss_slope_pos are the sign of the explicit s'' expression on [0,1] and of the s' expression for v > 1.", "covers": "core", "fidelity_issues": ["Coq does not prove that Sn equals the integral definition of S/sqrt(2pi) (Fubini and Gaussian integrals). The author states this.", "Coq covers only finitely supported laws. The general-law step is a direct integration of pointwise inequalities in the written proof, which I checked.", "Coq does not cover sharpness, (b), or (c) beyond two sign facts. The author declares this accurately."]},
+ "parts": [
+  {"part": "(T) tangent inequality S(P) >= S0 - c0 v for all zero-mean finite-variance laws", "status": "written_proof_checked_by_referee"},
+  {"part": "(T) for finitely supported laws, kernel form", "status": "machine_checked"},
+  {"part": "kernel (MMD) form of S and Gaussian closed form s(v)", "status": "written_proof_checked_by_referee"},
+  {"part": "(T) sharpness of c0", "status": "written_proof_checked_by_referee"},
+  {"part": "(a) collapse is globally optimal iff lambda <= lambda*_G; unique minimiser if lambda < lambda*_G", "status": "written_proof_checked_by_referee"},
+  {"part": "(b) collapse is not optimal above the threshold", "status": "written_proof_checked_by_referee"},
+  {"part": "formulas for kappa_id, kappa_lin, kappa_meas bounds", "status": "written_proof_checked_by_referee"},
+  {"part": "(c) Gaussian exact optimum v*, its uniqueness and the minimiser characterisation", "status": "written_proof_checked_by_referee"}],
+ "objections": [
+  {"claim": "Float search finds S - S0 + c0 v < 0 (ratio down to -43), which would break (T)", "test": "attack2.py: 50-digit mpmath recheck of all float-negative instances", "outcome": "refuted"},
+  {"claim": "c0 might not be the exact slope at collapse", "test": "attack.py sharpness block, law {-1,0,3} with weights (.5,.3,.2), centred, eps=1e-6: ratio -1.62040134917059", "outcome": "refuted"}],
+ "overall": "PASS",
+ "narrowed_statement": "",
+ "one_line_reason": "The statement survived numeric attack, every proof step checks (including sharpness, the converse and the Gaussian optimum), and Coq faithfully covers the declared deterministic core."}

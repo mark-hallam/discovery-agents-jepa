@@ -1,0 +1,3 @@
+min tangent gap over random discrete laws: -1.1657341758564144e-15
+c0 = 1.6204013491782423  S0 = 0.4089230819365037  iid-world threshold 1/(1+c0) = 0.3816209300585195
+CHECK PASS

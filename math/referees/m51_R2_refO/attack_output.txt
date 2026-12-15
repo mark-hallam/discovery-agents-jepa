@@ -1,0 +1,23 @@
+closed-form check v= 0 3.3306690738754696e-16
+closed-form check v= 1e-08 6.106226635438361e-16
+closed-form check v= 0.001 0.0
+closed-form check v= 0.5 5.551115123125783e-17
+closed-form check v= 1 0.0
+closed-form check v= 2 2.706168622523819e-16
+closed-form check v= 10 0.0
+closed-form check v= 10000.0 4.440892098500626e-16
+(i) tests 1600 fails 0 min relative slack -0.00011405773176228715 []
+tightness d=1: (S(0)-S(v))/v = 1.5867273734580079  kappa= 1.6204013491782423
+tightness d=1: (S(0)-S(v))/v = 1.6200586497167047  kappa= 1.6204013491782423
+tightness d=1: (S(0)-S(v))/v = 1.6203979216200537  kappa= 1.6204013491782423
+spot check sig_q vs sig_slow d=2: -6.245004513516506e-17
+min trial 0 d 1 a*mu [ 0.     49.0323] thr 1.6204 |W Sig p_i| [1.0, 0.0] supra [1]
+min trial 1 d 1 a*mu [ 0.     41.8623] thr 1.6204 |W Sig p_i| [1.0, 0.0] supra [1]
+min trial 2 d 2 a*mu [0.0955 6.8735] thr 0.8102 |W Sig p_i| [0.941953, 0.0] supra [1]
+min trial 3 d 1 a*mu [ 0.     39.0104] thr 1.6204 |W Sig p_i| [1.0, 0.0] supra [1]
+min trial 4 d 1 a*mu [ 0.087  30.1883] thr 1.6204 |W Sig p_i| [0.862911, 0.0] supra [1]
+min trial 5 d 2 a*mu [0.6817 0.9629] thr 0.8102 |W Sig p_i| [0.237362, 0.0] supra [1]
+min trial 6 d 2 a*mu [ 0.0558 11.7704] thr 0.8102 |W Sig p_i| [1.057504, 0.0] supra [1]
+min trial 7 d 1 a*mu [ 0.1821 14.4183] thr 1.6204 |W Sig p_i| [0.763901, 0.0] supra [1]
+min trial 8 d 1 a*mu [1.400000e-03 2.901467e+02] thr 1.6204 |W Sig p_i| [0.997213, 0.0] supra [1]
+min trial 9 d 2 a*mu [0.2253 2.913 ] thr 0.8102 |W Sig p_i| [0.704833, 0.0] supra [1]

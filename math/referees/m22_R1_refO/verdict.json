@@ -1,0 +1,19 @@
+{"result": "m22/R1", "referee": "refO",
+ "numeric_attack": {"tests_run": 559, "counterexample_found": false, "detail": "Covered: random instances (n<=6, plus n=60, d=40); value, attainment and orthogonal invariance; BFGS global search with restarts; spectrum of every numerical minimiser (b); error spectrum (e); row space; threshold at m1 = tau exactly and nearby (mpmath, 150 digits); divergence when D is singular (d); repeated m_i; all of (f), including the CCA identification, the isotropic PCA case and Monte Carlo D = 2N with non-Gaussian noise. 0 failures after fixing two errors in my own test setup."},
+ "proof": {"verdict": "correct", "first_error": "none", "gaps": ["Step 3 treats n=1 implicitly (empty Abel sum); this is trivial", "Step 7 relies on uniqueness from strict convexity (step 5); this is written, not machine-checked"], "citations_relied_on_unverified": []},
+ "coq": {"what_coq_proves_plain": "Scalar facts only. For m, mu, alpha > 0 and v >= 0: m v - (mu/2) ln(1 + alpha v) >= h(m), with equality at v = mu/(2m) - 1/alpha, and that level is > 0 iff m < mu alpha/2. If m >= mu alpha/2 the per-mode objective is >= 0, and > 0 for v > 0. For m = 0 it is unbounded below. Rearrangement inequality for n = 2 (explicit rotation) and for n = 3 (Abel form given partial-sum hypotheses).", "covers": "core", "fidelity_issues": ["No matrices, Ky Fan bound for general n, or equality analysis; parts (b) row space, (e) and (f) are not formalised. The author discloses this accurately.", "Uniqueness of the active-case minimiser is not stated in Coq"]},
+ "parts": [
+  {"part": "(a) min value sum h(m_j), attained at W* and U W*", "status": "written_proof_checked_by_referee"},
+  {"part": "(b) spectrum of Cov(z) at any minimiser, rank r, row space under gap", "status": "written_proof_checked_by_referee"},
+  {"part": "(c) collapse iff m1 >= tau; rank r >= 1 otherwise", "status": "written_proof_checked_by_referee"},
+  {"part": "per-mode scalar water-filling and threshold", "status": "machine_checked"},
+  {"part": "(d) unbounded below when m1 = 0", "status": "written_proof_checked_by_referee"},
+  {"part": "(e) prediction-error spectrum", "status": "written_proof_checked_by_referee"},
+  {"part": "(f) additive-noise / CCA / isotropic PCA corollary", "status": "written_proof_checked_by_referee"}],
+ "objections": [
+  {"claim": "At the exact boundary m1 = tau, W = 0 might not be the unique minimiser", "test": "attack.py edge_mp (mu=1, alpha=3, c = 1e-1 to 1e-29, 150 digits) and collapse*_1.0 BFGS tests", "outcome": "refuted"},
+  {"claim": "With repeated m_i (no gap) the value formula might fail", "test": "attack.py repeat0-9 (m = 0.3,0.3,0.3,0.8,2.0; mu=1; alpha=4; d=3)", "outcome": "refuted"},
+  {"claim": "Numerical minimisers might have a different Cov(z) spectrum than claimed in (b)", "test": "attack.py spec*/err*/rowspace* over 60 random instances", "outcome": "refuted"}],
+ "overall": "PASS",
+ "narrowed_statement": "",
+ "one_line_reason": "No counterexample in 559 tests; the proof is complete and correct; the Coq file faithfully covers the scalar per-mode core it claims."}

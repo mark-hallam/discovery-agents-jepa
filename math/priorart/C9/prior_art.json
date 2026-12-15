@@ -1,0 +1,59 @@
+{
+  "cluster": "C9",
+  "sub_claims": [
+    {
+      "claim": "Sharp criterion: for linear JEPA without stop-gradient, L(W,P)=E||PWx-Wx'||^2 plus a coding-rate term -(mu/2)logdet(I+alpha W Sigma W^T) (or squared VICReg-type penalty lam||W Sigma W^T - I||_F^2), the completely collapsed point (0,P0) is a local minimiser if kappa(P0) > mu*alpha/2 (resp. 2*lam) and is not one if kappa(P0) < that threshold, where kappa(P) is the smallest eigenvalue of the prediction quadratic form; proved via the global bound F >= (kappa(P)-theta)*tr(W Sigma W^T).",
+      "verdict": "PARTLY_KNOWN",
+      "nearest_sources": [
+        {"title": "Drive vs. Decay: On the Training Dynamics of Joint-Embedding Predictive Architectures (arXiv 2610.02344, NeurIPS 2026)", "url": "https://arxiv.org/pdf/2610.02344", "opened": true, "what_it_states": "Sec. 3.2, Eqs. (3)-(7), Thm A.2(iii), Thm A.3, Cor. A.4: in a linear JEPA with learned linear predictor W_p, stop-gradient and EMA, the collapsed origin is a stable attractor iff every per-mode ratio mu_i = drive/decay < 1, with decay from Spec(Sigma_11 kron W_p^T W_p) and drive from Spec(Sigma_X1^T kron W_p^T M_2); Lemma 3.4: collapsed set is a manifold of equilibria over predictors. Table 3: weight decay adds a floor to decay; SIGReg and a VICReg hinge lower the predictor factor (escape iff mu > 1 - rho/p_l, etc.).", "difference": "Ours is a loss-landscape statement (true local minimality, global in W, non-strict critical set) for a single objective with no stop-gradient/EMA, with coding-rate and squared VICReg-type regularisers and an exact threshold mu*alpha/2 or 2*lam. Theirs is linearised stability of stop-gradient/EMA dynamics. Same drive-versus-decay mechanism and predictor dependence."},
+        {"title": "What shapes the loss landscape of self-supervised learning? (Ziyin et al., arXiv 2210.00638, ICLR 2023)", "url": "https://arxiv.org/pdf/2210.00638", "opened": true, "what_it_states": "Linear SSL landscape: W=0 becomes an isolated local minimum when the augmentation term dominates (e.g. (1-alpha)C/N - A_0 >= 0 for weighted InfoNCE); weight decay makes collapse easier; with a VICReg-style variance/normalisation term complete collapse can occur when its weight kappa is small relative to ||A_0||/(c||Sigma||) (Thm 3 and related).", "difference": "No learned predictor and no coding-rate term; their thresholds compare augmentation and data variance, ours compare predictor-dependent prediction curvature with regulariser curvature."}
+      ],
+      "reason": "The phenomenon (collapse stability set by a predictor-dependent decay term against a drive/anti-collapse term) is published in Drive vs Decay for stop-gradient dynamics, and collapse-as-local-minimum thresholds for regularised linear SSL are in Ziyin et al. The exact landscape criterion for no-stop-gradient JEPA with coding-rate or squared VICReg penalty was not found. Depth: short exercise (log(1+y)<=y, smallest eigenvalue of a PSD form, Weyl continuity, second-order escape); a specialist would call it folklore once the setting is fixed."
+    },
+    {
+      "claim": "Existence for all data and weights: kappa(P) >= (1-||K||_op)(1+sigma_min(P)^2), so whenever ||K||_op<1, every scaled orthogonal predictor sO with s^2 > theta/(1-||K||_op) - 1 makes (0,sO) a collapsed local minimiser, for every mu, alpha, lam; i.e. large predictor scale traps the model in collapse.",
+      "verdict": "PARTLY_KNOWN",
+      "nearest_sources": [
+        {"title": "Drive vs. Decay (arXiv 2610.02344)", "url": "https://arxiv.org/pdf/2610.02344", "opened": true, "what_it_states": "Mechanism 1: stability ratio scales as mu(alpha) ~ 1/alpha in predictor scale alpha; large predictor initialisation forces mu << 1, making the collapsed fixed point a stable attractor; 'one must initialize the predictor with a sufficiently small variance'.", "difference": "Ours gives an explicit non-linearised bound valid for all data with ||K||_op<1 and all regulariser weights, in the no-stop-gradient regularised loss landscape."},
+        {"title": "Understanding self-supervised learning dynamics without contrastive pairs (Tian, Chen, Ganguli, arXiv 2102.06810)", "url": "https://arxiv.org/pdf/2102.06810v4", "opened": true, "what_it_states": "Sec. 3.2: with weight decay, eigenmode dynamics have a stable collapsed fixed point p=0 and collapse basin p_j < p*_{j-}; strong weight decay makes collapse unavoidable; Thm 2: without stop-gradient W(t)->0 under a positive-definiteness condition.", "difference": "Stop-gradient BYOL/SimSiam dynamics with weight decay; there small predictor eigenvalues fall into collapse, not large ones; no log-det or VICReg term."}
+      ],
+      "reason": "The qualitative point that large predictor scale makes collapse stable is stated in Drive vs Decay (dynamics, stop-gradient). The explicit bound is a two-line Schur/Cauchy-Schwarz estimate on the joint second-moment matrix [[I,K],[K^T,I]] >= (1-||K||)I; routine."
+    },
+    {
+      "claim": "These collapsed local minima are non-global: if K is symmetric with an eigenvalue rho, |rho|<1, and 1-rho^2 < mu*alpha/2 (resp. < 2*lam), then inf F_B < 0 (resp. inf F_V < lam*d), via a rank-one encoder with predictor rho e1 e1^T; explicit scalar instance rho=0.9, mu=1, alpha=4 with global minimum -0.72438 and collapsed local minima at |p0-0.9|>sqrt(1.81).",
+      "verdict": "NOT_FOUND",
+      "nearest_sources": [
+        {"title": "Dual Perspectives on Non-Contrastive Self-Supervised Learning (arXiv 2507.01028)", "url": "https://arxiv.org/pdf/2507.01028", "opened": true, "what_it_states": "Lemma 4.3 and Sec. 2: without stop-gradient, with squared-norm regulariser lambda>0, A always converges to 0, and A=0 (any predictor B) is the degenerate global minimum of the objective.", "difference": "Their regulariser is weight decay, which makes collapse global; ours uses anti-collapse regularisers that make collapse non-global yet locally minimal for large predictors."},
+        {"title": "Contrasting the landscape of contrastive and non-contrastive learning (Pokle et al., arXiv 2203.15702)", "url": "https://ar5iv.labs.arxiv.org/html/2203.15702", "opened": true, "what_it_states": "Thm 1: non-contrastive loss (no predictor) has infinitely many non-collapsed global optima far from ground truth; notes collapsed minima exist; predictor case treated only empirically.", "difference": "No regulariser, no theorem on collapsed points being spurious local minima with a predictor."}
+      ],
+      "reason": "No source found stating spurious (non-global) collapsed local minima for regularised no-stop-gradient JEPA with a learned predictor. But the non-globality itself is a one-line computation (rank-one direction with prediction cost 1-rho^2 below the regulariser slope); the content is in combining it with sub-claims 1-2. Not a claim of priority."
+    },
+    {
+      "claim": "With the identity predictor (P=I), W=0 is a local minimiser of the alignment-plus-coding-rate (or squared VICReg-type) objective iff it is a global minimiser iff 2(1-rho_1) >= mu*alpha/2 (resp. 2*lam), rho_1 the top eigenvalue of the symmetrised normalised cross-covariance.",
+      "verdict": "PARTLY_KNOWN",
+      "nearest_sources": [
+        {"title": "What shapes the loss landscape of self-supervised learning? (arXiv 2210.00638)", "url": "https://arxiv.org/pdf/2210.00638", "opened": true, "what_it_states": "No-predictor linear SSL: explicit per-subspace collapse thresholds (augmentation strength vs data variance, plus weight decay or normalisation weight) at which W=0 becomes a local minimum; partial collapses are saddles (Prop. 2).", "difference": "Different regularisers (InfoNCE, normalisation, weight decay) and no local-iff-global statement; ours covers coding rate and squared VICReg penalty."},
+        {"title": "Learning Diverse and Discriminative Representations via MCR2 (arXiv 2006.08558) / TCR water-filling (listed in context prior_art.md)", "url": "https://arxiv.org/pdf/2006.08558", "opened": false, "what_it_states": "Search result only; lab prior-art list records that TCR/EMP-SSL coding-rate objectives have water-filling optima.", "difference": "With P=I the objective decouples into sum_j c_j t_j - (mu/2) log(1+alpha t_j); the zero solution is optimal iff min c_j >= mu*alpha/2, a direct water-filling corollary."}
+      ],
+      "reason": "A routine corollary of convexity/water-filling (and of the same Ziyin-type curvature comparison); with P=I the regularised objective has no spurious collapsed minimum. Folklore-level; its value is only as the contrast to sub-claims 1-2."
+    }
+  ],
+  "queries_run": [
+    "\"Drive vs Decay\" JEPA linearised gradient flow stability ratio arXiv",
+    "collapse local minimum learned predictor joint embedding loss landscape VICReg linear predictor spurious collapsed minima",
+    "non-contrastive self-supervised learning linear predictor collapse saddle or local minimum loss landscape theorem",
+    "JEPA without stop-gradient regularizer learned predictor collapse \"local minim\" coding rate VICReg theory 2026 (extended)",
+    "predictor norm initialization collapse stable fixed point VICReg predictor \"large predictor\" collapse self-supervised theory",
+    "early collapse bound JEPA ICLR 2026 workshop predictor",
+    "coding rate regularizer log det collapse local minimum threshold \"mu alpha\" landscape self-supervised linear encoder predictor",
+    "VICReg loss landscape linear network collapsed solution local minimum variance coefficient threshold theorem",
+    "total coding rate TCR invariance loss closed-form optimum water-filling linear self-supervised log det collapse threshold",
+    "\"prediction head\" non-contrastive collapse \"without stop-gradient\" predictor local minimum theory Wen Li 2022 mechanism",
+    "LeJEPA SIGReg predictor collapse \"local minimum\" OR \"local minima\" learned predictor anti-collapse regularizer insufficient theory"
+  ],
+  "could_not_open": [
+    "Drive vs Decay Appendix J (derivations of the SIGReg/VICReg doses): the fetch tool's text excerpts did not reach it",
+    "Understanding Early Collapse in Predictive World-Model Pretraining (ICLR 2026 workshop): only the abstract page https://iclr.cc/virtual/2026/10018046 was opened, full paper not read"
+  ],
+  "search_limits": "About 20 minutes. Not checked: C-JEPA (2410.19560) and Littwin et al. (2407.03475) full texts (both stop-gradient/EMA without explicit anti-collapse term, per lab prior-art list); MCR2/TCR papers in full; Halvagal et al. implicit variance regularisation; Richemond et al. on BYOL predictor orthogonality; Jing et al. 2022; LeJEPA full text for any predictor remark; deep or nonlinear landscape papers; non-arXiv venues. Fetches used a summarising model, so a precise statement could have been missed."
+}

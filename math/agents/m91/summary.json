@@ -1,0 +1,29 @@
+{
+  "agent": "m91",
+  "results": [
+    {
+      "id": "R1",
+      "title": "Exact phase diagram of scalar population LeJEPA on a binary latent: sharp collapse threshold and optimal variance at most (6/7) ln 2",
+      "claim_type": "theorem",
+      "statement_one_line": "For a uniform binary latent with flip probability eps between views, any scalar encoder and population LeJEPA loss (1-lam)E(z-z')^2 + lam*SIGReg_pop, with tau = 4(1-lam)eps/(lam sqrt(pi)): if tau >= sqrt2 - 1/2 the unique global minimiser is complete collapse at 0; otherwise the global minimisers are exactly z = +-sqrt(x*) with x* the unique root of tau e^{2x} + e^{7x/4}/2 = sqrt2, so Var(z) = x* <= (6/7) ln 2 < 1, with equality iff tau = 0.",
+      "coq_main_theorems": ["closed_form_bridge", "collapse_phase", "spread_phase", "root_unique", "pure_sigreg_root", "variance_below_one"],
+      "coq_verdict": "PASS",
+      "coq_covers": "core",
+      "coq_gap": "Coq proves the full global minimisation (parts a, b and the root in c) for the loss given by its closed form; not formalised: the evaluation of three Gaussian integrals and one two-point expectation that turn the integral definition of population SIGReg and L_pred into that closed form, and the arithmetic value of S_min.",
+      "check_script_passes": true,
+      "closest_prior_art": "Klindt, LeCun, Balestriero arXiv 2605.26379 (hard N(0,I) constraint, continuous latents, linear identifiability only for Gaussian; no discrete latents, no soft trade-off, no scale result); LeJEPA arXiv 2511.08544 (bounds on the EP statistic, no exact minimiser); Limits of SIGReg (empirical rescaling sensitivity).",
+      "confidence_true": 0.97,
+      "confidence_new": 0.6
+    }
+  ],
+  "ideas_considered": 8,
+  "ideas_discarded": [
+    "Exact symmetry group of the population LeJEPA loss over all data laws is O(d) (isometry argument plus N(c,I) test): true but near-trivial folklore",
+    "A non-constant affine encoder is a stationary point of scalar population LeJEPA only for a Gaussian latent (first variation plus injectivity of Gaussian convolution): known in substance, it is the Gaussian-uniqueness theorem of Klindt et al.",
+    "For a non-Gaussian 1D latent the optimal encoder is the monotone Gaussianising map, via a rearrangement inequality for the prediction term: Klindt et al. already state identifiability up to a monotone map, and I could not close the rearrangement proof for general kernels in the time",
+    "The per-direction SIGReg statistic is an ICA contrast whose maxima on the sphere are the independent-component axes for a hypercube latent: could not prove for all d; partly known from characteristic-function ICA",
+    "Closed-form SIGReg-optimal linear scale for uniform and Laplace latents: no closed form (erf equations)",
+    "Binary latent with embedding dimension d > 1 (Kummer 1F1 functions, threshold divided by d): could not prove global optimality; left as a stated conjecture",
+    "Second-order expansion of population LeJEPA at collapse in terms of the maximal correlation of the two views, with a 1/d dilution of the SIGReg curvature: only a local statement, novelty uncertain, dropped for time"
+  ]
+}

@@ -1,0 +1,10 @@
+n=1,d=1,exch=False: mu_id=0.4871 lam*_id=0.2311 mu_lin=0.1854  t=0.2s
+n=2,d=1,exch=False: mu_id=0.1370 lam*_id=0.0780 mu_lin=0.0676  t=0.2s
+n=3,d=2,exch=False: mu_id=0.0774 lam*_id=0.0872 mu_lin=0.0429  t=0.4s
+n=2,d=2,exch=True: mu_id=0.4059 lam*_id=0.3338 mu_lin=0.3647  t=1.0s
+n=3,d=2,exch=True: mu_id=0.4710 lam*_id=0.3676 mu_lin=0.4155  t=3.0s
+n=2,d=3,exch=False: mu_id=0.0706 lam*_id=0.1155 mu_lin=0.0095  t=3.5s
+n=2,d=3,exch=True: mu_id=0.4171 lam*_id=0.4357 mu_lin=0.3736  t=8.6s
+n=4,d=2,exch=False: mu_id=0.0055 lam*_id=0.0067 mu_lin=0.0004  t=9.3s
+elapsed 9.6s
+CHECK PASS

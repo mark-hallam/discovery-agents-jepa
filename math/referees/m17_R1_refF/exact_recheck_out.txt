@@ -1,0 +1,2 @@
+k=1 d=2: double-quadrature S-S* = -5.972e-10;  EXACT S-S* = 8.13734e-10  (atoms kept 63);  genuine counterexample: False
+k=1 d=10: double-quadrature S-S* = -3.661e-09;  EXACT S-S* = 2.1962e-9  (atoms kept 85);  genuine counterexample: False

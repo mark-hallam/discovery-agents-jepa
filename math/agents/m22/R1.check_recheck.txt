@@ -1,0 +1,2 @@
+random instances tested: 8; all tests passed
+CHECK PASS

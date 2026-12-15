@@ -1,0 +1,111 @@
+virial_cr_derive
+     : forall e k mu alpha : R,
+       0 <= k ->
+       0 < alpha ->
+       is_derive
+         (fun t : R_AbsRing => (1 + t) * (1 + t) * e - mu / 2 * ln (1 + alpha * ((1 + t) * (1 + t) * k))) 0
+         (2 * e - mu * alpha * k / (1 + alpha * k))
+Axioms:
+ClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+Classical_Prop.classic : forall P : Prop, P \/ ~ P
+virial_cr_stationary_iff
+     : forall e k mu alpha : R,
+       0 <= k ->
+       0 < alpha ->
+       2 * e - mu * alpha * k / (1 + alpha * k) = 0 <-> e = mu / 2 * (alpha * k / (1 + alpha * k))
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+virial_cr_pred_bound
+     : forall e k mu alpha : R,
+       0 <= k -> 0 < alpha -> 0 < mu -> e = mu / 2 * (alpha * k / (1 + alpha * k)) -> e < mu / 2
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+virial_cr_water_level
+     : forall k r mu alpha : R,
+       0 < k ->
+       0 < alpha ->
+       0 < mu ->
+       2 * k * (1 - r) = mu / 2 * (alpha * k / (1 + alpha * k)) ->
+       1 - mu * alpha / 4 < r /\ r < 1 /\ k = mu / (4 * (1 - r)) - 1 / alpha
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+virial_cr_loss_value
+     : forall e k mu alpha : R,
+       e = mu / 2 * (alpha * k / (1 + alpha * k)) ->
+       e - mu / 2 * ln (1 + alpha * k) = mu / 2 * (alpha * k / (1 + alpha * k) - ln (1 + alpha * k))
+Axioms:
+ClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+Classical_Prop.classic : forall P : Prop, P \/ ~ P
+psi_derive
+     : forall k mu alpha : R,
+       0 <= k ->
+       0 < alpha ->
+       is_derive (fun x : R_AbsRing => mu / 2 * (alpha * x / (1 + alpha * x) - ln (1 + alpha * x))) k
+         (- (mu / 2) * (alpha * alpha * k) / ((1 + alpha * k) * (1 + alpha * k)))
+Axioms:
+ClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+Classical_Prop.classic : forall P : Prop, P \/ ~ P
+virial_mo_derive
+     : forall e k nu : R,
+       is_derive
+         (fun t : R_AbsRing =>
+          (1 + t) * (1 + t) * e + nu * (((1 + t) * (1 + t) * k - 1) * ((1 + t) * (1 + t) * k - 1))) 0
+         (2 * e - 4 * nu * k * (1 - k))
+Axioms:
+ClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+Classical_Prop.classic : forall P : Prop, P \/ ~ P
+virial_mo_stationary_iff
+     : forall e k nu : R, 2 * e - 4 * nu * k * (1 - k) = 0 <-> e = 2 * nu * k * (1 - k)
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+virial_mo_variance_le_one
+     : forall e k nu : R, 0 <= e -> 0 < k -> 0 < nu -> e = 2 * nu * k * (1 - k) -> k <= 1
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+virial_mo_level
+     : forall k r nu : R,
+       0 < k -> 0 < nu -> 2 * k * (1 - r) = 2 * nu * k * (1 - k) -> k = 1 - (1 - r) / nu /\ 1 - nu < r
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+virial_mo_loss_value
+     : forall e k nu : R, e = 2 * nu * k * (1 - k) -> e + nu * ((k - 1) * (k - 1)) = nu * (1 - k * k)
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+VERDICT: PASS (compiled; MAIN theorems: virial_cr_derive virial_cr_stationary_iff virial_cr_pred_bound virial_cr_water_level virial_cr_loss_value psi_derive virial_mo_derive virial_mo_stationary_iff virial_mo_variance_le_one virial_mo_level virial_mo_loss_value; only standard-library axioms)

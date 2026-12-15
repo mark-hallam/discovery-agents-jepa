@@ -1,0 +1,23 @@
+{"result": "m63/R1", "referee": "refO",
+ "numeric_attack": {"tests_run": 6428, "counterexample_found": false, "detail": "attack.py: S via direct char-fn quadrature and kernel form (agree 1e-8); (b) scalar on mean-zero discrete/heavy-tailed/skewed laws scales 1e-4..100 + mpmath; (b) matrix, (c) at and below lam*_id, (e) with optimal LS predictor at lam*_lin, d in {1,2,3,5}; (d),(f) descent and eps^2 coefficient above threshold incl. negative rho. Only 2 'failures' of size 1e-17/1e-20 at exact threshold = float roundoff; attack_threshold_mp.py (60 digits, exactly lam*, worst direction) gives strictly positive margin ~w^4."},
+ "proof": {"verdict": "correct_with_minor_gaps", "first_error": "none", "gaps": ["Corollary does not say which mu (mu_id or mu_lin); holds for each in its setting, vacuous when mu=0", "(d) 'largest lam' wording when mu_id=0 gives lam*=0 outside (0,1); then collapse is never a minimiser, consistent with the proof"], "citations_relied_on_unverified": []},
+ "coq": {"what_coq_proves_plain": "(1) For all real y,b: low(y,b) <= kern(y,b), where kern(y,b)=sqrt(2pi)e^{-(y-b)^2/2}-2sqrt(pi)e^{-y^2/4}+sqrt(2pi/3) and low is the quadratic-plus-phi minorant. (2) For any finitely supported centred law, sum_ij p_i p_j kern(y_i,y_j) >= S0 - c0 Var + 2sqrt(pi)(sqrt2-1) E phi(y^2/4). (3) Real algebra: if mu T <= Lp, S0-(c0/d)T <= Rg, T>=0, lam c0 <= (1-lam) mu d, then lam S0 <= (1-lam)Lp + lam Rg (non-strict).", "covers": "core", "fidelity_issues": ["Kernel form of S (Step 1) assumed, not derived from the characteristic-function integral", "Only finitely supported laws; extension to general laws, sphere average, strictness/uniqueness, Rayleigh/least-squares bounds and parts (d),(f) are not formalised (the author states this)"]},
+ "parts": [
+  {"part": "(a) Reg(0)=S0, L(0)=lam S0", "status": "written_proof_checked_by_referee"},
+  {"part": "(b) scalar inequality S >= S0 - c0 Var + 2sqrt(pi)(sqrt2-1)E phi(y^2/4)", "status": "machine_checked"},
+  {"part": "(b) matrix bound Reg(W) >= S0-(c0/d)tr(W Sbar W^T), equality only at W=0", "status": "written_proof_checked_by_referee"},
+  {"part": "(c) identity predictor: collapse unique global min iff lam <= lam*_id (sufficiency)", "status": "written_proof_checked_by_referee"},
+  {"part": "(d) eps^2 expansion and sharpness for identity predictor", "status": "written_proof_checked_by_referee"},
+  {"part": "(e) linear predictor global minimum below mu_lin threshold", "status": "written_proof_checked_by_referee"},
+  {"part": "(f) linear predictor sharpness under exchangeable second moments", "status": "written_proof_checked_by_referee"},
+  {"part": "mu_id=2(1-rho_1), mu_lin=1-max rho_i^2 under exchangeability", "status": "written_proof_checked_by_referee"},
+  {"part": "Corollary: dimension dilution d >= lam c0/((1-lam)mu)", "status": "written_proof_checked_by_referee"}
+ ],
+ "objections": [
+  {"claim": "(c) fails at exact threshold lam*_id (float test showed L-lam S0 = -2e-17)", "test": "attack_threshold_mp.py: 60-digit check at exact lam*, n=d=1, along v*, w in {1e-6..10}; min normalized margin 0.0081 > 0", "outcome": "refuted"},
+  {"claim": "(b) matrix bound fails for d>=3 (Monte Carlo over u gave violations)", "test": "attack.py with exact spherical second-moment design (unions of +/- orthonormal bases): 0 violations; the failures came from MC sampling error", "outcome": "refuted"},
+  {"claim": "Corollary leaves mu unspecified", "test": "R1.md STATEMENT, Corollary line: 'mu' undefined; true for mu_id (via (c)) and mu_lin (via (e))", "outcome": "confirmed"}
+ ],
+ "overall": "PASS",
+ "narrowed_statement": "",
+ "one_line_reason": "No counterexample in 6400+ adversarial checks; every proof step verified; Coq faithfully proves the scalar-inequality core and final algebra, and the rest is correct elementary analysis."}

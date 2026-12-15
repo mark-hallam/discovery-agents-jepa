@@ -1,0 +1,182 @@
+{
+ "m17": {
+  "area": "A",
+  "profile": "S1",
+  "profile_version": "S1.v1",
+  "profile_name": "Einstein",
+  "model": "claude-fable-5-2",
+  "round": 1,
+  "prompt_sha": "6731e0aa3168",
+  "prompt_words": 996
+ },
+ "m42": {
+  "area": "A",
+  "profile": "S4",
+  "profile_version": "S4.v1",
+  "profile_name": "Feynman",
+  "model": "claude-fable-5-2",
+  "round": 1,
+  "prompt_sha": "ce83e505d9ad",
+  "prompt_words": 992
+ },
+ "m08": {
+  "area": "A",
+  "profile": "P",
+  "profile_version": "P.v1",
+  "profile_name": "Plain, no profile",
+  "model": "claude-fable-5-2",
+  "round": 1,
+  "prompt_sha": "72283dd886f3",
+  "prompt_words": 857
+ },
+ "m63": {
+  "area": "B",
+  "profile": "S2",
+  "profile_version": "S2.v1",
+  "profile_name": "Newton",
+  "model": "claude-fable-5-2",
+  "round": 1,
+  "prompt_sha": "34daad2c8cc2",
+  "prompt_words": 966
+ },
+ "m29": {
+  "area": "B",
+  "profile": "S5",
+  "profile_version": "S5.v1",
+  "profile_name": "Faraday",
+  "model": "claude-fable-5-2",
+  "round": 1,
+  "prompt_sha": "18629d4fc51f",
+  "prompt_words": 964
+ },
+ "m51": {
+  "area": "B",
+  "profile": "P",
+  "profile_version": "P.v1",
+  "profile_name": "Plain, no profile",
+  "model": "claude-fable-5-2",
+  "round": 1,
+  "prompt_sha": "a506aa88f14a",
+  "prompt_words": 833
+ },
+ "m05": {
+  "area": "C",
+  "profile": "S3",
+  "profile_version": "S3.v1",
+  "profile_name": "Darwin",
+  "model": "claude-fable-5-2",
+  "round": 1,
+  "prompt_sha": "ea6540be8059",
+  "prompt_words": 976
+ },
+ "m36": {
+  "area": "C",
+  "profile": "S6",
+  "profile_version": "S6.v1",
+  "profile_name": "Noether",
+  "model": "claude-fable-5-2",
+  "round": 1,
+  "prompt_sha": "9e064097d68f",
+  "prompt_words": 970
+ },
+ "m74": {
+  "area": "C",
+  "profile": "P",
+  "profile_version": "P.v1",
+  "profile_name": "Plain, no profile",
+  "model": "claude-fable-5-2",
+  "round": 1,
+  "prompt_sha": "0d029cd6727f",
+  "prompt_words": 845
+ },
+ "m22": {
+  "area": "D",
+  "profile": "S2",
+  "profile_version": "S2.v1",
+  "profile_name": "Newton",
+  "model": "claude-fable-5-2",
+  "round": 1,
+  "prompt_sha": "c0170c760a73",
+  "prompt_words": 1003
+ },
+ "m88": {
+  "area": "D",
+  "profile": "S4",
+  "profile_version": "S4.v1",
+  "profile_name": "Feynman",
+  "model": "claude-fable-5-2",
+  "round": 1,
+  "prompt_sha": "2a0432f47d3e",
+  "prompt_words": 1005
+ },
+ "m13": {
+  "area": "D",
+  "profile": "P",
+  "profile_version": "P.v1",
+  "profile_name": "Plain, no profile",
+  "model": "claude-fable-5-2",
+  "round": 1,
+  "prompt_sha": "7e22903a8753",
+  "prompt_words": 870
+ },
+ "m47": {
+  "area": "E",
+  "profile": "S6",
+  "profile_version": "S6.v1",
+  "profile_name": "Noether",
+  "model": "claude-fable-5-2",
+  "round": 1,
+  "prompt_sha": "64aa67ac8204",
+  "prompt_words": 949
+ },
+ "m91": {
+  "area": "E",
+  "profile": "S1",
+  "profile_version": "S1.v1",
+  "profile_name": "Einstein",
+  "model": "claude-fable-5-2",
+  "round": 1,
+  "prompt_sha": "6324e58f4c9d",
+  "prompt_words": 963
+ },
+ "m60": {
+  "area": "E",
+  "profile": "P",
+  "profile_version": "P.v1",
+  "profile_name": "Plain, no profile",
+  "model": "claude-fable-5-2",
+  "round": 1,
+  "prompt_sha": "417f91ea9bd1",
+  "prompt_words": 824
+ },
+ "m03": {
+  "area": "F",
+  "profile": "S3",
+  "profile_version": "S3.v1",
+  "profile_name": "Darwin",
+  "model": "claude-fable-5-2",
+  "round": 1,
+  "prompt_sha": "f36a0b0c9287",
+  "prompt_words": 970
+ },
+ "m79": {
+  "area": "F",
+  "profile": "S5",
+  "profile_version": "S5.v1",
+  "profile_name": "Faraday",
+  "model": "claude-fable-5-2",
+  "round": 1,
+  "prompt_sha": "b8629ac6bd3b",
+  "prompt_words": 970
+ },
+ "m34": {
+  "area": "F",
+  "profile": "P",
+  "profile_version": "P.v1",
+  "profile_name": "Plain, no profile",
+  "model": "claude-fable-5-2",
+  "round": 1,
+  "prompt_sha": "34ec9b835c53",
+  "prompt_words": 839
+ }
+}

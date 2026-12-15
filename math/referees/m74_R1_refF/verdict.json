@@ -1,0 +1,24 @@
+{"result": "m74/R1", "referee": "refF",
+ "numeric_attack": {"tests_run": 1169, "counterexample_found": false, "detail": "attack.py (independent, from statement only): kernel form vs direct quadrature for discrete/Cauchy/Gaussian/uniform/mixed laws and raw MC over u in d=2,3; bounds over 400 random discrete laws d<=50 plus minimisation; large-c limits for discrete (incl. atom at 0, coincident atoms), Cauchy, Cantor, near-atomic mixtures, d=1,2; eventual reversal for adversarial mixtures (c_0 up to ~1.9e6); Gaussian closed form incl. singular Sigma, d up to 1000; shape of G, v*=6.71582889, c*=2.59149163, bracket by interval arithmetic. 0 failures after fixing 3 referee-side numerical artefacts."},
+ "proof": {"verdict": "correct", "first_error": "none", "gaps": ["Step 10 (N(0,I_d) is the unique zero of SIGReg_pop) is a sketch: needs measurability of u -> S_P(u), a.e.-u to all-u via continuity of u -> psi_u(t), then Cramer-Wold; all standard and fillable.", "Existence of v* by IVT and the limit g -> 1/sqrt3 are written-proof only (trivial)."], "citations_relied_on_unverified": []},
+ "coq": {"what_coq_proves_plain": "For the real function g(v)=1/sqrt(1+2v)-2/sqrt(2+v)+1/sqrt3: g(1)=0; g(0)=1-sqrt2+1/sqrt3; g strictly decreasing on [0,1] and strictly increasing on [1,inf); g(v)>0 for v>=0, v!=1; g(v)<1/sqrt3 for v>=0; g(v)<g(0) for 0<v<=6.7158; g(v)>g(0) for v>=6.7159; (1/sqrt3)/g(0)=1/(1+sqrt3-sqrt6). Standard-library axioms only; recompiled by referee: PASS.", "covers": "core", "fidelity_issues": ["Covers the deterministic core of (f) (and the constants in (b),(c)); the probabilistic parts (a) kernel form, (b) bounds, (c) limit for general P, (d) universal reversal, (e) Gaussian closed form, and IVT existence of v* are not formalised. The author states this explicitly; 'deterministic core of (b),(c)' means only the numerical constants kappa_0 and the ratio."]},
+ "parts": [
+  {"part": "(a) kernel form of S_P(u) and L_P(c)", "status": "written_proof_checked_by_referee"},
+  {"part": "(b) L_P(0)=kappa_0 and 0<=L_P(c)<sqrt(2pi)(1+1/sqrt3)", "status": "written_proof_checked_by_referee"},
+  {"part": "(c) large-scale limit via atoms; kappa_inf for atomless P; ratio 3.539", "status": "written_proof_checked_by_referee"},
+  {"part": "(c) ratio identity kappa_inf/kappa_0 = 1/(1+sqrt3-sqrt6)", "status": "machine_checked"},
+  {"part": "(d) universal reversal for every atomless P in every d", "status": "written_proof_checked_by_referee"},
+  {"part": "(e) Gaussian closed form L=E_u G(c^2 u'Sigma u), G(c^2) for Sigma=I", "status": "written_proof_checked_by_referee"},
+  {"part": "(f) shape of G: zero at 1, monotonicity, G<kappa_inf, G(0)=kappa_0", "status": "machine_checked"},
+  {"part": "(f) G -> kappa_inf and existence/uniqueness of v*", "status": "written_proof_checked_by_referee"},
+  {"part": "(f) bracket 6.7158<v*<6.7159, c* in (2.5914,2.5916), ranking vs collapse for N(0,I_d)", "status": "machine_checked"},
+  {"part": "N(0,I_d) is the unique global minimiser of SIGReg_pop", "status": "written_proof_checked_by_referee"}
+ ],
+ "objections": [
+  {"claim": "Kernel form (a) or bounds (b) might fail for heavy-tailed or degenerate laws", "test": "attack.py sections (a),(b): Cauchy, single atoms up to |y|=60, d up to 50, Nelder-Mead min of L = 8.6e-6 >= 0", "outcome": "refuted"},
+  {"claim": "Reversal (d) might fail for atomless laws with a near-atom at 0 (plateau below kappa_0)", "test": "attack.py section (d): mixture 0.7 N(0,1e-12)+0.3 N(0,1e6) has L(1)=0.1937<kappa_0 but L>kappa_0 for c>1.94e6", "outcome": "refuted"},
+  {"claim": "Framing only (WHY section, not STATEMENT): 'collapsed encoder fixed at 0.409' holds only for z=0; a constant z=a!=0 has larger SIGReg_pop and for |a|>=1.1774 (d=1) it exceeds kappa_inf, so no rescaled Gaussian ranks below it", "test": "objections.py: a=1 gives 1.19305, a=2 gives 2.64973; threshold a=1.177410023", "outcome": "confirmed"}
+ ],
+ "overall": "PASS",
+ "narrowed_statement": "",
+ "one_line_reason": "No counterexample in 1169 adversarial checks; proof correct line by line; Coq faithfully proves the deterministic core of (f) and the constants, with the probabilistic parts honestly left to a correct written proof."}

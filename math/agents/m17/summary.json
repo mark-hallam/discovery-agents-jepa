@@ -1,0 +1,31 @@
+{
+  "agent": "m17",
+  "results": [
+    {
+      "id": "R1",
+      "title": "The exact minimiser of population SIGReg on a k-dimensional subspace of R^d is a non-Gaussian heavy-tailed variance mixture, with a Pythagoras identity and a positive floor S*(k,d)",
+      "claim_type": "theorem",
+      "statement_one_line": "For every law mu on a k-dim subspace V of R^d (k<d): SIGReg_pop(mu) = S*(k,d) + int E_v|psi_mu(sv)-psi*(s)|^2 D(s) ds with psi*(s) = exp(-s^2/2) ell(s^2)/ell(s^2/2), ell(x) = Gamma(b)U(b,(3-k)/2,x), b=(d-k)/2; the unique minimiser has c.f. psi*, is a Gaussian variance mixture with variances >= 1, is not Gaussian, has covariance (d-3)/(k-3) P for k>=4 and infinite variance for k<=3; the floor S* also bounds laws on affine translates of V.",
+      "coq_main_theorems": ["pythagoras", "floor_bound", "floor_unique", "phase_floor", "variance_formula", "variance_exceeds_trace_match"],
+      "coq_verdict": "PASS",
+      "coq_covers": "core",
+      "coq_gap": "Coq proves the pointwise weighted least-squares (Pythagoras) identity, floor, uniqueness and the phase inequality for finite weighted sums, plus the variance algebra. Not formalised: the direction decomposition and passage to expectations, the Gaussian/Beta integrals, the continuity argument, existence of the minimiser (which cites Bondesson 1979 and self-decomposability of generalized gamma convolutions, plus a Laplace-transform limit for k=1), non-Gaussianity and the moment computation.",
+      "check_script_passes": true,
+      "closest_prior_art": "LeJEPA (arXiv 2511.08544: N(0,I) is the unique zero of SIGReg, no support constraint); KerJEPA (arXiv 2512.19605) and sliced-kernel/MMD views of SIGReg (convexity in the law is standard there; checked only at search-result level); UR-JEPA/LeWorldModel (empirical harm of the isotropic target in low-dimensional worlds); Bondesson 1979 (beta-prime laws are generalized gamma convolutions), used as an ingredient. No statement of the subspace-constrained minimiser found in two quick searches.",
+      "confidence_true": 0.85,
+      "confidence_new": 0.65
+    }
+  ],
+  "ideas_considered": 9,
+  "ideas_discarded": [
+    "Closed form of SIGReg for N(0,C) as Carlson Dirichlet averages (1/AGM in d=2, R_F in d=3): true but only a restatement of a formula, weak",
+    "Equal nonzero eigenvalues are optimal among rank-k Gaussians: numerically true in all cases tried, could not prove (1-D profile h is not convex, objective not Schur-convex)",
+    "Optimal Gaussian eigenvalue lambda* > 1: true and easy (h' < 0 on (0,1)) but weak and close to the known rescaling sensitivity",
+    "lambda* = d/k exactly: false numerically (1.4736 vs 1.5 for k=2, d=3)",
+    "Symmetry breaking (unequal eigenvalues at the rank-k Gaussian optimum): false numerically",
+    "SIGReg_pop is an MMD with kernel sqrt(2pi) 1F1(1/2; d/2; -|x-y|^2/2): true but known from sliced-kernel work and KerJEPA-style kernel views",
+    "Nonlinear encoders can drive SIGReg to 0 at intrinsic dimension k < d (space-filling maps): trivial",
+    "Large-d fixed-k asymptotics lambda*/d via chi-square mixtures: no clean closed form in the time",
+    "Strict inequality and exact floor for affine subspaces with nonzero offset: only the non-strict bound kept"
+  ]
+}

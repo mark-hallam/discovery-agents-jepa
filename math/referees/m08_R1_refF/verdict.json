@@ -1,0 +1,78 @@
+{
+ "result": "m08/R1",
+ "referee": "refF",
+ "numeric_attack": {
+  "tests_run": 76,
+  "counterexample_found": false,
+  "detail": "attack.py (sections T1-T9, run in parallel via run_all.sh, outputs out_T*.txt) plus follow-ups t3b_recheck.py, t9b_convergence.py, t9d_d3k1.py, example_8_1.py. Verified: U-formula vs Beta definition of N; E1 form (3,1); m>0 for 20 (d,k) up to 512; exact identity (a) for non-symmetric atomic k=1 laws to 1e-9; full-sphere Monte Carlo vs identity (a) for (5,2),(4,3),(3,1); complete monotonicity/Hankel PSD of the T' Laplace transform for (2,1),(3,1),(3,2),(4,1); 2E[T]=(d-3)/(k-3) for 7 pairs; E T=inf for 7 pairs with k<=3; SIGReg_pop(mu*)=m from the definition (to 1e-16 / 5e-22 after adaptive quadrature); best Gaussian strictly above m; paper example d=8,k=1 reproduced. Five initial FAIL flags were all referee-side quadrature artefacts and were resolved with adaptive quadrature. The scale-mixture QP for k>=2 and the k=1 atomic-grid QP did not finish (machine load)."
+ },
+ "proof": {
+  "verdict": "correct_with_minor_gaps",
+  "first_error": "none",
+  "gaps": [
+   "Step 13: passage from 'Gaussian with real radial characteristic function' to mean 0 and C = sigma^2 I is stated without detail (trivial).",
+   "Step 9: rho'(x) = c/2 + kappa(x) uses continuity of kappa on (0,inf), which is implicit (kappa is a Laplace transform, so it holds).",
+   "Steps 10-11: the existence of T rests on the cited GGC property of beta-prime laws; not re-derived by the referee."
+  ],
+  "citations_relied_on_unverified": [
+   "Bondesson 1979 (Ann. Probab. 7, 965-979) / Thorin 1977: beta-prime densities are generalized gamma convolutions (real, standard, correctly applied with beta=(k-1)/2>0; checked only numerically via complete monotonicity at 4 (d,k))",
+   "Feller vol. II XIII.7 (e^{-psi} with psi(0)=0 and psi' CM is the Laplace transform of an infinitely divisible law) and XIII.1 continuity theorem: standard, statements as quoted are correct"
+  ]
+ },
+ "coq": {
+  "what_coq_proves_plain": "For any finite nonempty list of pairs (w_i,p_i) with w_i>0 and real x,y: sum w_i((x-p_i)^2+y^2) = W((x - sum w_i p_i/W)^2 + y^2) + (sum w_i p_i^2 - (sum w_i p_i)^2/W); hence it is >= the floor, with equality iff x = weighted mean and y = 0; the floor is >= 0 and > 0 if two p_i differ (two-point closed form w1 w2 (p1-p2)^2/(w1+w2)); a single pair gives floor 0. Plus the rational identity 1/(t+x) - 1/(2t+x) = t/((t+x)(2t+x)) > 0 and (a+b-3/2)/(a-3/2) = (d-3)/(k-3) > d/k for 3<k<d. Only standard-library axioms, no admits; recompiled PASS.",
+  "covers": "core",
+  "fidelity_issues": [
+   "Coq covers only a finite-sum analogue of the pointwise step 4 (expectation over the continuous law of r replaced by a finite weighted sum) and elementary algebra; the sphere-to-Beta reduction, all integrals and limit interchanges, existence of T (part b) and the limit arguments of part c are not formalised. The author's FORMALISED section states this accurately, so there is no misrepresentation."
+  ]
+ },
+ "parts": [
+  {
+   "part": "(a) exact decomposition SIGReg_pop - m = 2 E_w int N(s/sqrt2)|Phi(sw)-Psi*(s)|^2 ds, hence floor",
+   "status": "written_proof_checked_by_referee"
+  },
+  {
+   "part": "(a) m(d,k) > 0",
+   "status": "written_proof_checked_by_referee"
+  },
+  {
+   "part": "(a) equality iff Phi(xi) = Psi*(|xi|) for all xi",
+   "status": "written_proof_checked_by_referee"
+  },
+  {
+   "part": "(b) existence of T >= 1/2 with the stated Laplace transform",
+   "status": "relies_on_citation"
+  },
+  {
+   "part": "(b) mu* = law of sqrt(2T) Q g attains m and is the unique minimiser",
+   "status": "written_proof_checked_by_referee"
+  },
+  {
+   "part": "(c1) mu* not Gaussian; every Gaussian on V strictly above m",
+   "status": "written_proof_checked_by_referee"
+  },
+  {
+   "part": "(c2) k>=4: Cov(z*) = ((d-3)/(k-3)) P_V and (d-3)/(k-3) > d/k",
+   "status": "written_proof_checked_by_referee"
+  },
+  {
+   "part": "(c3) k<=3: E|z*|^2 = infinity",
+   "status": "written_proof_checked_by_referee"
+  }
+ ],
+ "objections": [
+  {
+   "claim": "A centred Gaussian scale mixture beats the floor at (d,k)=(2,1),(3,1) (QP value 8.4e-6 / 1.9e-5 below m)",
+   "test": "attack.py T3 (out_T3T4.txt); re-evaluated in t3b_recheck.py (out_T3b.txt): same mixture with adaptive quadrature is 4.94e-5 ABOVE m; (3,1) via t9d_d3k1.py",
+   "outcome": "refuted"
+  },
+  {
+   "claim": "SIGReg_pop(mu*) differs from m at (3,2),(3,1),(8,2) (gaps 2.4e-6, 4.4e-4, 3.6e-5)",
+   "test": "attack.py T9 (out_T8T9.txt); t9b_convergence.py 3,2 / 8,2 (diff ~1e-16, 0.0) and t9d_d3k1.py (diff 5.3e-22 at (3,1))",
+   "outcome": "refuted"
+  }
+ ],
+ "overall": "PASS",
+ "narrowed_statement": "",
+ "one_line_reason": "No counterexample in 76 checks (all apparent failures were referee quadrature artefacts); proof steps 1-16 check, existence of T rests on a real, correctly applied classical theorem (beta-prime laws are GGC); Coq faithfully covers the finite-sum core of step 4 as the author says."
+}

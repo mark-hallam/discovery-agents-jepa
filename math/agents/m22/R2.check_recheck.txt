@@ -1,0 +1,3 @@
+converged fully-trained MLP stationary points: {'cr': 3, 'mo': 2}
+stationary points verified: 21
+CHECK PASS

@@ -1,0 +1,19 @@
+{"result": "m74/R2", "referee": "refO",
+ "numeric_attack": {"tests_run": 2700, "counterexample_found": false, "detail": "(i) checked to 1e-25 at beta in {0,1e-3,..,0.999999,1}; cf reduction checked by simulation; (ii) direct sphere average for d=2,3 matches formula to ~1e-14; M recomputed 4.1252768849; (iii) sup ratio |sqrt(2pi)F-cx^4|/x^5 = 0.0963 << M (apparent small-x violations were 40-digit cancellation, gone at 200 digits); (iii),(iv) hold for d in 1..1000, a in [1e-3,1]; d^4 W_d(1) -> 1.3679."},
+ "proof": {"verdict": "correct", "first_error": "none", "gaps": ["M given numerically only (statement defines M as the integral, so harmless)", "series bound |a_m| <= A_m and Theta closed form asserted briefly, routine", "bound (iii) is loose: true sup constant is about 0.0963, not an error"], "citations_relied_on_unverified": []},
+ "coq": {"what_coq_proves_plain": "F(0)=0; 0.109 < sqrt(2pi)F(1) < 0.110; real-algebra inequality |h^2 - b^8t^8/144| <= b^10(t^4 Th/6 + Th^2) given h = -(bt)^4/12 + th, |th| <= b^6 Th, 0<=b<=1; 105-1260/d <= d^4 m4(d) <= 105 and 0 <= d^4 m5(d) <= 945/d for real d>=1; statement (iii)'s averaged bound implies (iv); 105*35/3888 = (35/36)^2.", "covers": "peripheral", "fidelity_issues": ["none: R2.md FORMALISED section correctly states that (i), (ii), the series bound, integration and sphere moments are left to the written proof"]},
+ "parts": [
+  {"part": "(i) per-direction closed form S(u)=sqrt(2pi)F(beta^2)", "status": "written_proof_checked_by_referee"},
+  {"part": "(ii) SIGReg_pop = sqrt(2pi)E F(a^2 u1^2), depends only on a", "status": "written_proof_checked_by_referee"},
+  {"part": "(ii) W_d(0)=0 and W_d(a)>0 for a in (0,1]", "status": "written_proof_checked_by_referee"},
+  {"part": "(iii) |sqrt(2pi)F(x)-c x^4| <= M x^5 and averaged bound", "status": "written_proof_checked_by_referee"},
+  {"part": "(iv) non-asymptotic d^-4 rate given (iii), and the constant", "status": "machine_checked"},
+  {"part": "(iv) limit d^4 W_d(a) -> sqrt(2pi/3)(35/36)^2 a^8", "status": "written_proof_checked_by_referee"},
+  {"part": "monotonicity of W_d in a (explicitly not claimed)", "status": "unproven_or_conjecture"}],
+ "objections": [
+  {"claim": "(iii) fails for tiny x (ratio exceeds M at x<=1e-9)", "test": "attack.py at 40 digits vs tinyx.py at 200 digits", "outcome": "refuted"},
+  {"claim": "Beta-law averaging formula in (ii) might not match the definition E_u S(u)", "test": "check_ii.py: d=2,3, a=0.6,1 direct vs formula", "outcome": "refuted"},
+  {"claim": "M value 4.12528 might be wrong", "test": "attack.py mpmath quad: 4.1252768849", "outcome": "refuted"}],
+ "overall": "PASS",
+ "narrowed_statement": "",
+ "one_line_reason": "No counterexample in 2700 high-precision tests; every proof step checks; Coq faithfully covers only the algebraic steps and (iii)=>(iv), as the author states."}

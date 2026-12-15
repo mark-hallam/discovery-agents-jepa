@@ -1,0 +1,17 @@
+{"result": "m22/R2", "referee": "refO",
+ "numeric_attack": {"tests_run": 424, "counterexample_found": false, "detail": "300 finite-difference checks of the B-gradient formulas (d=1..6), 120 BFGS-found stationary points of linear JEPA with free output layer on exchangeable data checking (i)-(v) incl. level law per eigen-direction, mpmath psi monotonicity at extreme parameters (one 40-digit precision tie, gone at 150 digits), sympy algebra for (iv). No failures."},
+ "proof": {"verdict": "correct", "first_error": "none", "gaps": ["Coq-adjacent: strict sign of psi' and L_pred <= nu d/2 only in the written proof (trivial, checked by referee)"], "citations_relied_on_unverified": []},
+ "coq": {"what_coq_proves_plain": "For scalars (d=1): derivative at t=0 of (1+t)^2 e - (mu/2) ln(1+alpha(1+t)^2 k) and of (1+t)^2 e + nu((1+t)^2 k-1)^2, stationarity iff e = (mu/2) alpha k/(1+alpha k) resp. e = 2 nu k(1-k); e < mu/2; loss-value identities; derivative of psi; k <= 1; level-law algebra assuming e = 2k(1-r).", "covers": "core", "fidelity_issues": ["Only d = 1; general-d matrix calculus and diagonalisation not formalised", "Exchangeability step e = 2k(1-r) is assumed as a hypothesis, so 'proves the theorem completely in d=1' slightly overstates", "psi strict decrease and L_pred <= nu d/2 not stated in Coq"]},
+ "parts": [
+  {"part": "(i) CR output-stationary iff E = (mu alpha/2) K (I+alpha K)^-1", "status": "written_proof_checked_by_referee"},
+  {"part": "(ii) MO output-stationary iff E = 2 nu K (I-K)", "status": "written_proof_checked_by_referee"},
+  {"part": "(iii) CR: EK=KE, L_pred formula < mu d/2, L_cr = sum psi, psi strictly decreasing", "status": "written_proof_checked_by_referee"},
+  {"part": "(iv) MO: EK=KE, K <= I, L_pred <= nu d/2, L_mo = nu(d - ||K||_F^2)", "status": "written_proof_checked_by_referee"},
+  {"part": "(v) level law under exchangeable views and collapse corollary", "status": "written_proof_checked_by_referee"},
+  {"part": "d=1 scalar core of (i)-(v)", "status": "machine_checked"}],
+ "objections": [
+  {"claim": "psi might not be strictly decreasing at tiny alpha*k (observed tie psi(1e-20)=psi(1e-19) at mu=100, alpha=1e-4)", "test": "attack.py Test 3 at mp.dps=40 vs 150", "outcome": "refuted"},
+  {"claim": "Coq does not cover general d or the exchangeability identity, despite 'completely in d=1' wording", "test": "R2.coq_recheck.txt: virial_cr_water_level / virial_mo_level take 2*k*(1-r) = ... as hypothesis; all theorems are over scalars R", "outcome": "confirmed"}],
+ "overall": "PASS",
+ "narrowed_statement": "",
+ "one_line_reason": "Statement true under all attacks, proof is a correct elementary matrix-calculus argument, Coq faithfully covers the scalar (d=1) deterministic core as stated."}

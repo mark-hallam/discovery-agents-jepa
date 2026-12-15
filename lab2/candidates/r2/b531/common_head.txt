@@ -1,0 +1,42 @@
+import time, math, numpy as np, torch, torch.nn as nn, torch.nn.functional as F
+
+EMB_DIM = 16
+
+def sigreg(z, n_dirs=64, n_t=17):
+    # Epps-Pulley statistic of random 1-D projections against N(0,1)
+    D = z.shape[1]
+    A = torch.randn(D, n_dirs, device=z.device); A = A / A.norm(dim=0, keepdim=True)
+    p = z @ A
+    t = torch.linspace(-5, 5, n_t, device=z.device)
+    pt = p.unsqueeze(-1) * t
+    re = torch.cos(pt).mean(0); im = torch.sin(pt).mean(0)
+    target = torch.exp(-0.5 * t ** 2)
+    err = (re - target) ** 2 + im ** 2
+    w = torch.exp(-0.5 * t ** 2)
+    return torch.trapezoid(err * w, t, dim=-1).mean() * z.shape[0]
+
+def shift_all(img):
+    # img (B,1,8,8) -> (9,B,1,8,8): every shift by up to 1 pixel (zero padded)
+    p = F.pad(img, (1, 1, 1, 1))
+    return torch.stack([p[:, :, dy:dy + 8, dx:dx + 8] for dy in range(3) for dx in range(3)], 0)
+
+def patch_mask(B, gen, n_drop):
+    rank = torch.rand(B, 16, generator=gen).argsort(1).argsort(1)
+    nd = n_drop.view(B, 1) if isinstance(n_drop, torch.Tensor) else n_drop
+    keep = (rank >= nd).float()
+    return keep.view(B, 1, 4, 4).repeat_interleave(2, 2).repeat_interleave(2, 3)
+
+def make_view(x, gen, n_drop=4):
+    # per-sample shift by up to 1 pixel, then drop n_drop of 16 2x2 patches per sample
+    B = x.shape[0]
+    allv = shift_all(x.view(B, 1, 8, 8))
+    img = allv[torch.randint(0, 9, (B,), generator=gen), torch.arange(B)]
+    mask = patch_mask(B, gen, n_drop)
+    return torch.cat([(img * mask).reshape(B, 64), mask.reshape(B, 64)], 1)
+
+def clean_view(x):
+    return torch.cat([x, torch.ones_like(x)], 1)
+
+def set_lr(opt, frac, base=1e-3, warm=0.03):
+    lr = base * (frac / warm if frac < warm else 0.02 + 0.98 * 0.5 * (1 + math.cos(math.pi * min(1.0, (frac - warm) / (1 - warm)))))
+    for g in opt.param_groups: g["lr"] = lr

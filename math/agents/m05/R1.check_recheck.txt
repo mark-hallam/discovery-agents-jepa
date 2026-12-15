@@ -1,0 +1,2 @@
+elapsed 6.4s
+CHECK PASS

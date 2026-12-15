@@ -1,0 +1,42 @@
+{
+  "agent": "m51",
+  "results": [
+    {
+      "id": "R1",
+      "title": "Collapse dichotomy for linear LeJEPA with population SIGReg, arbitrary centred data",
+      "claim_type": "theorem",
+      "statement_one_line": "For z = Wx, any centred data with finite second moments, L = a E|Wx-Wx'|^2 + b SIGReg_pop: W=0 is the unique global minimiser iff a*mu_min >= b*kappa/d (kappa = sqrt(2pi)(1-2^(-3/2)), mu_min = lambda_min(Sigma^-1/2 Delta Sigma^-1/2)), and otherwise is not a local minimiser; in LeJEPA weights lam* = d*mu_min/(d*mu_min+kappa).",
+      "coq_main_theorems": ["sigreg_pointwise_core", "sigreg_pointwise_strict", "sigreg_bookkeeping", "collapse_threshold_assembly"],
+      "coq_verdict": "PASS",
+      "coq_covers": "core",
+      "coq_gap": "Coq proves the integrand-level inequality behind S(Y) >= s0 - kappa Var(Y), its strictness, the constant bookkeeping and the final threshold arithmetic. Not formalised: Gaussian integrals/Fubini for the kernel form, taking expectations (independence, zero mean), the sphere average E[uu^T]=I/d, the measure-zero strictness argument, and all of part (b) (dominated-convergence limit).",
+      "check_script_passes": true,
+      "closest_prior_art": "LeJEPA (2511.08544) boundedness of the EP loss; KerJEPA (2512.19605) kernel form; Drive vs Decay and Ziyin et al. 2023 for local/linearised collapse thresholds of other losses. No threshold in lam, constant kappa or global distribution-free statement found.",
+      "confidence_true": 0.95,
+      "confidence_new": 0.6
+    },
+    {
+      "id": "R2",
+      "title": "Per-direction threshold and rank bound for linear LeJEPA with population SIGReg on Gaussian data",
+      "claim_type": "theorem",
+      "statement_one_line": "For x ~ N(0,Sigma) and a canonical pair Delta p = mu Sigma p, p^T Sigma p = 1: L(W) - L(W - t (W Sigma p) p^T) >= (2t-t^2)(a mu - b kappa/d)|W Sigma p|^2 (strict if W Sigma p != 0, t>0); hence every local minimiser drops each direction with a mu >= b kappa/d and has rank <= #{i: a mu_i < b kappa/d}.",
+      "coq_main_theorems": ["sigreg_gauss_slope", "sigreg_gauss_slope_weak", "drop_direction_assembly"],
+      "coq_verdict": "PASS",
+      "coq_covers": "core",
+      "coq_gap": "Coq proves the scalar slope lemma st(v)-st(w) >= -(1-2^(-3/2))(v-w) in full and the final arithmetic. Not formalised: the Gaussian integral giving S = sqrt(2pi) st(v), the matrix identities for W_t, the sphere average, the limit t->0 and the rank linear algebra.",
+      "check_script_passes": true,
+      "closest_prior_art": "Drive vs Decay (linearised per-mode stability, unstable-mode count tracks rank); linear SSL = CCA results for VICReg/Barlow Twins; Littwin et al. 2407.03475. Those are local/dynamical or for other regularisers; this is an exact statement at every local minimiser of the SIGReg loss, Gaussian data only.",
+      "confidence_true": 0.93,
+      "confidence_new": 0.55
+    }
+  ],
+  "ideas_considered": 8,
+  "ideas_discarded": [
+    "Boundedness and exact collapse value of population SIGReg as a standalone result: immediate from the known kernel (MMD) form, likely known; kept as a remark",
+    "Local Hessian threshold at W=0 only: subsumed by R1 and closest to linearised-stability prior art",
+    "R1 for non-centred data or an encoder with bias: the supporting-line argument fails pointwise for non-zero mean; could not prove",
+    "Per-direction dropping theorem for non-Gaussian data: projection changes the shape of the law, not only its variance; could not prove",
+    "Closed form for the optimal variance in the d=1 Gaussian case (always below 1): only an implicit equation, weaker",
+    "Collapse threshold for the truncated 17-point or finite-sample Epps-Pulley statistic: no time, results are population-only"
+  ]
+}

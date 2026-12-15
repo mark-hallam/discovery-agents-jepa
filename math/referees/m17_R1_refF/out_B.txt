@@ -1,0 +1,36 @@
+== T2: Pythagoras identity (i), LHS computed from the raw definition
+[ok  ] S* in (0, S(delta_0)) k=1 d=2 S*=0.0775590053224101
+[ok  ] Pythagoras N(0,0.0P) k=1 d=2 lhs=0.40892308193649 rhs=0.4089230819365
+[ok  ] Pythagoras N(0,0.3P) k=1 d=2 lhs=0.2461354186395 rhs=0.24613541863951
+[ok  ] Pythagoras N(0,1.0P) k=1 d=2 lhs=0.12154176368712 rhs=0.12154176368712
+[ok  ] Pythagoras N(0,2.0P) k=1 d=2 lhs=0.099381173403724 rhs=0.099381173403729
+[ok  ] Pythagoras N(0,7.0P) k=1 d=2 lhs=0.23810914819263 rhs=0.23810914819264
+[ok  ] Pythagoras two-point rho=0.8 k=1 d=2 lhs=0.15320420251684 rhs=0.15320420251681
+[ok  ] Pythagoras point mass (complex cf) rho=0.8 k=1 d=2 lhs=0.67623066349615 rhs=0.67623066349614
+[ok  ] Pythagoras two-point rho=2.5 k=1 d=2 lhs=1.0247281247803 rhs=1.0247281247803
+[ok  ] Pythagoras point mass (complex cf) rho=2.5 k=1 d=2 lhs=2.0735984626458 rhs=2.0735984626458
+[ok  ] S* in (0, S(delta_0)) k=2 d=3 S*=0.0364625313911254
+[ok  ] Pythagoras N(0,0.0P) k=2 d=3 lhs=0.4089230819365 rhs=0.4089230819365
+[ok  ] Pythagoras N(0,0.3P) k=2 d=3 lhs=0.19785984822581 rhs=0.19785984822582
+[ok  ] Pythagoras N(0,1.0P) k=2 d=3 lhs=0.054899447315668 rhs=0.054899447315668
+[ok  ] Pythagoras N(0,1.5P) k=2 d=3 lhs=0.041216556402146 rhs=0.041216556402147
+[ok  ] Pythagoras N(0,7.0P) k=2 d=3 lhs=0.27830593962173 rhs=0.27830593962173
+[ok  ] Pythagoras two-point rho=0.8 k=2 d=3 lhs=0.21008050436647 rhs=0.21008050436645
+[ok  ] Pythagoras point mass (complex cf) rho=0.8 k=2 d=3 lhs=0.58924509507595 rhs=0.58924509507593
+[ok  ] Pythagoras two-point rho=2.5 k=2 d=3 lhs=0.69517472134049 rhs=0.69517472134047
+[ok  ] Pythagoras point mass (complex cf) rho=2.5 k=2 d=3 lhs=1.6343297734055 rhs=1.6343297734055
+[ok  ] S* in (0, S(delta_0)) k=3 d=4 S*=0.0203686698263744
+[ok  ] Pythagoras N(0,0.0P) k=3 d=4 lhs=0.40892308193649 rhs=0.4089230819365
+[ok  ] Pythagoras N(0,0.3P) k=3 d=4 lhs=0.17579031989875 rhs=0.17579031989875
+[ok  ] Pythagoras N(0,1.0P) k=3 d=4 lhs=0.030354719134048 rhs=0.030354719134048
+[ok  ] Pythagoras N(0,1.333P) k=3 d=4 lhs=0.021938650608725 rhs=0.021938650608725
+[ok  ] Pythagoras N(0,7.0P) k=3 d=4 lhs=0.31320427014321 rhs=0.31320427014322
+[ok  ] Pythagoras two-point rho=0.8 k=3 d=4 lhs=0.24469510090287 rhs=0.24469510090284
+[ok  ] Pythagoras point mass (complex cf) rho=0.8 k=3 d=4 lhs=0.54523143013746 rhs=0.54523143013744
+[ok  ] Pythagoras two-point rho=2.5 k=3 d=4 lhs=0.52842467849681 rhs=0.52842467849679
+[ok  ] Pythagoras point mass (complex cf) rho=2.5 k=3 d=4 lhs=1.3900087486089 rhs=1.3900087486089
+[ok  ] S* in (0, S(delta_0)) k=1 d=10 S*=0.108437155506578
+[ok  ] Pythagoras N(0,0.0P) k=1 d=10 lhs=0.40892308193649 rhs=0.4089230819365
+[ok  ] Pythagoras N(0,0.3P) k=1 d=10 lhs=0.3668187637634 rhs=0.36681876376342
+[ok  ] Pythagoras N(0,1.0P) k=1 d=10 lhs=0.3008505310536 rhs=0.30085053105362
+[ok  ] Pythagoras N(0,10.0P) k=1 d=10 lhs=0.15806489905273 rhs=0.15806489905275

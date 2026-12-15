@@ -1,0 +1,48 @@
+sigreg_pointwise_core
+     : forall y c : R,
+       (2 - sqrt 2) * h (y * y / 4) <=
+       h ((y - c) * (y - c) / 2) + c * y * (1 - exp (- (y * y / 2))) - sqrt 2 * h (y * y / 4)
+Axioms:
+ClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+Classical_Prop.classic : forall P : Prop, P \/ ~ P
+sigreg_pointwise_strict
+     : forall y : R, y <> 0 -> 0 < (2 - sqrt 2) * h (y * y / 4)
+Axioms:
+ClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+Classical_Prop.classic : forall P : Prop, P \/ ~ P
+sigreg_bookkeeping
+     : forall EK EG v : R,
+       let s0 := sqrt (2 * PI) * (1 - sqrt 2 + / sqrt 3) in
+       let kappa := sqrt (2 * PI) * (1 - / (2 * sqrt 2)) in
+       sqrt (2 * PI) * EK - 2 * sqrt PI * EG + sqrt (2 * PI) * / sqrt 3 - (s0 - kappa * v) =
+       sqrt (2 * PI) * (EK - 1 + v - sqrt 2 * (EG - 1 + v / 4))
+Axioms:
+ClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+collapse_threshold_assembly
+     : forall a b d kappa mu s0 T Lp Sg : R,
+       0 < a ->
+       0 < b ->
+       0 < d ->
+       0 <= T ->
+       mu * T <= Lp ->
+       b * kappa / d <= a * mu ->
+       (s0 - kappa * T / d <= Sg -> b * s0 <= a * Lp + b * Sg) /\
+       (s0 - kappa * T / d < Sg -> b * s0 < a * Lp + b * Sg)
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+VERDICT: PASS (compiled; MAIN theorems: sigreg_pointwise_core sigreg_pointwise_strict sigreg_bookkeeping collapse_threshold_assembly; only standard-library axioms)

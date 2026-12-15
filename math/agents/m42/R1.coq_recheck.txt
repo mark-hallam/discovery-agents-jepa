@@ -1,0 +1,67 @@
+slice_expand
+     : forall (l : list (R * R)) (p q : R), F l p q = sA l * (p ^ 2 + q ^ 2) - 2 * sB l * p + sC l
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+slice_decomposition
+     : forall (l : list (R * R)) (p q : R),
+       l <> [] -> positive l -> F l p q = sA l * ((p - phistar l) ^ 2 + q ^ 2) + F l (phistar l) 0
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+slice_floor
+     : forall (l : list (R * R)) (p q : R), l <> [] -> positive l -> F l (phistar l) 0 <= F l p q
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+slice_floor_value
+     : forall l : list (R * R), l <> [] -> positive l -> F l (phistar l) 0 = sC l - sB l ^ 2 / sA l
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+slice_equality
+     : forall (l : list (R * R)) (p q : R),
+       l <> [] -> positive l -> F l p q = F l (phistar l) 0 <-> p = phistar l /\ q = 0
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+slice_floor_pos
+     : forall (l : list (R * R)) (c1 g1 c2 g2 : R),
+       positive l -> In (c1, g1) l -> In (c2, g2) l -> g1 <> g2 -> 0 < F l (phistar l) 0
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+moment_cauchy_schwarz
+     : forall l : list (R * R), positive l -> sB l ^ 2 <= sA l * sC l
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+optimal_scale
+     : forall k d : R, k <> 3 -> ((k - 1) / 2 + (d - k) / 2 - 1) / ((k - 1) / 2 - 1) = (d - 3) / (k - 3)
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+half_step_kernel
+     : forall t y : R, 0 < t -> 0 <= y -> (t + y) / (t + 2 * y) = 1 / 2 + 1 / 2 * (t / 2 / (t / 2 + y))
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+VERDICT: PASS (compiled; MAIN theorems: slice_expand slice_decomposition slice_floor slice_floor_value slice_equality slice_floor_pos moment_cauchy_schwarz optimal_scale half_step_kernel; only standard-library axioms)

@@ -1,0 +1,168 @@
+{
+ "cluster": "C6",
+ "sub_claims": [
+  {
+   "claim": "(A) Whitened SIGReg W(Z)=SIGReg_pop(Sigma^(-1/2)(Z-mu)) is invariant under every invertible affine map, and so is linear-probe accuracy.",
+   "verdict": "KNOWN",
+   "nearest_sources": [
+    {
+     "title": "Ebner and Henze, Tests for multivariate normality: a critical review with emphasis on weighted L2-statistics (TEST 2020)",
+     "url": "https://arxiv.org/pdf/2004.07332",
+     "opened": true,
+     "what_it_states": "Introduction and display (1.1), Sec. 2: statistics built from scaled residuals S_n^(-1/2)(X_j - mean) that depend on them only up to orthogonal transformation are affine invariant; every weighted L2 (BHEP-type) statistic is. Same argument applies to the sliced average because the uniform measure on the sphere is rotation invariant.",
+     "difference": "none beyond applying it to the sliced (SIGReg) average and to probe accuracy, both one-line"
+    },
+    {
+     "title": "Ebner, Edelmann, Henze, Ouimet, Richards, The Spectra of the Henze-Zirkler and Henze-Wagner Operators for BHEP Tests",
+     "url": "https://arxiv.org/html/2609.28464v1",
+     "opened": true,
+     "what_it_states": "Standardising by sample mean and covariance makes the BHEP statistic invariant under every nonsingular affine transformation.",
+     "difference": "none"
+    }
+   ],
+   "reason": "Standard invariance argument for standardised characteristic-function tests (Baringhaus-Henze line). Folklore; a few lines."
+  },
+  {
+   "claim": "(B) Closed form: in the two-class homoscedastic Gaussian model, after whitening, every projection is the symmetric mixture 0.5N(+-s,1-s^2), s=a<u,m>, its SIGReg term is F(s) (explicit three-term Gaussian expression; equivalently sqrt(2pi)F(s^2) in R2's notation), and W = G_d(a)=E_u F(a u_1) depends on the encoder only through a=sqrt(delta^T Sigma^-1 delta) (equivalently only through probe accuracy). Includes F(1)=0.109357 for d=1.",
+   "verdict": "PARTLY_KNOWN",
+   "nearest_sources": [
+    {
+     "title": "Ebner and Henze, Bahadur efficiencies of the Epps-Pulley test for normality",
+     "url": "https://ar5iv.labs.arxiv.org/html/2106.13962",
+     "opened": true,
+     "what_it_states": "Theorem 3.1: limit in probability of the standardised Epps-Pulley statistic under any alternative with finite variance is E exp(-beta^2(Y1-Y2)^2/2) - (2/sqrt(1+beta^2)) E exp(-beta^2 Y1^2/(2(1+beta^2))) + 1/sqrt(1+2beta^2). With beta=1 and Y the mixture, this is F/sqrt(2pi) by plugging in Gaussian expectations.",
+     "difference": "Our F is the explicit evaluation of this published functional for the symmetric two-component mixture, plus the sphere average and the reduction to one parameter a. No source evaluates it for this mixture."
+    },
+    {
+     "title": "KerJEPA: Kernel Discrepancies for Euclidean Self-Supervised Learning",
+     "url": "https://arxiv.org/pdf/2512.19605v1",
+     "opened": true,
+     "what_it_states": "Theorem 7: sliced Epps-Pulley (SIGReg) equals an MMD to N(0,I) with kernel 1F1(1/2;d/2;-gamma|x-y|^2); Prop. 10 closed-form Gaussian-kernel MMD to a Gaussian. Closed forms only for Gaussian prior, not mixtures.",
+     "difference": "mixture evaluation not given"
+    },
+    {
+     "title": "Limits of SIGReg for Label-Free Model Selection (Pandya, NeurIPS 2026), abstract page only",
+     "url": "https://neurips.cc/virtual/2026/162774",
+     "opened": true,
+     "what_it_states": "Abstract: for centered Gaussian embeddings the population SIGReg depends only on covariance eigenvalues; controlled mixtures at identity covariance studied empirically. Full paper not opened (OpenReview behind browser check).",
+     "difference": "If the full paper has a mixture formula, this may be KNOWN; could not check."
+    },
+    {
+     "title": "LeJEPA Features Are Not Isotropic, and Should Not Be (arXiv 2611.31216; note: this arXiv id is NOT the Limits of SIGReg paper)",
+     "url": "https://arxiv.org/pdf/2611.31216",
+     "opened": true,
+     "what_it_states": "Prop. B.1: closed-form expectation of the SIGReg statistic for a single Gaussian N(0,Sigma) with r equal nonzero eigenvalues, with 1/(d(d+2)) sphere-moment factors. No mixture.",
+     "difference": "different model (single Gaussian)"
+    }
+   ],
+   "reason": "Routine exercise: Gaussian-kernel expectations of Gaussian mixtures have standard closed forms and the population EP functional is published (Ebner-Henze Thm 3.1; Baringhaus-Henze 1988 for multivariate). The one-parameter reduction is Sherman-Morrison. A specialist would call this folklore; the specific formula was not found in print."
+  },
+  {
+   "claim": "(C) Probe accuracy in the model is Phi(a/sqrt(1-a^2)), with a^2 = q/(1+q), q = delta^T Sigma_w^-1 delta (within-class Mahalanobis), i.e. a is the total-covariance Mahalanobis norm.",
+   "verdict": "KNOWN",
+   "nearest_sources": [
+    {
+     "title": "Pivotal Estimation of Linear Discriminant Analysis in High Dimensions",
+     "url": "https://arxiv.org/pdf/2309.09831",
+     "opened": true,
+     "what_it_states": "Sec. 2.1: optimal (Bayes) misclassification rate for two Gaussian classes with common covariance is Phi(-Delta/2), Delta = Mahalanobis distance between class means.",
+     "difference": "With means +-delta, Delta=2sqrt(q), giving acc=Phi(sqrt q); the change of variable to a via Sherman-Morrison is one line."
+    },
+    {
+     "title": "Radojicic, Nordhausen, Virta, Large-sample properties of unsupervised estimation of the linear discriminant using projection pursuit (EJS 2021)",
+     "url": "https://utupub.fi/bitstream/10024/157522/1/21-EJS1956.pdf",
+     "opened": true,
+     "what_it_states": "Sec. 2.2: two-class mixture with group covariance Sigma + beta h h'; quantities f = (u'h)^2/(u'Sigma u) and f/(1+beta f) structure from the same rank-one update; Fisher direction Sigma^-1 h.",
+     "difference": "none of substance"
+    }
+   ],
+   "reason": "Textbook LDA (Anderson). Folklore."
+  },
+  {
+   "claim": "(D) F is strictly increasing on [0,1] with F(0)=0, so W is a strictly increasing function of probe accuracy over the whole model class: lower whitened SIGReg always selects the worse encoder (total rank reversal), with the chance-level encoder the unique minimiser. (R2 proves only the weaker part: W(0)=0 < W(a) for a>0, and conjectures monotonicity.)",
+   "verdict": "PARTLY_KNOWN",
+   "nearest_sources": [
+    {
+     "title": "Limits of SIGReg for Label-Free Model Selection (Pandya, NeurIPS 2026), abstract page only",
+     "url": "https://neurips.cc/virtual/2026/162774",
+     "opened": true,
+     "what_it_states": "Abstract: in controlled mixtures at identity covariance, SIGReg minimisation can select a chance-level representation over one with perfect linear-probe accuracy (selection regret 0.892 +- 0.012), empirical.",
+     "difference": "Our claim proves it for every pair in the family and after full affine normalisation (they report 162x scale sensitivity and propose a normalisation convention). Full paper not read."
+    },
+    {
+     "title": "Radojicic, Nordhausen, Virta, Large-sample properties of unsupervised estimation of the linear discriminant using projection pursuit (EJS 2021)",
+     "url": "https://utupub.fi/bitstream/10024/157522/1/21-EJS1956.pdf",
+     "opened": true,
+     "what_it_states": "Lemma 1 and eq. B.2 (Sec. 2.2): in the two-class Gaussian mixture, squared excess kurtosis of a projection is beta^2(1-6beta)^2 f^4/(1+beta f)^4, strictly increasing in the separation f, maximised at the Fisher LDA direction; cites Pena-Prieto for kurtosis extremal at LDA direction.",
+     "difference": "This is the leading-order (kurtosis) analogue of the monotonicity; our claim is for the full Epps-Pulley functional, where monotonicity needs the single-crossing argument (Steps 6-10)."
+    },
+    {
+     "title": "Ebner and Henze, Bahadur efficiencies of the Epps-Pulley test for normality",
+     "url": "https://ar5iv.labs.arxiv.org/html/2106.13962",
+     "opened": true,
+     "what_it_states": "Theorem 3.1 functional and its local expansion b(theta)=Delta_beta theta^2 + O(theta^3); consistency against all non-normal alternatives.",
+     "difference": "positivity (W>0 for a>0) is immediate from consistency; strict monotonicity in separation not stated"
+    }
+   ],
+   "reason": "Positivity and unique minimiser at chance are immediate (consistency of the EP functional). The pair-reversal phenomenon is reported (empirically) in Limits of SIGReg, and monotonicity of the kurtosis index in separation is published. Strict monotonicity of the exact EP functional over the whole range was not found; it is a modest but genuine analytic lemma (sign/single-crossing argument with a tail bound), not deep. The interpretive point that non-Gaussianity of projections increases with cluster separation is classical projection-pursuit folklore."
+  },
+  {
+   "claim": "(E) Dimension law: F(s)/s^8 -> (35/3888)sqrt(2pi/3) as s->0 (leading term proportional to squared fourth cumulant), and d^4 W_d(a) -> (1225/1296)sqrt(2pi/3) a^8 = 1.3679 a^8; R2 adds the non-asymptotic bound |W_d(a) - c a^8 m_4(d)| <= M a^10 m_5(d) and |d^4 W_d - 1.368 a^8| <= (1260 c a^8 + 945 M a^10)/d.",
+   "verdict": "PARTLY_KNOWN",
+   "nearest_sources": [
+    {
+     "title": "Limits of SIGReg for Label-Free Model Selection (Pandya, NeurIPS 2026), abstract page only",
+     "url": "https://neurips.cc/virtual/2026/162774",
+     "opened": true,
+     "what_it_states": "Abstract: in the same mixture family, the score gap from Gaussian noise 'decreases sharply with dimension' at the tested sample and projection budgets; no rate given.",
+     "difference": "exact d^-4 rate, constant and a^8 dependence"
+    },
+    {
+     "title": "Ramdas et al., On the Decreasing Power of Kernel and Distance based Nonparametric Hypothesis Tests in High Dimensions (AAAI 2015)",
+     "url": "https://arxiv.org/pdf/1406.2083",
+     "opened": true,
+     "what_it_states": "Proposition 1, Corollary 1, Observations 1-3: Gaussian-kernel population MMD^2 for fixed-KL mean-shift alternatives decays with d (polynomially as 1/d with median bandwidth, faster otherwise).",
+     "difference": "different test (two-sample, unsliced) and alternative (mean shift); same 'kernel discrepancies go blind in high d' phenomenon"
+    },
+    {
+     "title": "LeJEPA Features Are Not Isotropic, and Should Not Be (arXiv 2611.31216; note: this arXiv id is NOT the Limits of SIGReg paper)",
+     "url": "https://arxiv.org/pdf/2611.31216",
+     "opened": true,
+     "what_it_states": "Prop. B.1 / Remarks B.3-B.4: SIGReg expectation for single Gaussians scales with sphere moments 2/(d(d+2)); variance term falls as 1/d.",
+     "difference": "second-moment (d^-2-type) effect for covariance deviations, not the fourth-cumulant d^-4 effect for mixtures"
+    },
+    {
+     "title": "Radojicic, Nordhausen, Virta, Large-sample properties of unsupervised estimation of the linear discriminant using projection pursuit (EJS 2021)",
+     "url": "https://utupub.fi/bitstream/10024/157522/1/21-EJS1956.pdf",
+     "opened": true,
+     "what_it_states": "eq. B.2: excess kurtosis of a whitened projection of the balanced mixture is a fixed function of separation, giving (kappa-3)^2 proportional to s^8 per direction.",
+     "difference": "combine with sphere moment E u_1^8 = 105/(d(d+2)(d+4)(d+6)) to get the d^-4 law; constant not stated anywhere found"
+    }
+   ],
+   "reason": "The exact constants were not found, but the derivation is routine: Taylor expansion h(x)=-x^4/12+O(x^6) (fourth-cumulant leading term of a symmetric perturbation), a Gaussian 8th moment, and standard sphere moments. A specialist would regard the d^-4 rate as an expected consequence (first nonvanishing cumulant mismatch is order 4, squared, diluted by u_1^8). The non-asymptotic bound in R2 is a careful but elementary addition. Practical message (signal ~1e-12 at d=1024, below sampling noise) is new as a quantitative statement but the qualitative phenomenon is in Limits of SIGReg."
+  }
+ ],
+ "queries_run": [
+  "\"Limits of SIGReg\" label-free model selection",
+  "arXiv 2611.31216 SIGReg",
+  "Pandya \"Limits of SIGReg\" pdf mixture chance-level selection regret dimension",
+  "SIGReg Gaussian mixture closed form probe accuracy chance level selected identity covariance arxiv",
+  "Epps-Pulley statistic power against Gaussian mixture alternative high dimension sliced characteristic function test d^-4",
+  "BHEP test population value Gaussian mixture alternative closed form Henze Wagner fixed alternatives limit",
+  "random projection normality test power decreases with dimension kurtosis projection pursuit d^-4 mixture of two Gaussians",
+  "Epps-Pulley test symmetric normal mixture scale/location mixture population value closed form characteristic function",
+  "SIGReg whitened affine invariant linear probe accuracy two Gaussian classes theory",
+  "sliced Wasserstein / sliced MMD random projections Gaussian mixture separation high dimension Diaconis Freedman",
+  "Ramdas Reddi Poczos Singh Wasserman decreasing power kernel distance tests high dimensions",
+  "sliced normality test random directions fourth cumulant kurtosis sphere average dimension decay spiked mixture",
+  "SIGReg mixture chance-level representation preferred perfect probe accuracy arxiv 2026 normalization convention 162",
+  "projection pursuit index Gaussian kernel characteristic function symmetric two-component normal mixture monotone in separation",
+  "Bayes error two Gaussian classes equal covariance Mahalanobis Phi(-Delta/2)"
+ ],
+ "could_not_open": [
+  "Limits of SIGReg full paper: https://openreview.net/forum?id=1ykWB6zkgH (OpenReview browser verification page; no arXiv or PDF link found)",
+  "Project Euclid copy of Radojicic et al. (bot protection; opened the utupub.fi mirror instead)",
+  "LeJEPA (arXiv 2511.08544) html: fetched, but Sections 4.3 and 6.2 (slicing/curse of dimensionality; loss vs probe accuracy) were not returned by the fetch tool"
+ ],
+ "search_limits": "The decisive unchecked source is the full Limits of SIGReg paper (only its abstract was readable); if it contains a two-component mixture formula, (B) and possibly (E) become KNOWN. Not opened: Baringhaus-Henze 1988, Henze-Wagner 1997, Henze 1997 extreme smoothing, Pena-Prieto 2001, Huber 1985, Diaconis-Freedman 1984, Hall 1989 Hermite projection index, MCR2/TCR and VICReg-line papers (judged irrelevant to this cluster). Note for the lab: arXiv 2611.31216 is 'LeJEPA Features Are Not Isotropic, and Should Not Be', not 'Limits of SIGReg'."
+}

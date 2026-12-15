@@ -1,0 +1,38 @@
+kernel_pointwise
+     : forall y b : R, low y b <= kern y b
+Axioms:
+ClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+Classical_Prop.classic : forall P : Prop, P \/ ~ P
+finite_law_collapse_bound
+     : forall (m : nat) (p y : nat -> R),
+       (forall i : nat, 0 <= p i) ->
+       sum_n p m = 1 ->
+       sum_n (fun i : nat => p i * y i) m = 0 ->
+       S0 - c0 * sum_n (fun i : nat => p i * y i ^ 2) m +
+       2 * sp * (sqrt 2 - 1) * sum_n (fun i : nat => p i * phi (y i ^ 2 / 4)) m <=
+       sum_n (fun i : nat => sum_n (fun j : nat => p i * p j * kern (y i) (y j)) m) m
+Axioms:
+ClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+Classical_Prop.classic : forall P : Prop, P \/ ~ P
+collapse_threshold_assembly
+     : forall lam mu d T Lp Rg : R,
+       0 < lam < 1 ->
+       0 < d ->
+       0 <= T ->
+       mu * T <= Lp ->
+       S0 - c0 / d * T <= Rg -> lam * c0 <= (1 - lam) * mu * d -> lam * S0 <= (1 - lam) * Lp + lam * Rg
+Axioms:
+ClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+VERDICT: PASS (compiled; MAIN theorems: kernel_pointwise finite_law_collapse_bound collapse_threshold_assembly; only standard-library axioms)

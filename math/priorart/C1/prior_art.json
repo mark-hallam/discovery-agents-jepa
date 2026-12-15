@@ -1,0 +1,170 @@
+{
+  "cluster": "C1",
+  "sub_claims": [
+    {
+      "claim": "Pythagoras decomposition and positive floor: for every law mu supported on a k-dimensional linear subspace V of R^d (k<d), population SIGReg satisfies S(mu) = S*(k,d) + E_v int D(s) |psi_mu(s v) - psi*(s)|^2 ds with D>0 and S*(k,d)>0, so S(mu) >= S*(k,d) with equality iff psi_mu(eta) = psi*(|eta|) on V.",
+      "verdict": "PARTLY_KNOWN",
+      "nearest_sources": [
+        {
+          "title": "KerJEPA: Kernel Discrepancies for Euclidean Self-Supervised Learning (Zimmermann, Wiltzer, Szeto, Alvarez-Melis, Mackey)",
+          "url": "https://arxiv.org/pdf/2512.19605v1",
+          "opened": true,
+          "what_it_states": "Theorem 7: SIGReg is an MMD with the explicit kernel kappa_d(x,y) = 1F1(1/2; d/2; -gamma |x-y|^2); Proposition 1: Epps-Pulley is a 1-D Gaussian-kernel MMD against N(0,sigma^2). No treatment of measures supported on a subspace, no constrained minimiser, no floor.",
+          "difference": "Our identity is what one gets by writing that MMD in Fourier form and completing the square over the orthogonal frequencies. KerJEPA does not do this step or state any consequence of it."
+        },
+        {
+          "title": "LeJEPA Features Are Not Isotropic, and Should Not Be (Das, Chaudhari), arXiv 2611.31216",
+          "url": "https://arxiv.org/pdf/2611.31216",
+          "opened": true,
+          "what_it_states": "Proposition B.1: expected (finite-batch) SIGReg on N(0,Sigma) with r equal nonzero eigenvalues d/r equals c0 + c1 (batch-2) 2 omega^2/(d(d+2)) up to third-order terms, omega^2/d^2 = 1/r - 1/d. Sec. 2.1: rank-r batches found by gradient descent score lower than Gaussian controls (numerical only).",
+          "difference": "A second-order expansion for one Gaussian family at variance d/r, about the finite-sample statistic. Not an exact identity, not a bound over all laws on the subspace, no minimiser."
+        },
+        {
+          "title": "UR-JEPA: Uniform Rectifiability as a Regularizer for JEPAs (Le), arXiv 2606.01443",
+          "url": "https://arxiv.org/html/2606.01443v1",
+          "opened": true,
+          "what_it_states": "Sec. 6.1, informally: the Epps-Pulley statistic is bounded away from zero at a point mass (no trivial point-mass minimum); SIGReg targets full-dimensional N(0,I_D).",
+          "difference": "Only the k=0 point-mass remark, no value, no general k."
+        },
+        {
+          "title": "Baringhaus, Ebner, Henze: The limit distribution of weighted L2-goodness-of-fit statistics under fixed alternatives (AISM 2017)",
+          "url": "https://www.ism.ac.jp/editsec/aism/pdf/s10463-016-0567-8.pdf",
+          "opened": true,
+          "what_it_states": "Theorem 1: T_n/n -> Delta = int z^2 dmu > 0 under a fixed alternative (BHEP/Epps-Pulley example with Delta_beta). Delta is treated as a distance; it is not minimised over a class and singular laws are not discussed.",
+          "difference": "Gives the population functional only; no subspace constraint."
+        }
+      ],
+      "reason": "The exact identity with weight D and the constant S*(k,d) was not found anywhere. But the structure is standard: SIGReg is a squared MMD (published, KerJEPA Thm 7), so restricting to laws on V and completing the square frequency by frequency is a Hilbert-space projection argument. Positivity of the loss on any proper subspace follows qualitatively from Cramer-Wold (LeJEPA). Depth: a short exercise for a specialist; folklore-level once the MMD view is taken. The content is in the explicit evaluation (next sub-claim), not in the decomposition itself."
+    },
+    {
+      "claim": "Closed forms: with ell(x) = int_0^inf e^{-xy} y^{b-1}(1+y)^{-(a+b)} dy = Gamma(b) U(b,(3-k)/2,x), b=(d-k)/2, a=(k-1)/2, the optimal radial characteristic function is psi*(s) = e^{-s^2/2} U(b,(3-k)/2,s^2)/U(b,(3-k)/2,s^2/2) and the floor is S*(k,d) = sqrt(2pi/3) - (1/Beta(k/2,b)) int e^{-3s^2/2} ell(s^2)^2/ell(s^2/2) ds, obtained from |P_V u|^2 ~ Beta(k/2,(d-k)/2).",
+      "verdict": "NOT_FOUND",
+      "nearest_sources": [
+        {
+          "title": "LeJEPA Features Are Not Isotropic, and Should Not Be (Das, Chaudhari), arXiv 2611.31216",
+          "url": "https://arxiv.org/pdf/2611.31216",
+          "opened": true,
+          "what_it_states": "Lemma B.1 (moments of a^T A a for a uniform on the sphere), Theorem B.2 (Beta law of inner products of unit vectors), Proposition B.1 (perturbative SIGReg value for a rank-r Gaussian). No hypergeometric function, no exact value.",
+          "difference": "Uses the same sphere geometry but only to second order and only for a Gaussian at variance d/r; no exact floor or optimal characteristic function."
+        },
+        {
+          "title": "LocaLeJEPA: Maximum Entropy Representations under Geometric Priors, arXiv 2610.28458",
+          "url": "https://arxiv.org/pdf/2610.28458",
+          "opened": true,
+          "what_it_states": "Props A.3-A.9: Bessel and 1F1 forms of the characteristic function of the uniform ball and its projections, used as a new SIGReg-style target. Nothing on standard SIGReg under a subspace constraint; Tricomi U does not appear.",
+          "difference": "Different object (a changed target), not the constrained optimum of standard SIGReg."
+        },
+        {
+          "title": "Limits of SIGReg for Label-Free Model Selection (Pandya), NeurIPS 2026",
+          "url": "https://neurips.cc/virtual/2026/162774",
+          "opened": true,
+          "what_it_states": "Abstract only: for centred Gaussian embeddings the population score averaged over directions depends only on the covariance eigenvalues; raw score shifts 162x under rescaling.",
+          "difference": "Gaussian inputs only, loss values not constrained minimisers. Full text not opened."
+        }
+      ],
+      "reason": "No source opened contains psi*, the Tricomi form, or any exact value of the constrained minimum. Depth: the ingredients are textbook (Beta law of the squared projection length of a uniform direction; the integral is DLMF 13.4.4), so the derivation is a routine computation of perhaps a page. Unpublished as far as this search shows, but a specialist would not call it deep."
+    },
+    {
+      "claim": "Existence and form of the minimiser: psi*(|eta|) is a genuine characteristic function on V; the unique minimiser is the Gaussian scale mixture sqrt(T) g, g ~ N(0,P_V), T >= 1, with E exp(-x(T-1)/2) = ell(x)/ell(x/2), obtained from self-decomposability of the beta-prime law (c = 1/2 component); T has an atom at 1 of mass 2^{-(d-k)/2} (k>=2); the case k=1 by a limiting argument (two of three agents; the third leaves k=1 as a conjecture).",
+      "verdict": "NOT_FOUND",
+      "nearest_sources": [
+        {
+          "title": "Bosch, Simon: On the infinite divisibility of inverse Beta distributions, arXiv 1405.4176",
+          "url": "https://arxiv.org/pdf/1405.4176",
+          "opened": true,
+          "what_it_states": "Main corollary: beta_{a,b}^{-s} is infinitely divisible for all a,b,s>0, and self-decomposable iff 2a+b+s+bs >= 1 (always true for s=1, the inverse Beta used here). Cites Bondesson 1992. States that the Laplace exponent does not seem expressible explicitly; no Tricomi ratio, no atom, no link to goodness-of-fit or SSL.",
+          "difference": "Supplies (and independently confirms) the one probabilistic tool the claim rests on. The application to SIGReg, the identification of the c=1/2 self-decomposability factor as the optimal mixing law, and the atom mass are not there."
+        },
+        {
+          "title": "Ismail, Kelker: Special Functions, Stieltjes Transforms and Infinite Divisibility (SIAM J. Math. Anal. 1979)",
+          "url": "https://bvbvf1.bib-bvb.de/vufind/PrimoRecord/cdi_proquest_journals_925083307",
+          "opened": false,
+          "what_it_states": "Search result only (record page not opened): classical source for infinite divisibility of F / beta-prime type laws via ratios of Tricomi functions, cited by agent m42.",
+          "difference": "Not verified; expected to be a tool, not the statement."
+        }
+      ],
+      "reason": "No source states that the constrained SIGReg optimum is a Gaussian scale mixture, nor the mixing law. The tool is classical and correctly applicable: beta-prime is a generalized gamma convolution (Bondesson 1979, not opened) and the inverse Beta is self-decomposable (Bosch-Simon, opened). Depth: this is the least routine part of the cluster, because a pointwise least-squares optimum of characteristic functions is not automatically positive definite, and recognising the ratio ell(x)/ell(x/2) as a self-decomposability factor is a real observation. Still a one-step application of a published theorem. The atom mass c^{k(0+)} = 2^{-b} is a standard fact about self-decomposable components (general statement not opened here). The k=1 limiting argument is elementary."
+    },
+    {
+      "claim": "Non-Gaussianity: the minimiser mu* is not Gaussian, so every Gaussian law supported on V (any mean, any covariance, including a point mass) has population SIGReg strictly above S*(k,d).",
+      "verdict": "NOT_FOUND",
+      "nearest_sources": [
+        {
+          "title": "LeJEPA Features Are Not Isotropic, and Should Not Be (Das, Chaudhari), arXiv 2611.31216",
+          "url": "https://arxiv.org/pdf/2611.31216",
+          "opened": true,
+          "what_it_states": "Sec. 2.1: gradient descent on points in a rank-r subspace (r=48 of d=64) finds batches whose SIGReg is lower than on any Gaussian control batch; SIGReg accepts rank 75% batches as isotropic Gaussian. The distribution of the optimised batches is not described.",
+          "difference": "Empirical, finite-sample, and about low-rank batches beating full-rank Gaussian controls. It does not say what the low-rank optimum is or that it is non-Gaussian; our claim characterises it exactly at population level."
+        },
+        {
+          "title": "Beyond Gaussian Worlds: Latent Geometry Matters for JEPAs, arXiv 2609.21656",
+          "url": "https://arxiv.org/pdf/2609.21656",
+          "opened": true,
+          "what_it_states": "Theorems 4.2-4.6 on identifiability for non-Gaussian latent geometries; notes informally that a 2-D latent cannot have a full-dimensional Gaussian image; conclusion mentions heavier-than-Gaussian targets as future work. SIGReg used only as an experimental regulariser.",
+          "difference": "No statement about what SIGReg forces on a low-dimensional support."
+        }
+      ],
+      "reason": "Not found as a statement. Given the closed form of psi* it is a short exercise (compare tails or iterate the functional equation), so it has no independent depth; its interest is interpretive."
+    },
+    {
+      "claim": "Second moments: for k >= 4, Cov(mu*) = ((d-3)/(k-3)) P_V, which exceeds the trace-matching value d/k; for k <= 3 (k<d), mu* has infinite second moment.",
+      "verdict": "NOT_FOUND",
+      "nearest_sources": [
+        {
+          "title": "LeJEPA Features Are Not Isotropic, and Should Not Be (Das, Chaudhari), arXiv 2611.31216",
+          "url": "https://arxiv.org/pdf/2611.31216",
+          "opened": true,
+          "what_it_states": "Proposition B.1 takes the rank-r Gaussian with per-direction variance d/r (trace d) as the reference low-rank law. No optimal variance is derived; (d-3)/(k-3) does not appear.",
+          "difference": "Our claim says the optimum is not at d/r but at (d-3)/(k-3), with infinite variance for k<=3."
+        },
+        {
+          "title": "UR-JEPA, arXiv 2606.01443",
+          "url": "https://arxiv.org/html/2606.01443v1",
+          "opened": true,
+          "what_it_states": "Motivates replacing the full-dimensional Gaussian target for low-dimensional data; no variance formula for SIGReg's own optimum.",
+          "difference": "No overlap beyond motivation."
+        }
+      ],
+      "reason": "The constant (d-3)/(k-3) and the infinite-variance threshold k<=3 were not found in any opened source or search result. Depth: once the mixture representation holds it is E[1/Beta((k-1)/2,(d-k)/2)], a two-line moment computation. A neat, checkable constant, not a deep one."
+    },
+    {
+      "claim": "Affine extension (agent m17 only): the same floor S*(k,d) lower-bounds population SIGReg for every law supported on an affine translate m+V (strictness not claimed).",
+      "verdict": "NOT_FOUND",
+      "nearest_sources": [
+        {
+          "title": "KerJEPA, arXiv 2512.19605",
+          "url": "https://arxiv.org/pdf/2512.19605v1",
+          "opened": true,
+          "what_it_states": "Theorem 7 (SIGReg as MMD). Nothing on affine or linear subspace supports.",
+          "difference": "None of the statement is there."
+        }
+      ],
+      "reason": "Not found, and trivial: a phase factor cannot lower a pointwise least-squares floor. A remark, not a result."
+    }
+  ],
+  "queries_run": [
+    "SIGReg minimizer low-rank subspace embeddings non-Gaussian floor Epps-Pulley sliced LeJEPA rank-deficient",
+    "\"Limits of SIGReg\" arXiv",
+    "LocaLeJEPA \"Maximum Entropy Representations under Geometric Priors\" arXiv 2610.28458",
+    "UR-JEPA manifold-shaped target SIGReg low-dimensional worlds theory",
+    "minimizer of maximum mean discrepancy over measures supported on a subset: characteristic function equals conditional expectation of target under spectral measure, projection of kernel mean embedding onto subspace",
+    "SIGReg dimensional collapse rank-deficient embeddings strictly positive lower bound population Epps-Pulley sliced \"subspace\" theorem 2026 (extended)",
+    "sliced Epps-Pulley OR \"sliced characteristic function\" distance distribution supported on lower-dimensional subspace optimal distribution \"scale mixture\" of Gaussians minimizer isotropic Gaussian target",
+    "self-decomposable distribution component Y_c atom at zero mass c^{k(0+)} compound Poisson \"self-decomposable\" Levy density k(0+) finite \"beta distribution of the second kind\"",
+    "Ismail Kelker 1979 \"Special functions, Stieltjes transforms and infinite divisibility\" Tricomi confluent hypergeometric ratio completely monotone F distribution infinitely divisible",
+    "best approximation in MMD of a Gaussian by a distribution supported on a linear subspace OR lower-dimensional manifold kernel \"characteristic function\" pointwise minimizer \"not positive definite\" OR \"scale mixture\"",
+    "BHEP test OR Epps-Pulley \"fixed alternatives\" limit weighted L2 statistic degenerate OR singular distribution supported on hyperplane minimal distance to normal characteristic function Baringhaus Ebner Henze",
+    "\"SIGReg\" \"heavy-tailed\" OR \"heavy tails\" OR \"scale mixture\" embeddings low intrinsic dimension optimum not Gaussian \"Two Rooms\" LeWorldModel analysis (extended)",
+    "\"Limits of SIGReg for Label-Free Model Selection\" Pandya arXiv population score Gaussian covariance eigenvalues closed form",
+    "sliced MMD OR \"sliced kernel\" discrepancy Gaussian target, measure constrained to k-dimensional subspace, projection length Beta(k/2,(d-k)/2), optimal characteristic function ratio, confluent hypergeometric U (extended)"
+  ],
+  "could_not_open": [
+    "Limits of SIGReg for Label-Free Model Selection: full text not found; only the NeurIPS abstract page was read. arXiv 2611.31216, suggested in the brief as its possible id, is a different paper (Das and Chaudhari, 'LeJEPA Features Are Not Isotropic, and Should Not Be'), which was opened.",
+    "LeJEPA arXiv 2511.08544v3 HTML: Section 4 and the appendix were only partly visible (Theorem 2 truncated, appendix proofs not read).",
+    "KerJEPA HTML: proof of Theorem 7 and Appendix E not visible; the statement of Theorem 7 was read from the PDF.",
+    "Bondesson 1979 (Ann. Probab.) and Bondesson 1992 (Lecture Notes in Statistics 76): not opened.",
+    "Ismail and Kelker 1979: search result only, not opened.",
+    "LeWorldModel (arXiv 2603.19312), SLIM, Epps and Pulley 1983, Baringhaus and Henze 1988, Henze and Wagner 1997: not opened."
+  ],
+  "search_limits": "About 25 minutes, 14 searches, 12 distinct documents opened. All page reads went through a summarising fetch tool on stored copies, some truncated at 100k characters, so a statement buried in an unread appendix could have been missed (LeJEPA appendix, KerJEPA Appendix E, the full Limits of SIGReg paper). Not checked: OpenReview and workshop papers, theses, blog posts beyond titles, non-English sources, papers posted in December 2026, the classical books on generalized gamma convolutions (for the atom-mass fact and for whether the c=1/2 factor of a beta-prime law is written out), the kernel-quadrature / kernel-herding literature on MMD projection onto constrained supports beyond one search, and the sliced-Wasserstein literature on degenerate targets. The mathematics of the claims was not re-verified here. NOT_FOUND is not a claim of priority."
+}

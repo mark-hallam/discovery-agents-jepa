@@ -1,0 +1,11 @@
+(a) k=3 d=4 tau>=1 only: minQP-S* = 1.431e-10  (S*=0.020368669826)  below S*: False
+(a) k=4 d=9 tau>=1 only: minQP-S* = 9.585e-12  (S*=0.030699247106)  below S*: False
+(a) k=2 d=3 tau>=1 only: minQP-S* = 8.177e-10  (S*=0.036462531391)  below S*: False
+(b) k=1 d=2 tau_max=3e+03: minQP-S* = 3.433e-04  below S*: False
+(b) k=1 d=2 tau_max=1e+08: minQP-S* = 1.087e-06  below S*: False
+(b) k=1 d=2 tau_max=1e+16: minQP-S* = -5.972e-10  below S*: True
+(b) k=1 d=2 tau_max=1e+40: minQP-S* = -5.113e-10  below S*: True
+(b) k=1 d=10 tau_max=3e+03: minQP-S* = 1.623e-03  below S*: False
+(b) k=1 d=10 tau_max=1e+08: minQP-S* = 4.603e-06  below S*: False
+(b) k=1 d=10 tau_max=1e+16: minQP-S* = -3.661e-09  below S*: True
+(b) k=1 d=10 tau_max=1e+40: minQP-S* = -3.649e-09  below S*: True

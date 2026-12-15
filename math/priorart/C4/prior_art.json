@@ -1,0 +1,135 @@
+{
+ "cluster": "C4",
+ "sub_claims": [
+  {
+   "claim": "(a) Closed form. For a batch y_1..y_N, EP_N = (sqrt(2pi)/N) sum_{j,k} exp(-(y_j-y_k)^2/2) - 2 sqrt(pi) sum_j exp(-y_j^2/4) + N sqrt(2pi/3); its expectation over an i.i.d. batch is T_N(Y) = N S(Y) + sqrt(2pi)(1 - E exp(-(Y-Y')^2/2)), i.e. N times the population statistic plus a diagonal (V-statistic) bias term.",
+   "verdict": "KNOWN",
+   "nearest_sources": [
+    {
+     "title": "LeJEPA: Provable and Scalable Self-Supervised Learning Without the Heuristics (Balestriero, LeCun), arXiv 2511.08544",
+     "url": "https://arxiv.org/pdf/2511.08544v2",
+     "opened": true,
+     "what_it_states": "Theorem 6 (minibatch bias): E[L_hat_n(theta)] = L(theta) + (1/N) * integral w(t)(1 - |phi_P(t)|^2) dt, 'both the loss and its derivative have a bias of order O(1/n)'; text after it: bias 'not a concern even for minibatches as small as 16'; U-statistic debiasing or sample splitting named as unexplored alternatives. EP is defined as N * integral |phi_hat - phi|^2 w dt over the whole line (Sec. 4.2.3).",
+     "difference": "none in substance: multiply Theorem 6 by N and evaluate the integral with the Gaussian weight to get sqrt(2pi)(1 - E exp(-V^2/2)). Our file only makes the Gaussian integrals explicit."
+    },
+    {
+     "title": "Shared Gaussianization: What Gaussian Regularizers Certify About Contrastive Learning, and What They Miss (Zhao, Chen, Zhang, Zou, Che), arXiv 2610.10299",
+     "url": "https://arxiv.org/pdf/2610.10299",
+     "opened": true,
+     "what_it_states": "Proposition 4: plug-in estimator satisfies E J_hat_V = J(P) + (1/B) E_{a,t}[1 - |phi_Z(ta)|^2] (cites LeJEPA Thm 6 for SIGReg's finite-sample bias); Proposition 5: the off-diagonal U-statistic is unbiased.",
+     "difference": "none for the bias identity (stated for their shared-Gaussianization statistic, same computation)."
+    },
+    {
+     "title": "Baringhaus, Ebner, Henze: The limit distribution of weighted L2-goodness-of-fit statistics under fixed alternatives, with applications. Ann. Inst. Stat. Math. 69 (2017)",
+     "url": "https://www.ism.ac.jp/editsec/aism/pdf/s10463-016-0567-8.pdf",
+     "opened": true,
+     "what_it_states": "Closed form of the BHEP statistic (unnumbered display after Eq. (3)-(4)): T_n = (1/n) sum_{j,k} exp(-beta^2 |Y_j-Y_k|^2/2) - 2(1+beta^2)^{-d/2} sum_j exp(-beta^2 |Y_j|^2/(2(1+beta^2))) + n(1+2 beta^2)^{-d/2}. With d=1, beta=1 and the factor sqrt(2pi) from an unnormalised weight this is exactly Step 1 of our proof. (Same form goes back to Epps-Pulley 1983 / Baringhaus-Henze 1988, not opened.)",
+     "difference": "none for the sample closed form (theirs is with standardised data; ours unstandardised, a trivial change)."
+    }
+   ],
+   "reason": "The bias identity is LeJEPA's own Theorem 6 and is restated in Shared Gaussianization Prop. 4; the Gaussian-kernel closed form is the classical BHEP/Epps-Pulley formula. The agent's own note already concedes (a) is not new. Depth: textbook V-statistic computation."
+  },
+  {
+   "claim": "(b) Batch size 1. T_1(Y) - T_1(0) = 2 sqrt(pi) E[1 - exp(-Y^2/4)] >= 0 with equality iff Y = 0 a.s.; hence for any encoder, data and lam in (0,1], complete collapse z = 0 is the unique global minimiser of the expected batch-size-1 LeJEPA loss.",
+   "verdict": "PARTLY_KNOWN",
+   "nearest_sources": [
+    {
+     "title": "LeJEPA: Provable and Scalable Self-Supervised Learning Without the Heuristics (Balestriero, LeCun), arXiv 2511.08544",
+     "url": "https://arxiv.org/pdf/2511.08544v2",
+     "opened": true,
+     "what_it_states": "Theorem 6 bias formula (above). No statement about N = 1 or about collapse minimising the finite-batch statistic; the paper says SIGReg 'eliminates collapsed shortcut solutions entirely' and recommends batch >= 128.",
+     "difference": "Our claim is the N = 1 evaluation: population term and bias term cancel in |psi|^2, leaving const - 2 sqrt(pi) E exp(-Y^2/4). A two-line corollary, not stated there."
+    },
+    {
+     "title": "Shared Gaussianization: What Gaussian Regularizers Certify About Contrastive Learning, and What They Miss (Zhao, Chen, Zhang, Zou, Che), arXiv 2610.10299",
+     "url": "https://arxiv.org/pdf/2610.10299",
+     "opened": true,
+     "what_it_states": "Prop. 4(2)-(3): 'For every B >= 2, no aligned uniform law minimizes E J_hat_V'; along the extremal family the plug-in minimiser has pair cosine 1 - 4/B + O(B^-2); the bias comes from diagonal terms and is lowered by concentration (raising |phi_Z|). Results stated for B >= 2 only; B = 1 never discussed.",
+     "difference": "Same mechanism (diagonal bias rewards concentration) is published, for a normalised/sphere statistic and B >= 2. The explicit statement that at B = 1 the regulariser is minimised only by total collapse at the origin was not found."
+    },
+    {
+     "title": "UR-JEPA: Uniform Rectifiability as a Regularizer for JEPA (Le), arXiv 2606.01443",
+     "url": "https://arxiv.org/html/2606.01443v1",
+     "opened": true,
+     "what_it_states": "Sec. 6.1 (informal): the Epps-Pulley statistic 'is bounded away from zero, so L_pred + SIGReg has no trivial point-mass minimum'.",
+     "difference": "Opposite informal belief in the literature; our (b) shows it fails for the expected minibatch loss at N = 1. Not prior art, but shows the statement is not commonly written down."
+    }
+   ],
+   "reason": "No source states the N = 1 result, but it is immediate from the published bias formula or simply from EP_1(y) = integral |e^{ity} - e^{-t^2/2}|^2 w dt = const - 2 sqrt(pi) exp(-y^2/4). Depth: a short exercise; a specialist would call it folklore/trivial (batch size 1 is also outside any practical regime, and with one sample no distributional test is meaningful). Its value is as a clean counterexample to 'SIGReg cannot be minimised by collapse', not as a theorem."
+  },
+  {
+   "claim": "(c) Global tangent bound for N >= 2: T_N(Y) >= T_N(0) - c_N Var(Y) for every finite-variance Y, with c_N = sqrt(pi)((N-1) sqrt2 - N/2) = N c_P - sqrt(2pi) > 0, c_P = sqrt(2pi)(1 - 2^{-3/2}); equality iff Y = 0; the constant is sharp (it is the small-scale slope of T_N(eps Y) at eps = 0 for centred Y).",
+   "verdict": "NOT_FOUND",
+   "nearest_sources": [
+    {
+     "title": "LeJEPA: Provable and Scalable Self-Supervised Learning Without the Heuristics (Balestriero, LeCun), arXiv 2511.08544",
+     "url": "https://arxiv.org/pdf/2511.08544v2",
+     "opened": true,
+     "what_it_states": "Theorem 6 bias formula; Theorem 4 bounded gradient/curvature of EP per sample. No small-variance expansion at collapse, no constant.",
+     "difference": "The slope -c_N Var(Y) at collapse follows by differentiating the known closed form plus the Theorem 6 bias term (routine). The global lower bound for all Y, via the kernel identity h(2x) - 2h(x) = (e^{-x} - 1)^2, was not found."
+    },
+    {
+     "title": "Shared Gaussianization: What Gaussian Regularizers Certify About Contrastive Learning, and What They Miss (Zhao, Chen, Zhang, Zou, Che), arXiv 2610.10299",
+     "url": "https://arxiv.org/pdf/2610.10299",
+     "opened": true,
+     "what_it_states": "Lemma 1 gives closed forms only on its extremal Gaussian family, j(Delta) = (3-2Delta)^{-1/2} - 2(3-Delta)^{-1/2} + 3^{-1/2}, with expansion Delta^2/(12 sqrt3) around the Gaussian optimum; constants sqrt(2pi), 1 - 2^{-3/2} absent.",
+     "difference": "Expansion is around the Gaussian target, not around the collapsed point; no tangent inequality at collapse."
+    },
+    {
+     "title": "LeJEPA Features Are Not Isotropic, and Should Not Be (Das, Chaudhari), arXiv 2611.31216",
+     "url": "https://arxiv.org/pdf/2611.31216",
+     "opened": true,
+     "what_it_states": "Proposition B.1 / App. B.1: 'On one slice, the expected statistic is [batch] times a squared bias plus sampling noise'; Eq. (11) E[T_k] = c0 + c1 (b-2) 2 omega^2/(d(d+2)) for non-isotropic Gaussian embeddings; Remark B.2: duplicated fraction p gives E[T] = (1+2p) c0.",
+     "difference": "Expected batch statistic studied near the Gaussian target (rank-deficient Gaussians), not near collapse; no c_N, no global bound."
+    }
+   ],
+   "reason": "Searches for the constant, for a small-variance/near-collapse expansion of Epps-Pulley/BHEP, and for a variance lower bound found nothing. Depth, honestly: the sharp slope c_N is a one-line derivative of published formulas (c_P from the Gaussian-kernel closed form, minus sqrt(2pi) from the Theorem 6 bias); only the global inequality (pointwise kernel bound plus positive-definiteness of K) adds something, and that is a neat but short exercise (about half a page). Not a substantive standalone result; NOT_FOUND is not a priority claim. Classical originals (Epps-Pulley 1983, Baringhaus-Henze 1988, Henze-Wagner 1997) were not opened and treat standardised data, where the collapsed point is not in scope."
+  },
+  {
+   "claim": "(d) Collapse dichotomy for affine LeJEPA with expected batch-N SIGReg (N >= 2): L_N(W,b) - L_N(0,0) >= tr(W M_N W^T), M_N = (1-lam) D - (lam c_N/d) Sigma; collapse (0,0) is a global minimiser iff it is a local minimiser iff M_N is PSD iff lam <= d mu_1/(c_N + d mu_1), so the critical SIGReg weight falls with batch size as c_N = N c_P - sqrt(2pi).",
+   "verdict": "PARTLY_KNOWN",
+   "nearest_sources": [
+    {
+     "title": "Shared Gaussianization: What Gaussian Regularizers Certify About Contrastive Learning, and What They Miss (Zhao, Chen, Zhang, Zou, Che), arXiv 2610.10299",
+     "url": "https://arxiv.org/pdf/2610.10299",
+     "opened": true,
+     "what_it_states": "Proposition 6 ('gain against price'): for lam S + (1-lam) I along a family through P_0, P_0 is a strict local minimiser if lam < lam_c = 1/(1 + g_S), g_S = -dS/dI at 0, and not one if lam > lam_c; 'Multiplying S by B replaces g_S by B g_S'. Sec. 6.3/7: LeJEPA's reference implementation multiplies S by B, so 'the critical SIGReg weight lam_c therefore decreases with B', lam_c = 1/(1 + B g_S); experiments with LeJEPA at B = 64, 256, 1024 show the boundary moving (lam in (0.1,0.2), (0.03,0.05), (0.01,0.02)).",
+     "difference": "Same structural law: our threshold is lam* = 1/(1 + c_N/(d mu_1)), i.e. their formula with gain c_N/(d mu_1). Theirs concerns the nuisance-retention transition at the aligned Gaussian optimum, is local and along one family, has no explicit constant, and does not put the diagonal bias into lam_c. Ours is the collapse transition, with explicit constant, the -sqrt(2pi) finite-batch correction, and global = local equivalence for affine encoders."
+    },
+    {
+     "title": "Drive vs. Decay: On the Training Dynamics of Joint-Embedding Predictive Architectures, arXiv 2610.02344",
+     "url": "https://arxiv.org/html/2610.02344",
+     "opened": true,
+     "what_it_states": "Table 3 (linearised gradient flow): SIGReg 'lowers the predictor factor: p_l - rho', escape-from-collapse condition mu > 1 - rho/p_l; collapsed set is a manifold of equilibria (Lemma 3.4). No batch size, no explicit SIGReg constant visible (Appendix J derivation of rho could not be read).",
+     "difference": "A per-mode local escape threshold from collapse with a SIGReg 'dose' already exists; ours gives the explicit dose (c_N/d) for the Epps-Pulley statistic with batch-size dependence and a global-minimum statement in the stop-gradient-free affine setting."
+    },
+    {
+     "title": "LeJEPA: Provable and Scalable Self-Supervised Learning Without the Heuristics (Balestriero, LeCun), arXiv 2511.08544",
+     "url": "https://arxiv.org/pdf/2511.08544v2",
+     "opened": true,
+     "what_it_states": "No collapse threshold in lam; hyperparameter sweeps only.",
+     "difference": "everything in (d)."
+    }
+   ],
+   "reason": "The form 'collapse/aligned point is a local minimiser iff lam < 1/(1 + B*gain)' with the batch factor B, and the fact that the critical SIGReg weight decreases with batch size, are published (Shared Gaussianization, Oct 2026), and a linearised collapse-escape condition with a SIGReg term is in Drive vs. Decay. Given (c), (d) is routine linear algebra (the same generalised-eigenvalue argument as VICReg/CCA-type linear analyses). New only in the explicit constant c_N, the collapse channel and global equivalence. Depth: corollary-level; the numeric prediction (N = 256, d = 16, lam = 0.05 collapses unless mu < 1.356) is the testable content."
+  }
+ ],
+ "queries_run": [
+  "SIGReg Epps-Pulley finite batch bias V-statistic diagonal term collapse small batch size LeJEPA",
+  "\"Limits of SIGReg\" LeJEPA",
+  "Epps-Pulley statistic \"degenerate\" OR \"point mass\" OR \"collapse\" expected value V-statistic bias batch size SIGReg collapse threshold lambda",
+  "SIGReg minibatch bias \"batch size\" collapse \"Epps-Pulley\" expected loss favors collapse small batch unbiased U-statistic estimator JEPA 2026",
+  "linear LeJEPA collapse threshold lambda SIGReg \"collapse\" \"if and only if\" lambda prediction loss affine encoder theorem",
+  "V-statistic expectation bias \"E h(X,X)\" 1/n diagonal term characteristic function goodness-of-fit BHEP statistic expectation under fixed alternative",
+  "SIGReg \"batch size\" 1 OR \"single sample\" Epps-Pulley statistic minimized at zero collapse \"finite-batch\" plug-in estimator rewards concentration diagonal terms LeJEPA small batch collapse",
+  "LeJEPA SIGReg collapse \"batch size\" threshold lambda critical \"collapse\" theory linear encoder \"Epps-Pulley\" variance slope near zero embeddings shrink to origin",
+  "\"SIGReg\" OR \"Epps-Pulley\" \"U-statistic\" debiased estimator batch size bias \"collapse\" expected minibatch loss \"1 - |phi\" diagonal JEPA regularizer small batch favours collapse"
+ ],
+ "could_not_open": [
+  "https://openreview.net/forum?id=28Lu8kziKP (Lee and Lee, 'Understanding Feature Learning Dynamics in Isotropic Regularizers via BHEP Statistics', ICML 2026 workshop): browser-verification page; only the abstract was read at https://icml.cc/virtual/2026/72453",
+  "Limits of SIGReg full text: only the NeurIPS abstract page https://neurips.cc/virtual/2026/162774 was read",
+  "LeJEPA appendix proof of Theorem 6 and the appendices of arXiv 2610.02344 (Appendix J, SIGReg dose rho), 2610.10299, 2611.31216, 2512.19605 beyond the first ~100k characters: the fetch tool did not return those parts reliably",
+  "Direct download from arxiv.org by curl (host not allowed in this session); arXiv pages were read through the fetch tool only"
+ ],
+ "search_limits": "About 25 minutes. Pages were read through a fetch tool that answers via a summarising model, so quoted theorem text is as relayed and may be slightly garbled; theorem numbers for LeJEPA refer to v2. Not opened: Epps and Pulley 1983, Baringhaus and Henze 1988, Henze and Wagner 1997 originals (closed form taken from Baringhaus-Ebner-Henze 2017); Serfling or other textbooks for the V-statistic bias; KerJEPA (2512.19605) later sections; VICReg/Barlow Twins/BYOL/DirectPred/MCR2 linear-theory papers were not re-opened for (d) since they contain no Epps-Pulley constant. No search of non-English sources, theses, GitHub issues or code comments. Constants were not searched numerically. The population (N to infinity) constant c_P belongs to another cluster (R1) and was not separately examined here."
+}

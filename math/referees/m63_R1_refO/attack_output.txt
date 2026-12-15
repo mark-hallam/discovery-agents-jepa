@@ -1,0 +1,7 @@
+c0 1.62040134917824 S0 0.408923081936504
+S(delta0) quad 0.40892308193650373 S0 0.40892308193650373
+mp small eps 0.001 lhs-rhs 2.3499623e-12
+mp small eps 0.00000001 lhs-rhs 2.349964e-32
+tests 6228 fails 2
+[('c', 6, np.float64(0.09961272441055982), np.float64(-2.0816681711721685e-17)), ('e', 31, np.float64(-5.421010862427522e-20))]
+tests 200 min normalized margin 0.008144143163 (positive => (c) holds strictly at threshold)

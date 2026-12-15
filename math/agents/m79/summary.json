@@ -1,0 +1,32 @@
+{
+  "agent": "m79",
+  "results": [
+    {
+      "id": "R1",
+      "title": "Exact collapse phase boundary for SIGReg-regularised JEPA in a world with several futures",
+      "claim_type": "theorem",
+      "statement_one_line": "For any data pair with equal marginals and maximal correlation rho_m, any measurable encoder into R^d and any predictor, alpha*L_pred + beta*SIGReg_pop >= J(collapse) + [alpha(1-rho_m^2) - beta*tau/d]*trCov(z) with tau = sqrt(2pi) - sqrt(pi)/2, because S(nu) >= S(delta_0) - tau*Var(nu) for every law nu (tau optimal); hence for d >= 2 complete collapse is a global minimiser iff alpha*d*(1-rho_m^2) >= beta*tau.",
+      "coq_main_theorems": ["sigreg_pointwise_core", "one_minus_cos_le", "two_point_cf_defect", "two_point_pointwise", "gauss_slice_ineq", "gauss_slice_sharp", "hgr_step", "collapse_bound", "collapse_threshold", "collapse_witness"],
+      "coq_verdict": "PASS",
+      "coq_covers": "core",
+      "coq_gap": "Measure theory is on paper: conditional expectation and its projection property, |psi|^2 = E cos(t(Y-Y'')) for general laws (Coq does it for two-point laws only), integration of the pointwise bound over t and over the sphere, dominated convergence in the sharpness part, the supremum arguments for rho_m and rho_s, and the Gaussian integrals giving tau = sqrt(2pi) - sqrt(pi)/2 and the closed form of S(N(0,s)).",
+      "check_script_passes": true,
+      "closest_prior_art": "LeJEPA (arXiv 2511.08544) boundedness of the Epps-Pulley loss, with no threshold; Limits of SIGReg (NeurIPS 2026); HGR maximal correlation and spectral/CCA characterisations of SSL under hard whitening. None found stating the variance slope bound with optimal constant tau or the collapse boundary alpha*d*(1-rho_m^2) = beta*tau.",
+      "confidence_true": 0.9,
+      "confidence_new": 0.6
+    }
+  ],
+  "ideas_considered": 10,
+  "ideas_discarded": [
+    "Linear JEPA with hard whitening keeps the top-d canonical directions: known (linear SSL equals CCA).",
+    "Identity predictor with whitening gives slow feature analysis: known.",
+    "Two-mode winner-takes-all predictor on a jointly Gaussian pair has loss (1-rho^2)(1-2/pi): a direct corollary of the Lloyd-Max 2-level quantiser, known.",
+    "Winner-takes-all K-mode JEPA admits zero-loss K-valued noise features (binarisation collapse) and reverses feature selection: the trivial part is trivial, the general optimum over encoder directions needs global optimality of 2-level quantisers for non-log-concave mixtures, could not prove in budget.",
+    "Bimodal additive innovations are incompatible with an exactly Gaussian latent marginal (Cramer decomposition): very likely the mechanism already in Klindt et al. (arXiv 2605.26379).",
+    "Coding-rate regulariser erases a direction iff 1-rho^2 >= mu*alpha/2 (water-filling): too close to known MCR2/TCR water-filling optima.",
+    "Shared-encoder linear JEPA differs from CCA for non-normal dynamics (vanishing-variance auxiliary feature): kept only as the witness construction in part (D), not a standalone result.",
+    "Exact shrinkage curve of the embedding variance for scalar linear Gaussian LeJEPA: special case, no closed form for the optimum, absorbed as an example.",
+    "Sharp threshold for the expected finite-batch statistic N*EP: the pointwise argument gives a constant that is not sharp, dropped.",
+    "Removing the centring assumption via a convexity argument on Gaussian-kernel expectations: failed pointwise; replaced by the shorter characteristic-function argument Re psi <= |psi|, which needs no centring."
+  ]
+}

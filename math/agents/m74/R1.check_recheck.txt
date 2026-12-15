@@ -1,0 +1,29 @@
+ok   (a) kernel form, atoms d=2 n=2 c=4.0 1.373956763093855
+ok   (a) kernel form, atoms d=1 n=2 c=0.0 0.4089230819365038
+ok   (b) L(0)=kappa0 
+ok   (a) kernel form, atoms d=3 n=4 c=1.3 0.5297017397339284
+ok   (a) kernel form, atoms d=2 n=4 c=4.0 1.0421214894230346
+ok   (a) kernel form, atoms d=2 n=1 c=1.3 0.4089230819365038
+ok   (a) kernel form, atoms d=3 n=3 c=4.0 1.5783763281424783
+ok   (c) atomic limit d=2 (error shrinks like 1/c) (1.680992156778096, 1.6883028833259544, 1.690739713114109)
+ok   (b) uniform, c=0 gives kappa0 
+ok   (c) uniform, L(c)->kappa_inf [0.4089230819365038, 0.0917581696919719, 0.013237199595075107, 0.7692628038933041, 1.3410901827331916, 1.4209355346326402]
+ok   (d) uniform: good scale beats collapse, large scale loses to collapse 
+ok   (a) kernel form, uniform law 
+ok   (e) Gaussian closed form c=0.0 
+ok   (e) Gaussian closed form c=0.3 
+ok   (e) Gaussian closed form c=1.0 
+ok   (e) Gaussian closed form c=2.0 
+ok   (e) Gaussian closed form c=2.59 
+ok   (e) Gaussian closed form c=7.0 
+ok   (e) anisotropic Gaussian d=2: E_u G(u' Sigma u) 
+ok   (e') Gaussian with mean 
+ok   G(1)=0 
+ok   G strictly decreasing on [0,1] 
+ok   G strictly increasing on [1,20] 
+ok   G < kappa_inf on grid and at 1e12 
+ok   threshold v* in (6.7158, 6.7159), c* in (2.5914, 2.5915) (6.715828893379591, 2.591491634827246)
+ok   G(v)<kappa0 on (0,6.7158], G(v)>kappa0 on [6.7159,20] 
+ok   kappa_inf/kappa0 = 1/(1+sqrt3-sqrt6) 3.5390580112600545
+ok   (a) on an empirical law (N=40 atoms) 
+CHECK PASS

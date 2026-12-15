@@ -1,0 +1,25 @@
+{"agent": "m08",
+ "results": [
+  {"id": "R1",
+   "title": "What population SIGReg forces on a k-dimensional world: an exact positive floor and a unique, non-Gaussian, heavy-tailed minimiser",
+   "claim_type": "theorem",
+   "statement_one_line": "Over all laws supported on a k-dim linear subspace of R^d (1<=k<d), population SIGReg has minimum m(d,k) = sqrt(2pi/3) - 2*int_0^inf N(s)^2/N(s/sqrt2) ds > 0 with N(s) = E[B^(-1/2) exp(-s^2/B)], B~Beta(k/2,(d-k)/2), attained only by the Gaussian scale mixture z* = sqrt(2T) Q g with radial cf N(s)/N(s/sqrt2), T >= 1/2; z* is not Gaussian, has covariance ((d-3)/(k-3)) P_V for k>=4 and infinite second moment for k<=3, so every Gaussian on the subspace is strictly suboptimal.",
+   "coq_main_theorems": ["mixture_decomposition", "mixture_lower_bound", "mixture_equality_iff", "floor_nonneg", "floor_pos", "two_point_floor_pos", "gaussian_case", "cm_kernel", "thorin_increment_derivative", "cov_factor"],
+   "coq_verdict": "PASS",
+   "coq_covers": "core",
+   "coq_gap": "Coq proves the pointwise quadratic minimisation over the characteristic-function value for finite weighted families of radii (decomposition, bound, equality case, strict positivity of the floor), the kernel identity behind complete monotonicity, and the covariance-factor algebra. Not formalised: the sphere-to-(radius, direction) reduction and Beta law, all integrals and limit exchanges, the passage to the continuous law of r, and part (b): that N(s)/N(s/sqrt2) is a characteristic function, which uses Bondesson's 1979 theorem (beta-prime laws are generalized gamma convolutions), Feller's criterion for infinitely divisible Laplace transforms and the continuity theorem, all cited.",
+   "check_script_passes": true,
+   "closest_prior_art": "LeJEPA (arXiv 2511.08544): unconstrained SIGReg minimiser is N(0,I_d); UR-JEPA / SLIM / LeWorldModel: empirical harm of the Gaussian target in low-dimensional worlds and a heuristic manifold-shaped replacement; Limits of SIGReg (NeurIPS 2026): loss values under rescaling. None gives the exact support-constrained minimiser or floor. Tool: Bondesson, Ann. Probab. 7 (1979) 965-979.",
+   "confidence_true": 0.9,
+   "confidence_new": 0.75}
+ ],
+ "ideas_considered": 7,
+ "ideas_discarded": [
+  "Closed form of S(u) for a Gaussian projection N(mu, v): elementary, probably known; kept only as a cross-check",
+  "Unique minimiser lam* of SIGReg for the isotropic rank-k Gaussian lam*P_k via variation diminishing: argument fails for d-k=1, could not finish",
+  "Conjecture lam* < d/k (optimal Gaussian trace below d): false numerically, e.g. d=16, k=2 gives lam*=8.44 > 8",
+  "Symmetry breaking (unequal nonzero eigenvalues beat equal ones) for rank-k Gaussians: numerics found no instance and I could not prove equal-eigenvalue optimality",
+  "Carlson R_F (d=3) and AGM (d=2) closed forms for Gaussian SIGReg: special-function restatements of low value",
+  "d -> infinity limit of the optimal law (Bessel-K ratio, exactly Cauchy for k=2): heuristic computation only, not proved, not claimed"
+ ]
+}

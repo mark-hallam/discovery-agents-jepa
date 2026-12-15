@@ -1,0 +1,139 @@
+mode_min_global
+     : forall c mu alpha t : R,
+       0 < c -> 0 < mu -> 0 < alpha -> 0 <= t -> phi c mu alpha (tstar c mu alpha) <= phi c mu alpha t
+Axioms:
+ClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+Classical_Prop.classic : forall P : Prop, P \/ ~ P
+mode_min_unique
+     : forall c mu alpha t : R,
+       0 < c ->
+       0 < mu ->
+       0 < alpha -> 0 <= t -> t <> tstar c mu alpha -> phi c mu alpha (tstar c mu alpha) < phi c mu alpha t
+Axioms:
+ClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+Classical_Prop.classic : forall P : Prop, P \/ ~ P
+mode_value_closed_form
+     : forall c mu alpha : R,
+       0 < c ->
+       0 < mu ->
+       0 < alpha ->
+       c < mu * alpha / 2 ->
+       phi c mu alpha (tstar c mu alpha) = mu / 2 - c / alpha - mu / 2 * ln (mu * alpha / (2 * c))
+Axioms:
+ClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+Classical_Prop.classic : forall P : Prop, P \/ ~ P
+mode_value_inactive
+     : forall c mu alpha : R,
+       0 < c ->
+       0 < mu ->
+       0 < alpha -> mu * alpha / 2 <= c -> tstar c mu alpha = 0 /\ phi c mu alpha (tstar c mu alpha) = 0
+Axioms:
+ClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+Classical_Prop.classic : forall P : Prop, P \/ ~ P
+value_monotone_in_cost
+     : forall c1 c2 mu alpha : R,
+       0 < c1 ->
+       c1 <= c2 ->
+       0 < mu -> 0 < alpha -> phi c1 mu alpha (tstar c1 mu alpha) <= phi c2 mu alpha (tstar c2 mu alpha) <= 0
+Axioms:
+ClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+Classical_Prop.classic : forall P : Prop, P \/ ~ P
+diagonal_problem_lower_bound
+     : forall (m : nat) (c t : nat -> R) (mu alpha : R),
+       0 < mu ->
+       0 < alpha ->
+       (forall i : nat, 0 < c i) ->
+       (forall i : nat, 0 <= t i) ->
+       sumn m (fun i : nat => phi (c i) mu alpha (tstar (c i) mu alpha)) <=
+       sumn m (fun i : nat => phi (c i) mu alpha (t i))
+Axioms:
+ClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+Classical_Prop.classic : forall P : Prop, P \/ ~ P
+two_mode_rearrangement
+     : forall c1 c2 t1 t2 : R, c1 <= c2 -> t2 <= t1 -> c1 * t1 + c2 * t2 <= c1 * t2 + c2 * t1
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+predictor_cost_le
+     : forall rho : R, -1 <= rho <= 1 -> 1 - rho * rho <= 2 * (1 - rho)
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+rank_predictor_ge
+     : forall rho mu alpha : R,
+       -1 <= rho <= 1 -> 2 * (1 - rho) < mu * alpha / 2 -> 1 - rho * rho < mu * alpha / 2
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+rotation_d1_pred_loss
+     : forall rho cs sn p w1 w2 : R,
+       rot_loss rho cs sn p w1 w2 =
+       (w1 * w1 + w2 * w2) * ((p - rho * cs) * (p - rho * cs) + (1 - rho * rho * cs * cs))
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+rotation_d1_lower_bound
+     : forall rho cs sn p w1 w2 mu alpha : R,
+       0 < mu ->
+       0 < alpha ->
+       cs * cs + sn * sn = 1 ->
+       -1 <= rho <= 1 ->
+       rho * rho * cs * cs < 1 ->
+       phi (1 - rho * rho * cs * cs) mu alpha (tstar (1 - rho * rho * cs * cs) mu alpha) <=
+       rot_loss rho cs sn p w1 w2 - mu / 2 * ln (1 + alpha * (w1 * w1 + w2 * w2))
+Axioms:
+ClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+Classical_Prop.classic : forall P : Prop, P \/ ~ P
+rotation_quarter_turn_collapse
+     : forall rho sn p w1 w2 mu alpha : R,
+       0 < mu ->
+       0 < alpha ->
+       mu * alpha <= 2 ->
+       sn * sn = 1 ->
+       -1 <= rho <= 1 ->
+       w1 * w1 + w2 * w2 <> 0 ->
+       0 < rot_loss rho 0 sn p w1 w2 - mu / 2 * ln (1 + alpha * (w1 * w1 + w2 * w2))
+Axioms:
+ClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+Classical_Prop.classic : forall P : Prop, P \/ ~ P
+VERDICT: PASS (compiled; MAIN theorems: mode_min_global mode_min_unique mode_value_closed_form mode_value_inactive value_monotone_in_cost diagonal_problem_lower_bound two_mode_rearrangement predictor_cost_le rank_predictor_ge rotation_d1_pred_loss rotation_d1_lower_bound rotation_quarter_turn_collapse; only standard-library axioms)

@@ -1,0 +1,90 @@
+wf_active_optimal
+     : forall m mu alpha v : R,
+       0 < m ->
+       0 < mu ->
+       0 < alpha ->
+       0 <= v ->
+       mu / 2 - m / alpha - mu / 2 * ln (mu * alpha / (2 * m)) <= m * v - mu / 2 * ln (1 + alpha * v)
+Axioms:
+ClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+Classical_Prop.classic : forall P : Prop, P \/ ~ P
+wf_active_attained
+     : forall m mu alpha : R,
+       0 < m ->
+       0 < mu ->
+       0 < alpha ->
+       m * (mu / (2 * m) - 1 / alpha) - mu / 2 * ln (1 + alpha * (mu / (2 * m) - 1 / alpha)) =
+       mu / 2 - m / alpha - mu / 2 * ln (mu * alpha / (2 * m))
+Axioms:
+ClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+Classical_Prop.classic : forall P : Prop, P \/ ~ P
+wf_collapse_optimal
+     : forall m mu alpha v : R,
+       0 < mu -> 0 < alpha -> mu * alpha / 2 <= m -> 0 <= v -> 0 <= m * v - mu / 2 * ln (1 + alpha * v)
+Axioms:
+ClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+Classical_Prop.classic : forall P : Prop, P \/ ~ P
+wf_collapse_strict
+     : forall m mu alpha v : R,
+       0 < mu -> 0 < alpha -> mu * alpha / 2 <= m -> 0 < v -> 0 < m * v - mu / 2 * ln (1 + alpha * v)
+Axioms:
+ClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+Classical_Prop.classic : forall P : Prop, P \/ ~ P
+wf_unbounded
+     : forall mu alpha B : R,
+       0 < mu -> 0 < alpha -> exists v : R, 0 <= v /\ 0 * v - mu / 2 * ln (1 + alpha * v) < - B
+Axioms:
+ClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+Classical_Prop.classic : forall P : Prop, P \/ ~ P
+pairing_two
+     : forall g1 g2 m1 m2 c s : R,
+       g2 <= g1 ->
+       m1 <= m2 ->
+       c * c + s * s = 1 ->
+       g1 * m1 + g2 * m2 <= g1 * (c * c * m1 + s * s * m2) + g2 * (s * s * m1 + c * c * m2)
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+pairing_three
+     : forall a1 a2 a3 g1 g2 g3 m1 m2 m3 : R,
+       m1 <= m2 ->
+       m2 <= m3 ->
+       a1 <= g1 ->
+       a1 + a2 <= g1 + g2 ->
+       a1 + a2 + a3 = g1 + g2 + g3 -> m1 * g1 + m2 * g2 + m3 * g3 <= m1 * a1 + m2 * a2 + m3 * a3
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+water_level_nonneg_iff
+     : forall m mu alpha : R,
+       0 < m -> 0 < mu -> 0 < alpha -> 0 < mu / (2 * m) - 1 / alpha <-> m < mu * alpha / 2
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+VERDICT: PASS (compiled; MAIN theorems: wf_active_optimal wf_active_attained wf_collapse_optimal wf_collapse_strict wf_unbounded pairing_two pairing_three water_level_nonneg_iff; only standard-library axioms)

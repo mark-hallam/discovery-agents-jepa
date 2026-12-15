@@ -1,0 +1,17 @@
+ok   N formula vs definition d=2,k=1  relerr=6.3e-13
+ok   N formula vs definition d=3,k=1  relerr=1.69e-21
+ok   N formula vs definition d=3,k=2  relerr=6.51e-13
+ok   N formula vs definition d=5,k=4  relerr=6.92e-13
+ok   N formula vs definition d=7,k=3  relerr=0.0
+ok   N formula vs definition d=16,k=8  relerr=9.13e-16
+ok   E1 example (3,1)  err=8.64e-18
+ok   m(2,1)>0 and < pointmass  m=0.0775590053224  delta0=0.408923
+ok   m(3,1)>0 and < pointmass  m=0.0934022658181  delta0=0.408923
+ok   m(3,2)>0 and < pointmass  m=0.0364625313911  delta0=0.408923
+ok   m(5,4)>0 and < pointmass  m=0.0127713305551  delta0=0.408923
+ok   m(8,2)>0 and < pointmass  m=0.0655441472378  delta0=0.408923
+ok   m(16,8)>0 and < pointmass  m=0.014793599617  delta0=0.408923
+FAIL scale-mix QP >= m  d=2,k=1  QPmin=0.0775505893 m=0.0775590053 gap=-8.42e-06 mass(v<1)=1.93e-01 mass(v=1)=0.3182 2^-b=0.7071
+ok   best centred isotropic Gaussian strictly above m d=2,k=1  best v=1.7918 val=0.09846424 excess=2.091e-02
+FAIL scale-mix QP >= m  d=3,k=1  QPmin=0.0933831366 m=0.0934022658 gap=-1.91e-05 mass(v<1)=1.65e-01 mass(v=1)=0.2001 2^-b=0.5000
+ok   best centred isotropic Gaussian strictly above m d=3,k=1  best v=2.7115 val=0.12664367 excess=3.324e-02

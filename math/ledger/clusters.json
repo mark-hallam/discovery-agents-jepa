@@ -1,0 +1,81 @@
+{
+ "C1": {
+  "title": "Floor and minimiser of population SIGReg on a k-dimensional subspace",
+  "members": [
+   "m17/R1",
+   "m42/R1",
+   "m08/R1"
+  ]
+ },
+ "C2": {
+  "title": "Exact collapse threshold of LeJEPA with population SIGReg (constant sqrt(2 pi)(1 - 2^(-3/2)))",
+  "members": [
+   "m63/R1",
+   "m29/R1",
+   "m51/R1",
+   "m79/R1",
+   "m34/R1"
+  ]
+ },
+ "C3": {
+  "title": "Per-direction drop rule, rank bound, and competing-directions counterexample for linear LeJEPA",
+  "members": [
+   "m63/R2",
+   "m51/R2"
+  ]
+ },
+ "C4": {
+  "title": "Expected finite-batch SIGReg and the batch-size-1 collapse result",
+  "members": [
+   "m29/R2"
+  ]
+ },
+ "C5": {
+  "title": "Scale law and scale/shape factorisation of population SIGReg on Gaussian embeddings; ranking reversal under rescaling",
+  "members": [
+   "m05/R1",
+   "m74/R1"
+  ]
+ },
+ "C6": {
+  "title": "Whitened SIGReg as a monotone function of probe accuracy in a two-class Gaussian model; d^-4 blindness to class structure",
+  "members": [
+   "m36/R1",
+   "m74/R2"
+  ]
+ },
+ "C7": {
+  "title": "Global minimisers of linear JEPA with a coding-rate (log det) or moments-only regulariser: reverse water-filling on canonical-correlation modes; contrast with PCA",
+  "members": [
+   "m22/R1",
+   "m88/R1",
+   "m13/R1"
+  ]
+ },
+ "C8": {
+  "title": "Virial identity at stationary points of covariance-regularised JEPA with a free linear output layer",
+  "members": [
+   "m22/R2"
+  ]
+ },
+ "C9": {
+  "title": "A learned linear predictor makes complete collapse a non-global local minimum (coding rate or VICReg-type regulariser)",
+  "members": [
+   "m13/R2"
+  ]
+ },
+ "C10": {
+  "title": "Exact solution of scalar population LeJEPA on a binary latent: collapse threshold and optimal variance (6/7) ln 2",
+  "members": [
+   "m47/R1",
+   "m91/R1",
+   "m60/R1"
+  ]
+ },
+ "C11": {
+  "title": "Innovation trade-off: shared-encoder whitened linear JEPA keeps unpredictable directions; delay-line example with loss sin^2(pi/(n+1))",
+  "members": [
+   "m03/R1"
+  ]
+ }
+}

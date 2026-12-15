@@ -1,0 +1,16 @@
+{"result": "m51/R2", "referee": "refO",
+ "numeric_attack": {"tests_run": 1626, "counterexample_found": false, "detail": "8 closed-form-vs-quadrature checks; 1600 checks of inequality (i) over 400 random instances (n,d<=3, rank-deficient Delta, tiny W, exact threshold a*mu=b*kappa/d, t in {1e-3,0.1,0.5,1}), 0 violations beyond float roundoff (~5e-16, confirmed nonnegative at 50 digits by mp_recheck.py); sharpness of kappa as v->0 confirmed; 10 local minimisations all had W Sigma p_i = 0 for supra-threshold directions."},
+ "proof": {"verdict": "correct", "first_error": "none", "gaps": ["E_u<u,c>^2 = |c|^2/d stated without proof (standard)", "measurability/finiteness of the sphere average not discussed (routine, integrand bounded)"], "citations_relied_on_unverified": []},
+ "coq": {"what_coq_proves_plain": "For all reals 0<=w<v: st(v)-st(w) > -(1-2^(-3/2))(v-w), where st(v)=(1+2v)^(-1/2)-2(2+v)^(-1/2)+3^(-1/2) (and the <= version for w<=v); plus an arithmetic lemma: from Lp-Lp'=r*mu*c2 and Sg-Sg' >= -kappa*r*c2/d (hypotheses), a(Lp-Lp')+b(Sg-Sg') >= r(a mu - b kappa/d)c2, with strict decrease when the SIGReg bound is strict and a mu >= b kappa/d.", "covers": "core", "fidelity_issues": ["Gaussian integral (step 1), matrix identities (step 3), sphere average and a.e. strictness (step 4), limit argument (step 5) and linear algebra (step 6) are not formalised; the author says so explicitly", "kappa is a free variable in drop_direction_assembly; its link to the scalar lemma is the factor sqrt(2 pi) from step 1, done on paper"]},
+ "parts": [
+  {"part": "(i) loss-decrease inequality for every W, canonical pair, t in [0,1]", "status": "written_proof_checked_by_referee"},
+  {"part": "scalar slope lemma st(v)-st(w) >= -(1-2^-3/2)(v-w)", "status": "machine_checked"},
+  {"part": "(i) strictness when c != 0, t > 0", "status": "written_proof_checked_by_referee"},
+  {"part": "(ii) supra-threshold canonical direction absent from every local minimiser", "status": "written_proof_checked_by_referee"},
+  {"part": "(iii) local minimiser lies in span of sub-threshold directions; rank <= min(d,k)", "status": "written_proof_checked_by_referee"}],
+ "objections": [
+  {"claim": "Inequality (i) fails slightly at near-collapsed W (float gaps ~ -5e-16 observed)", "test": "worst_case.py and mp_recheck.py (50-digit recheck of all d=1 cases: min slope margin +3.76e-8)", "outcome": "refuted"},
+  {"claim": "Constant kappa could be loose so threshold is not exact", "test": "attack.py tightness: (S(0)-S(v))/v = 1.6203979 at v=1e-6 vs kappa=1.6204013", "outcome": "refuted"}],
+ "overall": "PASS",
+ "narrowed_statement": "",
+ "one_line_reason": "No counterexample in 1626 tests; proof correct with only routine omissions; Coq faithfully proves the key slope lemma and assembly arithmetic, as stated."}

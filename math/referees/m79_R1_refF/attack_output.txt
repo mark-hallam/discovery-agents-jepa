@@ -1,0 +1,16 @@
+tau (quad) 1.620401349178242488766681543140472661608  S0 0.4089230819365037665454595727103464231561  tau_17node 1.62033763031046
+(A) population window, 20000 random discrete laws: min slack -3.885780586188048e-16
+(A) adversarial minimisation (180 runs): min slack -1.3430802689925044e-15
+(A) other windows, 3000 instances: min relative slack -3.7440331264932967e-16
+(A) slope sharpness OK to eps=1e-8 (mp, 50 digits)
+(B) 6000 random instances (best-possible predictor): min normalised slack 1.7685782536696631e-12
+(B)/(C) adversarial minimisation of J - bound: min -9.992007221626409e-16
+(D) 1500 instances just below threshold: explicit (f,g) with J<J0 found in all? -> True
+(D) mp check d=2 markov n=4: rho_m=0.737122 rho_s=0.698124  J-J0 = -1.1361142e-6 (float64: -1.13611e-06)
+probe d=1 3-cycle: rho_m=1.0000 rho_s=0.5000 (statement makes no iff claim here)
+
+TESTS RUN: 31301  FAILURES: 0
+
+real	1m46.660s
+user	0m24.933s
+sys	0m0.043s

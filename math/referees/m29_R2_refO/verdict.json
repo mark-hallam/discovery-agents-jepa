@@ -1,0 +1,19 @@
+{"result": "m29/R2", "referee": "refO",
+ "numeric_attack": {"tests_run": 45058, "counterexample_found": false, "detail": "(a) closed form vs brute numerical integral over all batches: err 3e-14; (b) 20000 random laws min 3e-11>=0; (c) adversarial NM over k-point laws N=2..1e5: apparent double-precision negatives (down to -1 for N=1000) vanish at 60 digits (min gap/Var >= 4e-19, only as Var->0); sharpness matches to 15 digits for N=1,2,7; (d) 300 bound checks and 100 threshold sign checks, 0 failures"},
+ "proof": {"verdict": "correct", "first_error": "none", "gaps": ["Step 8 cites R1.v threshold_equiv for the final eigenvalue algebra, which is outside this file; the algebra is elementary and checked by the referee", "Step 3: 'T_1(<u,z>)=T_1(0) for a.e. u implies z=0 a.s.' is stated briefly (needs d linearly independent u in a full-measure set, true)"], "citations_relied_on_unverified": []},
+ "coq": {"what_coq_proves_plain": "For real x, v and real N>=2: h(2x)-2h(x)=(e^{-x}-1)^2 with h(x)=e^{-x}-1+x; the exact identity g_N(v)+(c_N/2)v^2 = sqrt(pi)[(N-1)sqrt2(e^{-v^2/4}-1)^2+(2sqrt2(N-1)-N)h(v^2/4)]; hence g_N(v) >= -(c_N/2)v^2; c_N>0; 2sqrt(pi)(1-e^{-y^2/4})>=0 with equality only at y=0; and a scalar assembly lemma: if EgV >= -(c_N/2)EV2, EV2=2VarY, K>=0, Delta=EgV+N sqrt(pi)K then Delta >= -c_N VarY.", "covers": "core", "fidelity_issues": ["Not formalised: Gaussian integrals and expectation over batches (a), K(Y)>=0 (Step 4), passing the pointwise bound under expectation, equality cases, sharpness limits, and all of (d). The author's FORMALISED section says this accurately."]},
+ "parts": [
+  {"part": "(a) closed form of T_N(Y) and T_N(0)", "status": "written_proof_checked_by_referee"},
+  {"part": "(b) N=1: T_1(Y)>=T_1(0), equality iff Y=0; collapse is the unique global minimiser for lam in (0,1]", "status": "written_proof_checked_by_referee"},
+  {"part": "(c) pointwise kernel inequality g_N(v) >= -(c_N/2)v^2 and c_N>0", "status": "machine_checked"},
+  {"part": "(c) T_N(Y) >= T_N(0) - c_N Var(Y) for N>=2, equality iff Y=0", "status": "written_proof_checked_by_referee"},
+  {"part": "(c) sharpness limit -c_N Var(Y) for mean-zero Y (and c_1=-sqrt(pi)/2)", "status": "written_proof_checked_by_referee"},
+  {"part": "(d) bound L_N(W,b)-L_N(0,0) >= tr(W M_N W^T)", "status": "written_proof_checked_by_referee"},
+  {"part": "(d) M_N PSD <=> global min <=> local min; threshold lam <= d mu_1/(c_N+d mu_1)", "status": "written_proof_checked_by_referee"}
+ ],
+ "objections": [
+  {"claim": "(c) fails: attack.py found gap/Var < 0 (e.g. -1.2e-3 at N=2, -1.0 at N=1000)", "test": "attack_c_hp.py: re-evaluate optimised points at 60 digits", "outcome": "refuted"}
+ ],
+ "overall": "PASS",
+ "narrowed_statement": "",
+ "one_line_reason": "All parts survive high-precision adversarial testing, every proof step re-derived and correct, Coq faithfully proves the stated deterministic core."}

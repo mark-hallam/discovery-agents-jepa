@@ -1,0 +1,71 @@
+{
+  "cluster": "C10",
+  "sub_claims": [
+    {
+      "claim": "Closed form: for a two-point law z in {al, be} with equal weights, population SIGReg (Epps-Pulley, weight exp(-t^2/2), d=1) equals a(1+exp(-(al-be)^2/2)) - sqrt(pi)(exp(-al^2/4)+exp(-be^2/4)) + sqrt(2pi/3), a = sqrt(2pi)/2; L_pred = p(al-be)^2; and the expected unstandardised batch statistic is the population value plus (1/N)(sqrt(2pi)/2)(1-exp(-(al-be)^2/2)).",
+      "verdict": "KNOWN",
+      "nearest_sources": [
+        {"title": "Tests for multivariate normality -- a critical review with emphasis on weighted L2-statistics (Ebner, Henze)", "url": "https://arxiv.org/pdf/2004.07332", "opened": true, "what_it_states": "Sec. 2.1, Eq. (2.11): BHEP statistic in closed form as sums of Gaussian kernels over sample pairs and single points plus a constant; Eq. (2.12): (1/n)BHEP converges a.s. to the population weighted L2 distance Delta_beta under fixed alternatives (Baringhaus and Henze 1988).", "difference": "none in substance: evaluating the population functional at a two-atom law is a direct specialisation (the review gives no discrete example). The finite-N bias identity E|phi_N|^2 = 1/N + (1-1/N)|psi|^2 is standard V-statistic algebra."},
+        {"title": "KerJEPA: Kernel Discrepancies for Euclidean Self-Supervised Learning", "url": "https://arxiv.org/pdf/2512.19605", "opened": true, "what_it_states": "Thm 1: SIGReg is equivalent to a Gaussian-kernel MMD to the Gaussian target; Prop. 1 gives the closed-form MMD to N(0, sigma^2 I) for general P (P-dependent part left as an expectation).", "difference": "none: plugging a two-atom P into Prop. 1 gives the formula."},
+        {"title": "arXiv 2605.15394 (Epps-Pulley closed form, Eq. 19)", "url": "https://arxiv.org/pdf/2605.15394", "opened": true, "what_it_states": "Eq. 19: closed form of the Gaussian-weighted empirical-characteristic-function distance to N(0,1) via Gaussian integrals (with a different weight), applied to continuous hidden states.", "difference": "none of substance."}
+      ],
+      "reason": "Textbook Gaussian integrals; the BHEP/Epps-Pulley computational formula and its fixed-alternative limit are classical (Epps and Pulley 1983, Baringhaus and Henze 1988). Pure exercise."
+    },
+    {
+      "claim": "Pure SIGReg (mu*p = 0, population): over all two-point equal-weight laws the unique minimisers are +-sqrt(v*) with v* = (6/7) ln 2 = 0.59413 (x* = 2^(-3/14)), minimum value sqrt(2pi)(1/2 + 1/sqrt3 - (7/8)2^(2/7)) = 0.026854 > 0; i.e. the SIGReg optimum for a binary latent is centred and does not whiten (variance < 1).",
+      "verdict": "PARTLY_KNOWN",
+      "nearest_sources": [
+        {"title": "Quantization Of Probability Measures In Maximum Mean Discrepancy Distance", "url": "https://arxiv.org/html/2503.11868v1", "opened": true, "what_it_states": "Sec. 4.4: closed-form MMD^2 between a weighted point set and a normal target under a normal kernel; Thm 4 optimal weights for fixed nodes; nodes left to numerical optimisation; no two-point example.", "difference": "Our claim is the explicit equal-weight two-point optimum for bandwidth-1 kernel ((6/7) ln 2) and its uniqueness over asymmetric pairs; not stated there."},
+        {"title": "Temporally Centered SIGReg Improves LeWorldModel Representations (arXiv 2607.26924)", "url": "https://arxiv.org/pdf/2607.26924", "opened": true, "what_it_states": "Sec. 3.2, Fig. 2(a): Monte Carlo study of the EP loss on a K=10 Gaussian-mixture model; the loss has a clear minimum near between-cluster variance var(c) ~ 0.6 rather than 1. Numerical only, no closed form.", "difference": "Ours is an exact closed form for a two-atom law; the qualitative phenomenon (cluster variance pulled below 1, about 0.6) is reported numerically there."},
+        {"title": "LeJEPA Features Are Not Isotropic, and Should Not Be (Das, Chaudhari, arXiv 2611.31216)", "url": "https://deeplearn.org/arxiv/877740/lejepa-features-are-not-isotropic,-and-should-not-be", "opened": true, "what_it_states": "Abstract-level: SIGReg cannot fully reach the isotropic Gaussian target in practice and LeJEPA features are not isotropic; proposes PolarReg. No discrete-latent analysis or constants seen (abstract page only).", "difference": "exact optimal scale for a binary latent not given."},
+        {"title": "Limits of SIGReg for Label-Free Model Selection (NeurIPS 2026)", "url": "https://neurips.cc/virtual/2026/162774", "opened": true, "what_it_states": "SIGReg value depends only on covariance eigenvalues for centred Gaussians; mixture failure case; raw score shifts 162x under rescaling. No optimal scale, no two-point law, no collapse.", "difference": "ours gives the exact minimising scale for a two-atom law."}
+      ],
+      "reason": "Exact constant not found in any opened source. But it is a one-line calculus exercise (derivative of (1/2)e^{-2a^2} - sqrt2 e^{-a^2/4} gives e^{-7a^2/4} = 2^{-3/2}); equivalently the optimal equal-weight 2-point Gaussian-kernel MMD quantiser of N(0,1), which kernel-quadrature specialists would call folklore. The non-whitening phenomenon is already reported numerically (2607.26924) and qualitatively (2611.31216). Verified numerically here (v* = 0.59412, S_min = 0.0268543)."
+    },
+    {
+      "claim": "Finite-batch version: with the expected unstandardised batch statistic, the pure-SIGReg optimal variance is v*(N) = (4/7) ln(2 sqrt2 (1 - 1/N)) = (6/7) ln 2 + (4/7) ln(1 - 1/N).",
+      "verdict": "NOT_FOUND",
+      "nearest_sources": [
+        {"title": "Tests for multivariate normality -- a critical review (Ebner, Henze)", "url": "https://arxiv.org/pdf/2004.07332", "opened": true, "what_it_states": "Closed-form BHEP_n (Eq. 2.11) from which the expectation over i.i.d. samples follows by V-statistic algebra.", "difference": "the specific optimal-scale correction for a two-atom law is not stated."}
+      ],
+      "reason": "Not found anywhere, but a routine corollary of sub-claims 1 and 2 (the 1/N bias only rescales the e^{-2v} coefficient by kappa = 1 - 1/N). Exercise level."
+    },
+    {
+      "claim": "Collapse threshold: for population LeJEPA (1-lam)E(z-z')^2 + lam*SIGReg on a binary latent with flip probability p and arbitrary encoder f:{-1,1}->R, complete collapse z = 0 is the unique global minimiser iff lam <= lam_c(p) = 8p/(8p + sqrt(pi)(2 sqrt2 - 1)) (equivalently 4p/(4p + sqrt(2pi) - sqrt(pi)/2); lam_c(1/2) = 0.5524), and otherwise the global minimisers are exactly the two zero-bias odd read-outs z = +-sqrt(v*) s with v* the unique root of an explicit equation, strictly decreasing in the prediction weight and <= (6/7) ln 2.",
+      "verdict": "NOT_FOUND",
+      "nearest_sources": [
+        {"title": "When Does LeJEPA Learn a World Model? (Klindt, LeCun, Balestriero, arXiv 2605.26379)", "url": "https://repository.cshl.edu/42215/1/10.48550.arXiv.2605.26379.pdf", "opened": true, "what_it_states": "Thm 2 (Gaussian uniqueness) assumes a full-support density; theory assumes SIGReg is met exactly (Sec. 3.2); only empirical remark that lambda = 0.5 'collapses the representation'; no threshold, no discrete latents, no soft-penalty scale.", "difference": "ours gives an exact global threshold and minimiser set for a discrete latent under the soft penalty."},
+        {"title": "LeJEPA (arXiv 2511.08544)", "url": "https://arxiv.org/html/2511.08544v3", "opened": true, "what_it_states": "SIGReg via Cramer-Wold + Epps-Pulley, bounded loss/gradient; claims elimination of collapse; no lambda threshold or global-minimum statement found in the parts read.", "difference": "ours shows the global optimum can be complete collapse, with the exact boundary."},
+        {"title": "VISReg (arXiv 2606.02572)", "url": "https://arxiv.org/html/2606.02572", "opened": true, "what_it_states": "Introduction asserts (simulation, Fig. 2) that the Epps-Pulley gradient diminishes as embeddings collapse; no proposition, no threshold.", "difference": "ours is an exact global statement for one model."},
+        {"title": "Drive vs. Decay (arXiv 2610.02344)", "url": "https://arxiv.org/pdf/2610.02344", "opened": true, "what_it_states": "Linearised per-mode stability ratio mu_i = gamma_i/sigma_i (Eq. 6); SIGReg lowers predictor factor p_l - rho (Table 3); lambda not mapped to rho; App. J not read.", "difference": "ours is a global (non-linearised) threshold with explicit constant; the local slope at collapse might be implicit there (App. J unread)."},
+        {"title": "UR-JEPA (arXiv 2606.01443)", "url": "https://arxiv.org/html/2606.01443v1", "opened": true, "what_it_states": "Sec. 6.1 asserts point-mass collapse is excluded because the EP statistic stays positive; no threshold in lambda.", "difference": "ours shows positivity of SIGReg at collapse does not prevent collapse being the global optimum."}
+      ],
+      "reason": "No source found giving any collapse threshold in the SIGReg weight, let alone this constant or a global minimiser classification. Depth: modest. The threshold value is the sign of the derivative at v = 0 on the symmetric slice (easy); the substantive part is showing that asymmetric/biased encoders never win (cosh(y) <= exp(y^2/2) symmetrisation plus a far-region bound) and convexity in x = exp(-v/4). A competent specialist could do it in an afternoon; it is a clean worked example rather than a deep theorem, and specific to d = 1, two atoms, identity predictor. Numerically confirmed here (collapse at lam = 0.54, spread at 0.56 for p = 1/2)."
+    }
+  ],
+  "queries_run": [
+    "\"Limits of SIGReg\"",
+    "arXiv 2611.31216 Das Chaudhari LeJEPA",
+    "SIGReg Epps-Pulley discrete latent optimal variance collapse threshold LeJEPA non-Gaussian",
+    "Epps-Pulley statistic closed form two-point distribution Gaussian kernel minimiser scale",
+    "LeJEPA binary latent collapse SIGReg weight lambda theory two-point OR Rademacher OR Bernoulli",
+    "optimal two-point quantization of standard normal maximum mean discrepancy Gaussian kernel closed form nodes",
+    "\"6/7\" \"ln 2\" OR \"log 2\" Gaussian kernel MMD two points standard normal",
+    "Karvonen Sarkka Gaussian kernel quadrature scaled Gauss-Hermite nodes worst-case error closed form",
+    "Epps Pulley statistic expected value finite sample bias 1/n population value fixed alternative Baringhaus Henze BHEP limit",
+    "SIGReg collapse global minimum lambda threshold analysis JEPA prediction loss trade-off theorem 2026",
+    "LeJEPA discrete latent SIGReg cannot be satisfied embedding shrinks variance below one theory binary world",
+    "kernel herding OR kernel quadrature Gaussian measure Gaussian kernel two nodes equal weights optimal node closed form log",
+    "Temporally Centered SIGReg Improves Multi-Task LeWorldModel Learning arXiv 2607.26924",
+    "VISReg Variance-Invariance-Sketching Regularization JEPA arXiv 2606.02572",
+    "\"Drive vs Decay\" JEPA gradient flow stability ratio SIGReg",
+    "characteristic function weighted L2 distance to normal minimised over symmetric two-point (Rademacher) scale; best Gaussian-fit discrete law Epps-Pulley"
+  ],
+  "could_not_open": [
+    "Full text of Das and Chaudhari arXiv 2611.31216 (only abstract page on deeplearn.org opened)",
+    "Full text of 'Limits of SIGReg' (only NeurIPS abstract page opened; no arXiv version found)",
+    "Lee and Lee, 'Understanding Feature Learning Dynamics in Isotropic Regularizers via BHEP Statistics' (ICML 2026): only abstract page opened, no arXiv",
+    "Drive vs Decay Appendix J and LeJEPA Section 4.2/Appendix B were truncated in fetches"
+  ],
+  "search_limits": "Did not open Karvonen-Sarkka kernel quadrature papers, Tenreiro on weight selection, Henze and Wagner 1997, or Epps and Pulley 1983 originals; did not search SSL theory beyond JEPA/SIGReg (VICReg/Barlow Twins collapse thresholds for discrete data not checked); 'Why Self-Supervised Encoders Want to Be Normal' (2604.27743) and the SPHERE-JEPA family paper (2606.17603) not opened. Exact constant (6/7) ln 2 searched only via web search, which handles formulas poorly."
+}

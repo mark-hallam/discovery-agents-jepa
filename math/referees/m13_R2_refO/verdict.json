@@ -1,0 +1,20 @@
+{"result": "m13/R2", "referee": "refO",
+ "numeric_attack": {"tests_run": 13119, "counterexample_found": false, "detail": "Random and adversarial Sigma, K (sym/non-sym, ||K|| to 0.999), n,d in 1..4: item-1 inequalities incl. worst-eigenvector W; kappa bound; item-2 local-min optimiser attacks at s^2 = theta/gamma - 1 + 0.05 within ||dP||<=1e-3 and descent below threshold; item-3 rank-one construction; item-4 local<=>global<=>2(1-rho1)>=theta with multistart BFGS; explicit instance at 40 digits (h=-0.7244391937, w^2=2.3815789474). MC check of L formula. 0 failures."},
+ "proof": {"verdict": "correct", "first_error": "none", "gaps": ["cosmetic: K symmetric and |rho|<1 in item 3 stronger than needed", "WHY IT MATTERS says 'every data distribution' but statement (correctly) requires ||K||_op<1"], "citations_relied_on_unverified": []},
+ "coq": {"what_coq_proves_plain": "For n=d=1 (Sigma=s>0, K=rho): F_B>=0 when mu*alpha/2<=q(p)=p^2-2 rho p+1; (0,p0) is a local min with explicit delta when q(p0)>mu*alpha/2; F_B(w,p)<0 for small w!=0 when q(p)<mu*alpha/2; identity-predictor dichotomy at 2(1-rho); q(p)>=(1-k)(1+p^2) for |rho|<=k; VICReg analogues (trap and escape at 2 lam); plus the scalar arithmetic step combining L>=gamma(1+sig2)tau and logdet<=alpha tau.", "covers": "core", "fidelity_issues": ["Only the scalar case n=d=1; matrix kappa, Step 3 bound, continuity of kappa and Step 9 are not formalised (accurately disclosed in R2.md)"]},
+ "parts": [
+  {"part": "Item 1: F_B, F_V global lower bounds via kappa(P)", "status": "written_proof_checked_by_referee"},
+  {"part": "Item 1: kappa(P) >= (1-||K||)(1+sigma_min(P)^2)", "status": "written_proof_checked_by_referee"},
+  {"part": "Item 2: sharp criterion kappa(P0) vs theta for F_B and F_V", "status": "written_proof_checked_by_referee"},
+  {"part": "Item 2: (0, sO) local minimisers for s^2 > theta/gamma - 1", "status": "written_proof_checked_by_referee"},
+  {"part": "Item 3: collapsed minima non-global when 1-rho^2 < theta", "status": "written_proof_checked_by_referee"},
+  {"part": "Item 4: identity predictor local <=> global <=> 2(1-rho1) >= theta", "status": "written_proof_checked_by_referee"},
+  {"part": "All items in scalar case n=d=1", "status": "machine_checked"},
+  {"part": "Explicit instance rho=0.9, mu=1, alpha=4", "status": "written_proof_checked_by_referee"}],
+ "objections": [
+  {"claim": "Step 6 escape might fail when d>1 or V0 V0^T not rank one", "test": "attack.py section 2 (descent below threshold, d,n up to 3)", "outcome": "refuted"},
+  {"claim": "Neighbourhood claim of item 2 could fail near threshold for non-symmetric K", "test": "attack.py section 2 optimiser attacks, s^2 = theta/gamma - 1 + 0.05", "outcome": "refuted"},
+  {"claim": "Explicit threshold 0.9+sqrt(1.81) mismatched", "test": "attack.py section 5 (initial failure was my float literal; exact mpf agrees to 40 digits)", "outcome": "refuted"}],
+ "overall": "PASS",
+ "narrowed_statement": "",
+ "one_line_reason": "No counterexample in 13k checks, every proof step verified, Coq faithfully proves the scalar case it claims."}

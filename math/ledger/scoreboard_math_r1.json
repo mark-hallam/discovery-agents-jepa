@@ -1,0 +1,168 @@
+{
+ "S1.v1": {
+  "results": 2,
+  "referee_pass": 2,
+  "narrowed": 0,
+  "fail": 0,
+  "clusters": [
+   "C1",
+   "C10"
+  ],
+  "agents": [
+   "m17",
+   "m91"
+  ]
+ },
+ "ARM:scientist": {
+  "results": 15,
+  "referee_pass": 12,
+  "narrowed": 3,
+  "fail": 0,
+  "clusters": [
+   "C1",
+   "C10",
+   "C11",
+   "C2",
+   "C3",
+   "C4",
+   "C5",
+   "C6",
+   "C7",
+   "C8"
+  ],
+  "agents": [
+   "m03",
+   "m05",
+   "m17",
+   "m22",
+   "m29",
+   "m36",
+   "m42",
+   "m47",
+   "m63",
+   "m79",
+   "m88",
+   "m91"
+  ]
+ },
+ "S4.v1": {
+  "results": 2,
+  "referee_pass": 2,
+  "narrowed": 0,
+  "fail": 0,
+  "clusters": [
+   "C1",
+   "C7"
+  ],
+  "agents": [
+   "m42",
+   "m88"
+  ]
+ },
+ "P.v1": {
+  "results": 9,
+  "referee_pass": 9,
+  "narrowed": 0,
+  "fail": 0,
+  "clusters": [
+   "C1",
+   "C10",
+   "C2",
+   "C3",
+   "C5",
+   "C6",
+   "C7",
+   "C9"
+  ],
+  "agents": [
+   "m08",
+   "m13",
+   "m34",
+   "m51",
+   "m60",
+   "m74"
+  ]
+ },
+ "ARM:plain": {
+  "results": 9,
+  "referee_pass": 9,
+  "narrowed": 0,
+  "fail": 0,
+  "clusters": [
+   "C1",
+   "C10",
+   "C2",
+   "C3",
+   "C5",
+   "C6",
+   "C7",
+   "C9"
+  ],
+  "agents": [
+   "m08",
+   "m13",
+   "m34",
+   "m51",
+   "m60",
+   "m74"
+  ]
+ },
+ "S2.v1": {
+  "results": 4,
+  "referee_pass": 4,
+  "narrowed": 0,
+  "fail": 0,
+  "clusters": [
+   "C2",
+   "C3",
+   "C7",
+   "C8"
+  ],
+  "agents": [
+   "m22",
+   "m63"
+  ]
+ },
+ "S5.v1": {
+  "results": 3,
+  "referee_pass": 1,
+  "narrowed": 2,
+  "fail": 0,
+  "clusters": [
+   "C2",
+   "C4"
+  ],
+  "agents": [
+   "m29",
+   "m79"
+  ]
+ },
+ "S3.v1": {
+  "results": 2,
+  "referee_pass": 1,
+  "narrowed": 1,
+  "fail": 0,
+  "clusters": [
+   "C11",
+   "C5"
+  ],
+  "agents": [
+   "m03",
+   "m05"
+  ]
+ },
+ "S6.v1": {
+  "results": 2,
+  "referee_pass": 2,
+  "narrowed": 0,
+  "fail": 0,
+  "clusters": [
+   "C10",
+   "C6"
+  ],
+  "agents": [
+   "m36",
+   "m47"
+  ]
+ }
+}

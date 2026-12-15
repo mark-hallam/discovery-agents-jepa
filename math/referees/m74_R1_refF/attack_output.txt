@@ -1,0 +1,22 @@
+== (a) kernel form vs definition
+== sphere-average identity sanity (independent MC / closed forms)
+== (a) second line, raw definition E_u S_P(u), d=2,3
+== (b)
+   range of L seen: [0.177488, 3.95383], claimed [0, 3.95383)
+   smallest L found by optimisation over discrete laws: 8.615e-06 (claim >= 0)
+== (c)
+   near-atom mixture: L(1)=0.193723 (< kappa_0=0.408923), L(1e12)=1.447200
+   Cantor L(3^j), j=0..6: ['0.2427', '0.0736', '1.4083', '1.7811', '1.6153', '1.5313', '1.4892'] -> kappa_inf=1.4472
+== (d)
+   mix [1.0] [1.0] : last c with L<=kappa_0 on grid = 2.58
+   mix [0.7, 0.3] [1e-06, 1000.0] : last c with L<=kappa_0 on grid = 1.94e+06
+   mix [0.6, 0.4] [0.001, 1.0] : last c with L<=kappa_0 on grid = 1.62e+03
+   mix [0.42, 0.58] [1e-05, 0.01] : last c with L<=kappa_0 on grid = 5.71e+04
+   mix [0.9, 0.1] [0.0001, 10000.0] : last c with L<=kappa_0 on grid = 2.43e+04
+== (e)
+   (info) N(1,1) in 1-d: S=0.444344 vs G(1)=0 -> closed form needs mean 0 as stated
+== (f)
+   v* = 6.7158288933795913215  c* = 2.5914916348272458434
+
+TESTS RUN: 1169  FAILURES: 0
+exit 0

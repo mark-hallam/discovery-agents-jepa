@@ -1,0 +1,15 @@
+c_P 1.620401349178242488766681543140472661608 S0_P 0.4089230819365037665454595727103464231561 c_Q 1.62033763031046
+item1 random: worst normalised slack 7.251848220938829e-22
+item1 P random: min slack 1.3603008177492811e-13
+item1 adversarial min slack P -1.2424359858397255e-15
+item1 adversarial min slack Q -4.0804166640865306e-16
+item1 adversarial min slack T3 -3.43448767503663e-16
+item2 t3 errors ['1.0189', '0.10416', '0.010395']
+item3 random: min gap -1.8189894035458565e-12
+Q slack at constant y0=2pi/h: 0.0
+item6 iff attack 1: M = [0.5]  max|Wx+b| = 0.0  L(W,b) = 0.7044615409682519  L(0,0) = 0.20446154096825186
+item6 iff attack 2: eig(M) = [0.7       5.8138796]  max|Wx+b| = 0.0  L(W,b) = 0.8226769245809511  L(0,0) = 0.12267692458095111
+COUNTEREXAMPLE to item-6 'if' direction (Wx+b=0 a.s., M PSD, 0<lam<1, yet not a global minimiser): True True
+
+TESTS RUN: 7665  FAILS (items 1-5 + PD uniqueness): 0
+exit 0

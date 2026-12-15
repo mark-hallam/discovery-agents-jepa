@@ -1,0 +1,17 @@
+{"result": "m91/R1", "referee": "refO",
+ "numeric_attack": {"tests_run": 98, "counterexample_found": false, "detail": "Closed form of S vs quadrature (40 pts), L_pred vs Monte Carlo, global min over R^2 (grid+multistart BFGS) at 42 (lam,eps) incl. lam=1, eps=0, eps=1 and lam at/just above/just below threshold; root uniqueness; S_min at 40 digits vs closed form and quadrature. Two flags at lam=lam_c exactly were float artefacts (boundary_test.py, tau-thr=0 at 50 digits)."},
+ "proof": {"verdict": "correct", "first_error": "none", "gaps": ["Closing remark lam/(1-lam) <= 2.4685 eps undefined at lam=1 (harmless)"], "citations_relied_on_unverified": []},
+ "coq": {"what_coq_proves_plain": "For L defined by the closed form (0): if tau >= sqrt2-1/2 then (0,0) is the strict unique global minimiser; if tau < sqrt2-1/2 there is x in (0,(6/7)ln2] solving tau e^{2x}+e^{7x/4}/2=sqrt2, (sqrt x,-sqrt x) is a global minimiser and every minimiser is one of the two antipodal points; the root is unique for tau>=0; (6/7)ln2 solves it at tau=0; (6/7)ln2<0.6; the normalisation L = lam sqrt(pi) G + const.", "covers": "core", "fidelity_issues": ["Step 1 (population SIGReg integral and L_pred expectation equal the closed form) and the numeric value of S_min are not formalised; both checked by referee by hand and numerically", "Coq allows eps>=0 without eps<=1 (more general, harmless)"]},
+ "parts": [
+  {"part": "(0) closed form of L_pred and S", "status": "written_proof_checked_by_referee"},
+  {"part": "(a) collapse is unique global minimiser iff-side tau >= sqrt2-1/2", "status": "machine_checked"},
+  {"part": "(b) unique root x* in (0,x0], minimisers exactly (a,-a),(-a,a)", "status": "machine_checked"},
+  {"part": "(c) x* = (6/7)ln2 when tau=0", "status": "machine_checked"},
+  {"part": "(c) value of S_min", "status": "written_proof_checked_by_referee"},
+  {"part": "Var(z)=x* <= (6/7)ln2 < 0.6 < 1", "status": "machine_checked"}],
+ "objections": [
+  {"claim": "At lam = lam_c exactly, attack flagged tau < threshold with no positive root, i.e. a possible gap between (a) and (b)", "test": "boundary_test.py: tau(lam_c) - (sqrt2-1/2) = 0 at 50 digits; flag was float rounding", "outcome": "refuted"},
+  {"claim": "At tau = threshold exactly (0,0) might not be strict (degenerate second order)", "test": "attack.py: eps=0.5, lam=lam_c, L(a,-a)-L(0,0) = 1.3e-12, 1.3e-8, 1.3e-4, 0.070 for a=1e-3,1e-2,0.1,0.5 (positive, quartic)", "outcome": "refuted"}],
+ "overall": "PASS",
+ "narrowed_statement": "",
+ "one_line_reason": "No counterexample in 98 tests incl. threshold edge cases; proof correct step by step; Coq (recompiled) proves (a), (b) and the root in (c) for the closed-form objective, with only textbook Gaussian integrals and S_min arithmetic left to the verified written proof."}

@@ -1,0 +1,33 @@
+./math/referees/m29_R2_refO/attack.py:62: RuntimeWarning: invalid value encountered in divide
+  vals=x[:k]; w=np.exp(x[k:]); p=w/w.sum()
+./math/referees/m29_R2_refO/attack.py:62: RuntimeWarning: overflow encountered in exp
+  vals=x[:k]; w=np.exp(x[k:]); p=w/w.sum()
+/usr/local/lib/python3.13/dist-packages/numpy/_core/_methods.py:49: RuntimeWarning: overflow encountered in reduce
+  return umr_sum(a, axis, dtype, out, keepdims, initial, where)
+(a) closed form vs brute integral max err 3.197442310920451e-14
+ T_N(0) 1 0.40892308193650373 0.4089230819365037
+ T_N(0) 2 0.8178461638730075 0.8178461638730073
+ T_N(0) 3 1.2267692458095105 1.2267692458095112
+ T_N(0) 4 1.635692327746015 1.6356923277460147
+ T_N(0) 5 2.0446154096825193 2.0446154096825184
+ form2 diff 1 2.220446049250313e-16
+ form2 diff 2 0.0
+ form2 diff 5 6.661338147750939e-16
+(b) min T1(Y)-T1(0) over random 3.1743052630872626e-11
+(c) N=2 c_N=0.734174 min gap/Var = -1.214e-03
+(c) N=3 c_N=2.354576 min gap/Var = -2.869e-03
+(c) N=4 c_N=3.974977 min gap/Var = -2.990e-03
+(c) N=10 c_N=13.697385 min gap/Var = -6.086e-03
+(c) N=100 c_N=159.533507 min gap/Var = -6.709e-02
+(c) N=1000 c_N=1617.894721 min gap/Var = -9.964e-01
+ sharp N 1 1.77245385090552 1.77245385090552
+ sharp N 2 -1.46834884745097 -1.46834884745097
+ sharp N 7 -17.6723623392334 -17.6723623392334
+ c_N 1 -0.8862269254527579 -0.8862269254527579
+ c_N 2 0.7341744237254846 0.7341744237254844
+ c_N 3 2.3545757729037273 2.354575772903727
+ c_N 4 3.97497712208197 3.974977122081969
+ c_N 5 5.595378471260212 5.5953784712602115
+(d) bound violations 0
+(d) threshold sign mismatches 0
+tests_run 44778

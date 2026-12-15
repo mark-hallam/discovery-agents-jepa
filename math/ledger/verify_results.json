@@ -1,0 +1,2252 @@
+{
+ "results": {
+  "m17/R1": {
+   "cluster": "C1",
+   "profile": "S1",
+   "profile_version": "S1.v1",
+   "area": "A",
+   "title": "The exact minimiser of population SIGReg on a k-dimensional subspace of R^d is a non-Gaussian heavy-tailed variance mixture, with a Pythagoras identity and a positive floor S*(k,d)",
+   "coq_recheck": "PASS",
+   "check_recheck": "PASS",
+   "coq_covers": "core",
+   "referees": [
+    {
+     "referee": "m17_R1_refF",
+     "model": "fable",
+     "overall": "PASS",
+     "narrowed": "",
+     "parts": [
+      {
+       "part": "(i) Pythagoras identity S = S* + int E_v|psi_mu(sv)-psi*(s)|^2 D(s) ds and its equality case",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(i) pointwise least-squares algebra behind the identity",
+       "status": "machine_checked"
+      },
+      {
+       "part": "(ii) existence of mu* = law of sqrt(T) g, T >= 1, Laplace transform of (T-1)/2, for k >= 2",
+       "status": "relies_on_citation"
+      },
+      {
+       "part": "(ii) existence for k = 1 by the Laplace limit a' -> 0",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(ii) uniqueness of the minimiser on V and min S = S*",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(iii) mu* is not Gaussian; every Gaussian on V has S > S*",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(iii) covariance (d-3)/(k-3) P for k >= 4 and > d/k",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(iii) final algebra of the variance formula",
+       "status": "machine_checked"
+      },
+      {
+       "part": "(iii) infinite second moment for k <= 3",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(iv) S >= S* on affine subspaces m + V",
+       "status": "written_proof_checked_by_referee"
+      }
+     ],
+     "reason": "No counterexample in 233 checks. Every proof step checks out, with only standard GGC and self-decomposability theory taken on citation. The Coq file faithfully proves the stated algebraic core.",
+     "sha256": "493a02893a5670cb6ff8ff593d701c2140129299444902c96521471216ae420c"
+    }
+   ],
+   "referee_overall": "PASS"
+  },
+  "m42/R1": {
+   "cluster": "C1",
+   "profile": "S4",
+   "profile_version": "S4.v1",
+   "area": "A",
+   "title": "The exact floor of population SIGReg on a k-dimensional subspace, and the non-Gaussian target that attains it",
+   "coq_recheck": "PASS",
+   "check_recheck": "PASS",
+   "coq_covers": "core",
+   "referees": [
+    {
+     "referee": "m42_R1_refO",
+     "model": "opus",
+     "overall": "PASS",
+     "narrowed": "",
+     "parts": [
+      {
+       "part": "(a) exact decomposition S = L* + weighted remainder",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(a) L*(k,d) > 0, floor S >= L*",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(a)/(b) pointwise algebraic core (completing the square, equality case)",
+       "status": "machine_checked"
+      },
+      {
+       "part": "(b) S = L* iff psi = phi*(|xi|) on V",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(b) no Gaussian on V attains L*",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(c) phi* is the cf of sqrt(tau) g, unique minimiser, for 2<=k<d",
+       "status": "relies_on_citation"
+      },
+      {
+       "part": "(c) P(tau=1)=2^-(d-k)/2",
+       "status": "relies_on_citation"
+      },
+      {
+       "part": "(c) E tau=(d-3)/(k-3) for k>=4, infinite for k=2,3",
+       "status": "relies_on_citation"
+      }
+     ],
+     "reason": "No counterexample in 87 checks; proof correct with one real, correctly applied classical citation (beta prime self-decomposable) for part (c); Coq faithfully covers the stated algebraic core only.",
+     "sha256": "bc44018b094d87803057a95c09f83f1a3df0e6023f0d57e66fda5342f791a3d7"
+    }
+   ],
+   "referee_overall": "PASS"
+  },
+  "m08/R1": {
+   "cluster": "C1",
+   "profile": "P",
+   "profile_version": "P.v1",
+   "area": "A",
+   "title": "What population SIGReg forces on a k-dimensional world: an exact positive floor and a unique, non-Gaussian, heavy-tailed minimiser",
+   "coq_recheck": "PASS",
+   "check_recheck": "PASS",
+   "coq_covers": "core",
+   "referees": [
+    {
+     "referee": "m08_R1_refF",
+     "model": "fable",
+     "overall": "PASS",
+     "narrowed": "",
+     "parts": [
+      {
+       "part": "(a) exact decomposition SIGReg_pop - m = 2 E_w int N(s/sqrt2)|Phi(sw)-Psi*(s)|^2 ds, hence floor",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(a) m(d,k) > 0",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(a) equality iff Phi(xi) = Psi*(|xi|) for all xi",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(b) existence of T >= 1/2 with the stated Laplace transform",
+       "status": "relies_on_citation"
+      },
+      {
+       "part": "(b) mu* = law of sqrt(2T) Q g attains m and is the unique minimiser",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(c1) mu* not Gaussian; every Gaussian on V strictly above m",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(c2) k>=4: Cov(z*) = ((d-3)/(k-3)) P_V and (d-3)/(k-3) > d/k",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(c3) k<=3: E|z*|^2 = infinity",
+       "status": "written_proof_checked_by_referee"
+      }
+     ],
+     "reason": "No counterexample in 76 checks (all apparent failures were referee quadrature artefacts); proof steps 1-16 check, existence of T rests on a real, correctly applied classical theorem (beta-prime laws are GGC); Coq faithfully covers the finite-sum core of step 4 as the author says.",
+     "sha256": "59b35df83e05686a3ccc3c4320c11834b23db1fea73623b655d17e705b40b201"
+    }
+   ],
+   "referee_overall": "PASS"
+  },
+  "m63/R1": {
+   "cluster": "C2",
+   "profile": "S2",
+   "profile_version": "S2.v1",
+   "area": "B",
+   "title": "Exact, distribution-free collapse threshold of linear LeJEPA with population SIGReg",
+   "coq_recheck": "PASS",
+   "check_recheck": "PASS",
+   "coq_covers": "core",
+   "referees": [
+    {
+     "referee": "m63_R1_refO",
+     "model": "opus",
+     "overall": "PASS",
+     "narrowed": "",
+     "parts": [
+      {
+       "part": "(a) Reg(0)=S0, L(0)=lam S0",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(b) scalar inequality S >= S0 - c0 Var + 2sqrt(pi)(sqrt2-1)E phi(y^2/4)",
+       "status": "machine_checked"
+      },
+      {
+       "part": "(b) matrix bound Reg(W) >= S0-(c0/d)tr(W Sbar W^T), equality only at W=0",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(c) identity predictor: collapse unique global min iff lam <= lam*_id (sufficiency)",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(d) eps^2 expansion and sharpness for identity predictor",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(e) linear predictor global minimum below mu_lin threshold",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(f) linear predictor sharpness under exchangeable second moments",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "mu_id=2(1-rho_1), mu_lin=1-max rho_i^2 under exchangeability",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "Corollary: dimension dilution d >= lam c0/((1-lam)mu)",
+       "status": "written_proof_checked_by_referee"
+      }
+     ],
+     "reason": "No counterexample in 6400+ adversarial checks; every proof step verified; Coq faithfully proves the scalar-inequality core and final algebra, and the rest is correct elementary analysis.",
+     "sha256": "540344945572f643e3c39f89cf7d543eadceb5c24f172279511e115f56b8cd60"
+    }
+   ],
+   "referee_overall": "PASS"
+  },
+  "m63/R2": {
+   "cluster": "C3",
+   "profile": "S2",
+   "profile_version": "S2.v1",
+   "area": "B",
+   "title": "SIGReg directions compete: one-sided per-direction drop rule and an explicit counterexample to its converse (Gaussian linear LeJEPA)",
+   "coq_recheck": "PASS",
+   "check_recheck": "PASS",
+   "coq_covers": "core",
+   "referees": [
+    {
+     "referee": "m63_R2_refF",
+     "model": "fable",
+     "overall": "PASS",
+     "narrowed": "",
+     "parts": [
+      {
+       "part": "Closed form S_G and reduction L = (1-lam)tr(WDW^T)+lam F(W Sigma W^T)",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "Scalar slope bound S_G' >= -c0, strict for s>0",
+       "status": "machine_checked"
+      },
+      {
+       "part": "(A) drop rule L(W\u00b0)<=L(W), strict unless W\u00b0=W; minimisers satisfy W Sigma^(1/2) Pi=0, rank<=#{mu_j<theta}",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(B) d/dc F(C+c ee^T) > -c0/d for (C,c)!=(0,0), = -c0/d at (0,0)",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(C)(i) both directions descent at W=0 for a in [0.77,0.81]",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(C)(ii) every W with We_2!=0 is beaten by an explicit W'; global minimiser exists and has rank exactly 1",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "Numerical windows of Steps 4, 8, 9",
+       "status": "machine_checked"
+      },
+      {
+       "part": "Remark: same conclusion for all a > tau = 0.3284",
+       "status": "unproven_or_conjecture"
+      }
+     ],
+     "reason": "No counterexample in 12,930 checks; every proof step for A, B and C verified; Coq soundly covers the scalar inequalities and numeric windows and says honestly what it leaves out.",
+     "sha256": "5676810a6ed84b67bde06a56057e67b023b32c9e437348bb3ecd1b4152d60b82"
+    }
+   ],
+   "referee_overall": "PASS"
+  },
+  "m29/R1": {
+   "cluster": "C2",
+   "profile": "S5",
+   "profile_version": "S5.v1",
+   "area": "B",
+   "title": "SIGReg's global tangent bound at collapse and the exact collapse threshold of affine LeJEPA (local minimum = global minimum, any data distribution)",
+   "coq_recheck": "PASS",
+   "check_recheck": "PASS",
+   "coq_covers": "core",
+   "referees": [
+    {
+     "referee": "m29_R1_refF",
+     "model": "fable",
+     "overall": "PASS_NARROWED",
+     "narrowed": "Items 1-5 exactly as stated in R1.md. Item 6 narrowed to: in instance (P), equality in the first inequality of item 1 holds only if Y = 0 a.s.; if 0 < lam <= 1 and M is positive semidefinite, every global minimiser (W,b) of L satisfies W x + b = 0 almost surely (and (0,0) is a global minimiser); if in addition Sigma is positive definite, (0,0) is the unique global minimiser. (The converse 'W x + b = 0 a.s. implies global minimiser' is dropped.)",
+     "parts": [
+      {
+       "part": "Item 1 tangent bound S(Y) >= S(0) - c Var Y, finite nu / finitely supported Y (incl. Q)",
+       "status": "machine_checked"
+      },
+      {
+       "part": "Item 1 identity and inequality for general laws and nu (P, T), and SIGReg vector version",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "Constants c_P, S(0)_P, c_Q",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "Item 2 sharpness of c",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "Item 3 global quadratic lower bound L - L0 >= tr(W M W^T)",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "Item 4 dichotomy M PSD <=> global min <=> local min, escape-direction limit",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "Item 5 threshold lam* and negative-eigenvalue count (Sigma PD, c>0)",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "Item 6 equality in item 1 for (P) only at Y=0",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "Item 6 global minimiser => Wx+b=0 a.s.; Sigma PD => (0,0) unique global minimiser",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "Item 6 converse: Wx+b=0 a.s. => global minimiser",
+       "status": "false"
+      }
+     ],
+     "reason": "Items 1-5 and the core of item 6 hold under numeric attack and line-by-line checking, but item 6's 'if' direction is false for singular Sigma (Step 8 ignores the prediction term); Coq covers only the finite-sum core inequality and scalar algebra.",
+     "sha256": "fcaf74aefada64ca922c136383cf6321468497975f86886a91712d91a0168fa4"
+    }
+   ],
+   "referee_overall": "PASS_NARROWED"
+  },
+  "m29/R2": {
+   "cluster": "C4",
+   "profile": "S5",
+   "profile_version": "S5.v1",
+   "area": "B",
+   "title": "Expected finite-batch SIGReg: batch size 1 makes collapse the unique global minimum for every lam; for N >= 2 the sharp anti-collapse constant is c_N = sqrt(pi)((N-1) sqrt 2 - N/2)",
+   "coq_recheck": "PASS",
+   "check_recheck": "PASS",
+   "coq_covers": "core",
+   "referees": [
+    {
+     "referee": "m29_R2_refF",
+     "model": "fable",
+     "overall": "PASS_NARROWED",
+     "narrowed": "All of R2 (a), (c), (d) as stated, and (b) with its equality clause corrected: for N = 1, any random vectors z, z' in R^d and lam in [0,1], (1-lam) E|z-z'|^2 + lam E_u T_1(<u,z>) >= lam T_1(0); for lam in (0,1) equality holds iff z = z' = 0 a.s., and for lam = 1 iff z = 0 a.s. So for lam in (0,1], complete collapse z = z' = 0 is the unique minimising configuration of the expected batch-size-1 LeJEPA loss, with z = 0 a.s. sufficing when lam = 1.",
+     "parts": [
+      {
+       "part": "(a) closed form of T_N(Y) and second form N S(Y) + sqrt(2pi)(1 - E e^{-V^2/2})",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(a) T_N(0) = N sqrt(2pi)(1 - sqrt2 + 1/sqrt3)",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(b) T_1(Y) - T_1(0) = 2 sqrt(pi) E[1 - e^{-Y^2/4}] >= 0, = 0 iff Y = 0 a.s. (pointwise kernel in Coq)",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(b) N=1 loss >= lam T_1(0) for all z, z', lam",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(b) for lam > 0, equality iff z = 0 a.s. (literal statement)",
+       "status": "false"
+      },
+      {
+       "part": "(b) z = z' = 0 a.s. is the unique minimiser for lam in (0,1] (corrected equality case)",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(c) pointwise kernel bound g_N(v) >= -(c_N/2) v^2 and c_N > 0 for N >= 2",
+       "status": "machine_checked"
+      },
+      {
+       "part": "(c) T_N(Y) >= T_N(0) - c_N Var(Y) for N >= 2, finite variance",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(c) equality iff Y = 0 a.s.",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(c) c_N = N c_P - sqrt(2pi)",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(c) sharpness limit -c_N Var(Y) for E Y = 0 (and N = 1 with c_1 = -sqrt(pi)/2)",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(d) L_N(W,b) - L_N(0,0) >= tr(W M_N W^T)",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(d) M_N PSD <=> (0,0) global min <=> (0,0) local min",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(d) for Sigma PD: iff lam <= d mu_1/(c_N + d mu_1)",
+       "status": "written_proof_checked_by_referee"
+      }
+     ],
+     "reason": "No counterexample in about 88k checks and every proof step verified; the only defect is the misstated equality case in (b), which fails when z' is not 0 and lam < 1. Coq faithfully checks the pointwise kernel core of (b) and (c).",
+     "sha256": "529dc2a0941c53b3fe0f702c8319b5cb9677cdd13313975a9542c2ffb2bc7e7d"
+    },
+    {
+     "referee": "m29_R2_refO",
+     "model": "opus",
+     "overall": "PASS",
+     "narrowed": "",
+     "parts": [
+      {
+       "part": "(a) closed form of T_N(Y) and T_N(0)",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(b) N=1: T_1(Y)>=T_1(0), equality iff Y=0; collapse is the unique global minimiser for lam in (0,1]",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(c) pointwise kernel inequality g_N(v) >= -(c_N/2)v^2 and c_N>0",
+       "status": "machine_checked"
+      },
+      {
+       "part": "(c) T_N(Y) >= T_N(0) - c_N Var(Y) for N>=2, equality iff Y=0",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(c) sharpness limit -c_N Var(Y) for mean-zero Y (and c_1=-sqrt(pi)/2)",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(d) bound L_N(W,b)-L_N(0,0) >= tr(W M_N W^T)",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(d) M_N PSD <=> global min <=> local min; threshold lam <= d mu_1/(c_N+d mu_1)",
+       "status": "written_proof_checked_by_referee"
+      }
+     ],
+     "reason": "All parts survive high-precision adversarial testing, every proof step re-derived and correct, Coq faithfully proves the stated deterministic core.",
+     "sha256": "dadc0061d7fb9b13f62681ef9cd36dbe9ced9a7dcb3c7f4777cf8a0411baeabc"
+    }
+   ],
+   "referee_overall": "PASS_NARROWED"
+  },
+  "m51/R1": {
+   "cluster": "C2",
+   "profile": "P",
+   "profile_version": "P.v1",
+   "area": "B",
+   "title": "Collapse dichotomy for linear LeJEPA with population SIGReg, arbitrary centred data",
+   "coq_recheck": "PASS",
+   "check_recheck": "PASS",
+   "coq_covers": "core",
+   "referees": [
+    {
+     "referee": "m51_R1_refO",
+     "model": "opus",
+     "overall": "PASS",
+     "narrowed": "",
+     "parts": [
+      {
+       "part": "Kernel (Epps-Pulley) closed form of population S",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "Key lemma S(Y) >= s0 - kappa Var Y, strict unless Y=0 (pointwise core)",
+       "status": "machine_checked"
+      },
+      {
+       "part": "Key lemma: expectation step and strictness",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(a) global bound L(W)-L(0) >= (a mu_min - b kappa/d) tr(W Sigma W^T), collapse unique global minimiser at/above threshold",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(b) second-order limit and non-local-minimality below threshold",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "LeJEPA lam* reformulation and no-metastable-regime corollary",
+       "status": "written_proof_checked_by_referee"
+      }
+     ],
+     "reason": "No counterexample in 634 tests, every proof step checks out (only the printed decimals are off), and Coq faithfully proves the deterministic core of part (a), as the author says.",
+     "sha256": "93d3738bf0ebfa8d80d94a0e1bc03ac131bcb4cf4536db714e83e330964277dc"
+    }
+   ],
+   "referee_overall": "PASS"
+  },
+  "m51/R2": {
+   "cluster": "C3",
+   "profile": "P",
+   "profile_version": "P.v1",
+   "area": "B",
+   "title": "Per-direction threshold and rank bound for linear LeJEPA with population SIGReg on Gaussian data",
+   "coq_recheck": "PASS",
+   "check_recheck": "PASS",
+   "coq_covers": "core",
+   "referees": [
+    {
+     "referee": "m51_R2_refO",
+     "model": "opus",
+     "overall": "PASS",
+     "narrowed": "",
+     "parts": [
+      {
+       "part": "(i) loss-decrease inequality for every W, canonical pair, t in [0,1]",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "scalar slope lemma st(v)-st(w) >= -(1-2^-3/2)(v-w)",
+       "status": "machine_checked"
+      },
+      {
+       "part": "(i) strictness when c != 0, t > 0",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(ii) supra-threshold canonical direction absent from every local minimiser",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(iii) local minimiser lies in span of sub-threshold directions; rank <= min(d,k)",
+       "status": "written_proof_checked_by_referee"
+      }
+     ],
+     "reason": "No counterexample in 1626 tests; proof correct with only routine omissions; Coq faithfully proves the key slope lemma and assembly arithmetic, as stated.",
+     "sha256": "34e1ba53066bbc91d8893cbd4f378416c9ed8505e9207ac50c12eb55f245b15c"
+    }
+   ],
+   "referee_overall": "PASS"
+  },
+  "m05/R1": {
+   "cluster": "C5",
+   "profile": "S3",
+   "profile_version": "S3.v1",
+   "area": "C",
+   "title": "Scale error versus shape error: exact factorisation and sharp two-sided bound for population SIGReg on Gaussian embeddings, with a provable ranking reversal",
+   "coq_recheck": "PASS",
+   "check_recheck": "PASS",
+   "coq_covers": "core",
+   "referees": [
+    {
+     "referee": "m05_R1_refO",
+     "model": "opus",
+     "overall": "PASS",
+     "narrowed": "",
+     "parts": [
+      {
+       "part": "(a) closed form S(u)=sqrt(2pi) g(u^T Sigma u)",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(b) factorisation g=rho(v-1)^2, rho>0 decreasing, two-sided bound",
+       "status": "machine_checked"
+      },
+      {
+       "part": "(c) scale/shape sandwich for population SIGReg with equality cases",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(d) trace-normalised participation-ratio sandwich",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(e) numerical threshold for c=sqrt2, r>=14",
+       "status": "machine_checked"
+      },
+      {
+       "part": "(e) SIGReg values of A_c, B_r, L_pred=0, probe risks 0 vs 1, ranking reversal",
+       "status": "written_proof_checked_by_referee"
+      }
+     ],
+     "reason": "No counterexample in 1863 checks; every proof step re-derived and correct; Coq faithfully proves the factorisation, monotonicity, pointwise/finite-slice sandwich and the numeric core of the reversal.",
+     "sha256": "ffbb2bbdfa6db5d0463f216a2964b80dab1261ca5304ca8985666b58a6938e38"
+    }
+   ],
+   "referee_overall": "PASS"
+  },
+  "m36/R1": {
+   "cluster": "C6",
+   "profile": "S6",
+   "profile_version": "S6.v1",
+   "area": "C",
+   "title": "Whitened (affine-invariant) population SIGReg is an exact, strictly increasing function of linear-probe accuracy in the two-class Gaussian model: closed form, total rank reversal, d^-4 dimension law",
+   "coq_recheck": "PASS",
+   "check_recheck": "PASS",
+   "coq_covers": "core",
+   "referees": [
+    {
+     "referee": "m36_R1_refO",
+     "model": "opus",
+     "overall": "PASS",
+     "narrowed": "",
+     "parts": [
+      {
+       "part": "(A) affine invariance of W and of acc",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(B) closed form S(u)=F(a<u,m>), W=G_d(a)",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(C) acc = Phi_N(a/sqrt(1-a^2))",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(D) F(0)=0, F strictly increasing on [0,1] (pointwise lemmas and the s>=0.1414 range machine-checked; the integral assembly is written)",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(D) G_d strictly increasing; W strictly increasing in acc within a fixed d; unique minimiser delta=0; sup G_d(1); F(1)=0.109357...",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(E) F(s)/s^8 -> (35/3888)sqrt(2pi/3) and d^4 G_d(a) -> (1225/1296)sqrt(2pi/3) a^8",
+       "status": "written_proof_checked_by_referee"
+      }
+     ],
+     "reason": "No counterexample in 273 checks. Steps 1-13 hold, with only routine gaps. Coq faithfully checks the real-variable core of the monotonicity proof (D), as the author claims. Objection O1 is a scope note only: the statement already restricts the reversal to a fixed d.",
+     "sha256": "9f7ed6289458a42331468666a3cb3803d7db08a407abf06c014a633efde24a2f"
+    }
+   ],
+   "referee_overall": "PASS"
+  },
+  "m74/R1": {
+   "cluster": "C5",
+   "profile": "P",
+   "profile_version": "P.v1",
+   "area": "C",
+   "title": "Scale law of population SIGReg: every atomless encoder, rescaled far enough, is ranked below the collapsed encoder (exact limits, Gaussian closed form, threshold c* = 2.5915)",
+   "coq_recheck": "PASS",
+   "check_recheck": "PASS",
+   "coq_covers": "core",
+   "referees": [
+    {
+     "referee": "m74_R1_refF",
+     "model": "fable",
+     "overall": "PASS",
+     "narrowed": "",
+     "parts": [
+      {
+       "part": "(a) kernel form of S_P(u) and L_P(c)",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(b) L_P(0)=kappa_0 and 0<=L_P(c)<sqrt(2pi)(1+1/sqrt3)",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(c) large-scale limit via atoms; kappa_inf for atomless P; ratio 3.539",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(c) ratio identity kappa_inf/kappa_0 = 1/(1+sqrt3-sqrt6)",
+       "status": "machine_checked"
+      },
+      {
+       "part": "(d) universal reversal for every atomless P in every d",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(e) Gaussian closed form L=E_u G(c^2 u'Sigma u), G(c^2) for Sigma=I",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(f) shape of G: zero at 1, monotonicity, G<kappa_inf, G(0)=kappa_0",
+       "status": "machine_checked"
+      },
+      {
+       "part": "(f) G -> kappa_inf and existence/uniqueness of v*",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(f) bracket 6.7158<v*<6.7159, c* in (2.5914,2.5916), ranking vs collapse for N(0,I_d)",
+       "status": "machine_checked"
+      },
+      {
+       "part": "N(0,I_d) is the unique global minimiser of SIGReg_pop",
+       "status": "written_proof_checked_by_referee"
+      }
+     ],
+     "reason": "No counterexample in 1169 adversarial checks; proof correct line by line; Coq faithfully proves the deterministic core of (f) and the constants, with the probabilistic parts honestly left to a correct written proof.",
+     "sha256": "3134715fc95c3ddb93ccf38d3e269ae44acddebb27d7c994494cd9e88f4ba581"
+    }
+   ],
+   "referee_overall": "PASS"
+  },
+  "m74/R2": {
+   "cluster": "C6",
+   "profile": "P",
+   "profile_version": "P.v1",
+   "area": "C",
+   "title": "SIGReg is blind to class structure at rate d^-4: exact population SIGReg of the identity-covariance two-class Gaussian embedding as a function of probe accuracy",
+   "coq_recheck": "PASS",
+   "check_recheck": "PASS",
+   "coq_covers": "core",
+   "referees": [
+    {
+     "referee": "m74_R2_refO",
+     "model": "opus",
+     "overall": "PASS",
+     "narrowed": "",
+     "parts": [
+      {
+       "part": "(i) per-direction closed form S(u)=sqrt(2pi)F(beta^2)",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(ii) SIGReg_pop = sqrt(2pi)E F(a^2 u1^2), depends only on a",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(ii) W_d(0)=0 and W_d(a)>0 for a in (0,1]",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(iii) |sqrt(2pi)F(x)-c x^4| <= M x^5 and averaged bound",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(iv) non-asymptotic d^-4 rate given (iii), and the constant",
+       "status": "machine_checked"
+      },
+      {
+       "part": "(iv) limit d^4 W_d(a) -> sqrt(2pi/3)(35/36)^2 a^8",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "monotonicity of W_d in a (explicitly not claimed)",
+       "status": "unproven_or_conjecture"
+      }
+     ],
+     "reason": "No counterexample in 2700 high-precision tests; every proof step checks; Coq faithfully covers only the algebraic steps and (iii)=>(iv), as the author states.",
+     "sha256": "af794aaffcb6ec17b01eeb4db2fa250f83e9a7aece758840502e730ea89f0b37"
+    }
+   ],
+   "referee_overall": "PASS"
+  },
+  "m22/R1": {
+   "cluster": "C7",
+   "profile": "S2",
+   "profile_version": "S2.v1",
+   "area": "D",
+   "title": "Reverse water-filling over predictability modes: exact global minimisers, rank law and collapse threshold of linear JEPA with a coding-rate regulariser",
+   "coq_recheck": "PASS",
+   "check_recheck": "PASS",
+   "coq_covers": "core",
+   "referees": [
+    {
+     "referee": "m22_R1_refO",
+     "model": "opus",
+     "overall": "PASS",
+     "narrowed": "",
+     "parts": [
+      {
+       "part": "(a) min value sum h(m_j), attained at W* and U W*",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(b) spectrum of Cov(z) at any minimiser, rank r, row space under gap",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(c) collapse iff m1 >= tau; rank r >= 1 otherwise",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "per-mode scalar water-filling and threshold",
+       "status": "machine_checked"
+      },
+      {
+       "part": "(d) unbounded below when m1 = 0",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(e) prediction-error spectrum",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(f) additive-noise / CCA / isotropic PCA corollary",
+       "status": "written_proof_checked_by_referee"
+      }
+     ],
+     "reason": "No counterexample in 559 tests; the proof is complete and correct; the Coq file faithfully covers the scalar per-mode core it claims.",
+     "sha256": "c45bf88f098a98efbc136de82a5345bc6df47b500bac2ebebd0d12153b97677c"
+    }
+   ],
+   "referee_overall": "PASS"
+  },
+  "m22/R2": {
+   "cluster": "C8",
+   "profile": "S2",
+   "profile_version": "S2.v1",
+   "area": "D",
+   "title": "A virial identity for covariance-regularised JEPA: at every stationary point of any encoder with a free linear output layer, the prediction-error covariance is a fixed function of the embedding covariance",
+   "coq_recheck": "PASS",
+   "check_recheck": "PASS",
+   "coq_covers": "core",
+   "referees": [
+    {
+     "referee": "m22_R2_refF",
+     "model": "fable",
+     "overall": "PASS",
+     "narrowed": "",
+     "parts": [
+      {
+       "part": "(i) coding-rate output-stationarity iff E=(mu alpha/2)K(I+alpha K)^-1, general d",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(ii) moments-only output-stationarity iff E=2 nu K(I-K), general d",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(i),(ii) in dimension d=1",
+       "status": "machine_checked"
+      },
+      {
+       "part": "(iii) commutation, eigenvalues, L_pred<mu d/2, L_cr=sum psi(kappa_j), psi strictly decreasing",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(iv) K<=I, L_pred<=nu d/2, L_mo=nu(d-||K||_F^2)",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(v) level laws under exchangeable views: scalar algebra from e=2k(1-r)",
+       "status": "machine_checked"
+      },
+      {
+       "part": "(v) probabilistic step u^T E u=2 kappa(1-r) and collapse corollary",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "Remark: A-stationarity of f=A h_phi implies output-stationarity",
+       "status": "written_proof_checked_by_referee"
+      }
+     ],
+     "reason": "No counterexample in 4582 independent checks including exact symbolic and 40-digit tests; the written proof is a correct short matrix-calculus argument with only trivial gaps; Coq faithfully proves the d=1 scalar core it declares.",
+     "sha256": "86263cacbc2c64bc73f2188cba73d367e951920bfee522d2f0126416d0c05763"
+    },
+    {
+     "referee": "m22_R2_refO",
+     "model": "opus",
+     "overall": "PASS",
+     "narrowed": "",
+     "parts": [
+      {
+       "part": "(i) CR output-stationary iff E = (mu alpha/2) K (I+alpha K)^-1",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(ii) MO output-stationary iff E = 2 nu K (I-K)",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(iii) CR: EK=KE, L_pred formula < mu d/2, L_cr = sum psi, psi strictly decreasing",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(iv) MO: EK=KE, K <= I, L_pred <= nu d/2, L_mo = nu(d - ||K||_F^2)",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(v) level law under exchangeable views and collapse corollary",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "d=1 scalar core of (i)-(v)",
+       "status": "machine_checked"
+      }
+     ],
+     "reason": "Statement true under all attacks, proof is a correct elementary matrix-calculus argument, Coq faithfully covers the scalar (d=1) deterministic core as stated.",
+     "sha256": "d0c3eb1c0fe592ac3ac13e32457bcbca7f228a46fe6101a9e6ff371917a14c0b"
+    }
+   ],
+   "referee_overall": "PASS"
+  },
+  "m88/R1": {
+   "cluster": "C7",
+   "profile": "S4",
+   "profile_version": "S4.v1",
+   "area": "D",
+   "title": "Linear JEPA with a coding-rate (or moments-only) regulariser: exact global minimisers with identity and with trained predictor (rho at cost 2(1-rho) versus |rho| at cost 1-rho^2)",
+   "coq_recheck": "PASS",
+   "check_recheck": "PASS",
+   "coq_covers": "core",
+   "referees": [
+    {
+     "referee": "m88_R1_refF",
+     "model": "fable",
+     "overall": "PASS",
+     "narrowed": "",
+     "parts": [
+      {
+       "part": "(A1) min J_A = sum phi(2(1-rho_j)), attained at W_A",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(A2) spectrum and rank of Cov(z) at every global minimiser of J_A",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(A3) row space of every global minimiser of J_A under the stated gap condition",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(B1) lower bound sum phi(1 - sigma_j^2) for every C",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(B2) attainment at (P_B, W_B) for symmetric C",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(B3) spectrum and rank at every global minimiser of J_B, symmetric C",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(C) three-way example: numbers gamma = 1/4 and 100/38 - 1/4, cost orderings",
+       "status": "machine_checked"
+      },
+      {
+       "part": "(C) these are exactly the global minimisers of J_A and J_B",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(D) critical coupling: per-mode scalar identities",
+       "status": "machine_checked"
+      },
+      {
+       "part": "(D) as a statement about every global minimiser (via B3)",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "Per-mode minimum phi(c) and minimiser gamma(c), coding rate active regime with uniqueness; lower bounds for moments-only",
+       "status": "machine_checked"
+      },
+      {
+       "part": "Per-mode uniqueness for coding rate at c >= tau and for moments-only",
+       "status": "written_proof_checked_by_referee"
+      }
+     ],
+     "reason": "No counterexample in about 25000 independent checks including exact thresholds and degenerate cases; the written matrix proof is correct up to routine gaps; Coq faithfully proves the scalar per-mode core it declares and no matrix claim.",
+     "sha256": "04a58e086f5a46e0b23a7a37e47ef8265deccee70b21940d0d8358f8c10e0b9a"
+    }
+   ],
+   "referee_overall": "PASS"
+  },
+  "m13/R1": {
+   "cluster": "C7",
+   "profile": "P",
+   "profile_version": "P.v1",
+   "area": "D",
+   "title": "Linear JEPA with a coding-rate regulariser: exact global minimisers (reverse water-filling on the canonical-correlation spectrum), exact embedding rank, the effect of a learned predictor, and a rotation counterexample",
+   "coq_recheck": "PASS",
+   "check_recheck": "PASS",
+   "coq_covers": "core",
+   "referees": [
+    {
+     "referee": "m13_R1_refO",
+     "model": "opus",
+     "overall": "PASS",
+     "narrowed": "",
+     "parts": [
+      {
+       "part": "A1 min value sum h(c_i), identity predictor",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "A2 iff characterisation of minimisers, spectrum, rank r_A, row space, collapse threshold",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "A3 additive-noise commuting case and numeric example (JEPA picks e_1, PCA picks e_2)",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "One-mode lemma (Step 2)",
+       "status": "machine_checked"
+      },
+      {
+       "part": "B1 min value and explicit minimiser with learned predictor, C symmetric",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "B2 spectrum and rank r_B at every minimiser",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "B3 r_B>=r_A, min F_B<=min F_A, strict example",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "C rotation counterexample: min value, all minimisers, strict gap vs singular-value prediction, collapse at theta=pi/2",
+       "status": "machine_checked"
+      }
+     ],
+     "reason": "No counterexample in ~2000 checks; the written proof is correct step by step up to standard cited matrix facts; Coq faithfully covers the one-mode lemma, B3 scalar inequalities and Part C, as the author says.",
+     "sha256": "e1be6a69ff7e1ab5369123b142c5c88c567c1347927b132895714350ea77c139"
+    }
+   ],
+   "referee_overall": "PASS"
+  },
+  "m13/R2": {
+   "cluster": "C9",
+   "profile": "P",
+   "profile_version": "P.v1",
+   "area": "D",
+   "title": "A learned predictor turns complete collapse into a non-global local minimum of linear JEPA with a coding-rate or VICReg-type regulariser; with the identity predictor collapse is a local minimum only when it is global",
+   "coq_recheck": "PASS",
+   "check_recheck": "PASS",
+   "coq_covers": "core",
+   "referees": [
+    {
+     "referee": "m13_R2_refF",
+     "model": "fable",
+     "overall": "PASS",
+     "narrowed": "",
+     "parts": [
+      {
+       "part": "Item 1: F_B >= (kappa-mu alpha/2)tau and F_V >= lam d+(kappa-2lam)tau",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "Item 1: kappa(P) >= (1-||K||)(1+sigma_min(P)^2)",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "Item 2: kappa(P0)>theta implies (0,P0) local min of F_B and F_V (uniform in W)",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "Item 2: kappa(P0)<theta implies (0,P0) not a local min",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "Item 2: (0,sO) local min when s^2>theta/gamma-1, exists for all data with ||K||<1",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "Item 3: K symmetric, 1-rho^2<theta implies inf below collapsed value",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "Item 4: identity predictor, W=0 local iff global iff 2(1-rho_1)>=theta",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "Explicit instance n=d=1, rho=0.9, mu=1, alpha=4",
+       "status": "machine_checked"
+      }
+     ],
+     "reason": "No counterexample in 13073 adversarial checks, every proof step verified, Coq faithfully proves the n=d=1 case (matrix steps rest on a correct written proof).",
+     "sha256": "5e3e7f8cbeef0c26ded502e9f7f32a5aaf5fea457f38aa3fa1bc215ed905f3b6"
+    },
+    {
+     "referee": "m13_R2_refO",
+     "model": "opus",
+     "overall": "PASS",
+     "narrowed": "",
+     "parts": [
+      {
+       "part": "Item 1: F_B, F_V global lower bounds via kappa(P)",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "Item 1: kappa(P) >= (1-||K||)(1+sigma_min(P)^2)",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "Item 2: sharp criterion kappa(P0) vs theta for F_B and F_V",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "Item 2: (0, sO) local minimisers for s^2 > theta/gamma - 1",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "Item 3: collapsed minima non-global when 1-rho^2 < theta",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "Item 4: identity predictor local <=> global <=> 2(1-rho1) >= theta",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "All items in scalar case n=d=1",
+       "status": "machine_checked"
+      },
+      {
+       "part": "Explicit instance rho=0.9, mu=1, alpha=4",
+       "status": "written_proof_checked_by_referee"
+      }
+     ],
+     "reason": "No counterexample in 13k checks, every proof step verified, Coq faithfully proves the scalar case it claims.",
+     "sha256": "29ea3b4eec5e3ed0a1c08a5db1713bfcef862df8d5b825bf409dfec85b537bc6"
+    }
+   ],
+   "referee_overall": "PASS"
+  },
+  "m47/R1": {
+   "cluster": "C10",
+   "profile": "S6",
+   "profile_version": "S6.v1",
+   "area": "E",
+   "title": "LeJEPA on a binary latent is exactly solvable: SIGReg-optimal variance (6/7) ln 2, exact finite-batch correction and exact collapse threshold",
+   "coq_recheck": "PASS",
+   "check_recheck": "PASS",
+   "coq_covers": "core",
+   "referees": [
+    {
+     "referee": "m47_R1_refF",
+     "model": "fable",
+     "overall": "PASS",
+     "narrowed": "",
+     "parts": [
+      {
+       "part": "(A) L_pred = p(al-be)^2",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(A) closed form of population SIGReg S",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(A) closed form of R_N = E[EP_N]/N",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(B)(i) collapse (0,0) is a global minimiser when 8 mu p >= T",
+       "status": "machine_checked"
+      },
+      {
+       "part": "(B)(i) collapse minimiser is unique",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(B)(ii) (+-sqrt v*, -+sqrt v*) are global minimisers over all encoders",
+       "status": "machine_checked"
+      },
+      {
+       "part": "(B)(ii) existence and uniqueness of x* in (0,1); exactly two minimisers; collapse not optimal",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(B)(ii) bound 0 < v* <= (4/7) ln(2 sqrt2 kappa) <= (6/7) ln 2 < 1",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(C) population v* = (6/7) ln 2 (minimality)",
+       "status": "machine_checked"
+      },
+      {
+       "part": "(C) finite-N v* = (6/7) ln 2 + (4/7) ln(1 - 1/N)",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(D) collapse iff lam <= lam_c(p) = 8p/(8p + sqrt(pi)(2 sqrt2 - 1)); lam_c(1/2) = 0.5524",
+       "status": "written_proof_checked_by_referee"
+      }
+     ],
+     "reason": "No counterexample in 2005 high-precision checks; the proof is complete and correct; Coq faithfully formalises the deterministic minimality core (with closed forms taken as definitions), and the uniqueness and root-existence parts are checked by hand.",
+     "sha256": "fe25738c77452c9bb89dca9d33e185046128b51e4ff758aecf93441665226146"
+    }
+   ],
+   "referee_overall": "PASS"
+  },
+  "m91/R1": {
+   "cluster": "C10",
+   "profile": "S1",
+   "profile_version": "S1.v1",
+   "area": "E",
+   "title": "Exact phase diagram of scalar population LeJEPA on a binary latent: sharp collapse threshold and optimal variance at most (6/7) ln 2",
+   "coq_recheck": "PASS",
+   "check_recheck": "PASS",
+   "coq_covers": "core",
+   "referees": [
+    {
+     "referee": "m91_R1_refO",
+     "model": "opus",
+     "overall": "PASS",
+     "narrowed": "",
+     "parts": [
+      {
+       "part": "(0) closed form of L_pred and S",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(a) collapse is unique global minimiser iff-side tau >= sqrt2-1/2",
+       "status": "machine_checked"
+      },
+      {
+       "part": "(b) unique root x* in (0,x0], minimisers exactly (a,-a),(-a,a)",
+       "status": "machine_checked"
+      },
+      {
+       "part": "(c) x* = (6/7)ln2 when tau=0",
+       "status": "machine_checked"
+      },
+      {
+       "part": "(c) value of S_min",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "Var(z)=x* <= (6/7)ln2 < 0.6 < 1",
+       "status": "machine_checked"
+      }
+     ],
+     "reason": "No counterexample in 98 tests incl. threshold edge cases; proof correct step by step; Coq (recompiled) proves (a), (b) and the root in (c) for the closed-form objective, with only textbook Gaussian integrals and S_min arithmetic left to the verified written proof.",
+     "sha256": "039e3d06d8c9746f5ab26aedf087eb0f0ec4e9cc596cbfeb9024ce0e03d5c02c"
+    }
+   ],
+   "referee_overall": "PASS"
+  },
+  "m60/R1": {
+   "cluster": "C10",
+   "profile": "P",
+   "profile_version": "P.v1",
+   "area": "E",
+   "title": "Exact solution of population LeJEPA for a one-bit world: optimal encoder, (6/7) ln 2 variance ceiling and exact collapse threshold",
+   "coq_recheck": "PASS",
+   "check_recheck": "PASS",
+   "coq_covers": "core",
+   "referees": [
+    {
+     "referee": "m60_R1_refF",
+     "model": "fable",
+     "overall": "PASS",
+     "narrowed": "",
+     "parts": [
+      {
+       "part": "(i) L_pred = 4 p h^2 and SIGReg_pop = sqrt(2 pi) Sig(m,h)",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(ii) on slice m = 0: gamma >= gamma_c makes h = 0 the unique minimiser",
+       "status": "machine_checked"
+      },
+      {
+       "part": "(ii) global over all (m,h): (0,0) unique minimiser when gamma >= gamma_c",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(ii) equivalence gamma >= gamma_c iff lambda <= 4p/(4p + sqrt(2 pi) - sqrt(pi)/2)",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(iii) exactly one root xhat in [x*,1) for 0 <= gamma < gamma_c",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(iii) on slice m = 0: stationary h0 is the minimiser, unique up to sign",
+       "status": "machine_checked"
+      },
+      {
+       "part": "(iii) global over all (m,h): minimisers are exactly (0, +-hhat)",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(iv) Var = hhat^2 strictly decreasing in gamma, tends to 0 at gamma_c, at most (6/7) ln 2 with equality iff gamma = 0",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(iv) gamma = 0: slice minimiser h^2 = (6/7) ln 2 and exact value 1/2 + 1/sqrt3 - (7/8) 2^(2/7)",
+       "status": "machine_checked"
+      },
+      {
+       "part": "(iv) min SIGReg_pop about 0.026854 > 0",
+       "status": "written_proof_checked_by_referee"
+      }
+     ],
+     "reason": "No counterexample in about 19000 high-precision and global-search checks; every proof step verified by hand and numerically (the only delicate step, the reduction from general bias m to m = 0 via Lemmas A and B, holds); Coq compiles and proves the slice m = 0 core exactly as R1.md says, not the full statement.",
+     "sha256": "e8b01a531392bb3916612405c87b682a552d7b1d83e13c2783d82ee15d60ed55"
+    }
+   ],
+   "referee_overall": "PASS"
+  },
+  "m03/R1": {
+   "cluster": "C11",
+   "profile": "S3",
+   "profile_version": "S3.v1",
+   "area": "F",
+   "title": "The innovation trade-off: a shared-encoder whitened linear JEPA must keep unpredictable directions (exact loss sin^2(pi/(n+1)) on the n-tap delay line, and the exact price of erasing the noise)",
+   "coq_recheck": "PASS",
+   "check_recheck": "PASS",
+   "coq_covers": "core",
+   "referees": [
+    {
+     "referee": "m03_R1_refF",
+     "model": "fable",
+     "overall": "PASS_NARROWED",
+     "narrowed": "Statements (A), (B), (C1), (C2), (C3) and (C4) exactly as written in R1.md. For C3 with n=2, the optimum is the four pairs (+-(1,1)/sqrt2, 1/2) and (+-(1,-1)/sqrt2, -1/2), each with loss 3/4. Consequence, restricted to d=1: on the delay line D_n (n>=2), every minimiser of E(p w^T x - w^T x')^2 over |w|=1 and p in R has w_n != 0, and every unit w with w_n=0 has loss at least sin^2(pi/n), which is strictly greater than sin^2(pi/(n+1)).",
+     "parts": [
+      {
+       "part": "(A) loss identity and unique optimal predictor P=WKW^T, any d",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(B) d=1 minimum 1-rho(S)^2 and exact minimiser set",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(C1) delay-line value sin^2(pi/(n+1))",
+       "status": "machine_checked"
+      },
+      {
+       "part": "(C1) exactly four minimisers (+-h, cos theta), (+-h~, -cos theta)",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(C2) weight w_n^2 = (2/(n+1)) sin^2(pi/(n+1)) > 0 at every minimiser",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(C3) noise-erasing lower bound sin^2(pi/n) and strict gap",
+       "status": "machine_checked"
+      },
+      {
+       "part": "(C3) attainment of sin^2(pi/n) and gap product formula; n=2 numbers",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(C4) separate encoders reach loss 0",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "Consequence for d=1",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "Consequence for general d (2<=d<n)",
+       "status": "unproven_or_conjecture"
+      }
+     ],
+     "reason": "(A), (B) and (C) are true and correctly proved. Coq checks the deterministic core of C1 and C3. The Consequence is proved only for d=1, although it is worded for every d.",
+     "sha256": "c6ea07a7b6c3876cae85df8ad4cb2b393e6063c9a4bd1f317716df265af68bef"
+    },
+    {
+     "referee": "m03_R1_refO",
+     "model": "opus",
+     "overall": "PASS_NARROWED",
+     "narrowed": "(A), (B), (C1), (C2), (C3) value sin^2(pi/n) and gap formula, and (C4) exactly as stated; in the n=2 example the optimal pairs are (w,p) = (+-(1,1)/sqrt2, 1/2) and (+-(1,-1)/sqrt2, -1/2), each with loss 3/4, and every noise-erasing encoder has loss 1. Consequence certified for d=1: on D_n (n>=2) every optimal shared unit encoder under w^Tw=1 puts positive weight on the unpredictable coordinate, and every encoder with w_n=0 is strictly worse by sin^2(pi/n)-sin^2(pi/(n+1)).",
+     "parts": [
+      {
+       "part": "(A) reduction L = ||P-WKW^T||^2 + d - ||WKW^T||^2, unique optimal P",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(B) d=1 min = 1-rho(S)^2, minimisers = extreme eigenvectors of S",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(C1) delay line min value sin^2(pi/(n+1))",
+       "status": "machine_checked"
+      },
+      {
+       "part": "(C1) exactly four minimisers (+-h, cos theta), (+-h~, -cos theta)",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(C2) w_n^2 = (2/(n+1)) sin^2(pi/(n+1)) > 0 at every minimiser",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(C3) erasing min = sin^2(pi/n): lower bound and strict gap",
+       "status": "machine_checked"
+      },
+      {
+       "part": "(C3) attainment of sin^2(pi/n) and product formula for the gap",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(C3) n=2 example: optimum w=+-(1,1)/sqrt2, loss 3/4; erasing loss 1",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(C4) separate encoders reach loss 0",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "Consequence for d=1",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "Consequence for 2<=d<n",
+       "status": "unproven_or_conjecture"
+      }
+     ],
+     "reason": "All mathematics checks numerically and by hand and the Coq core is faithful; only the n=2 optimum list is incomplete and the Consequence is proven for d=1 only.",
+     "sha256": "a21b3aaf296f92d6f82784b3f212982027abfea02aaa8bf0dcfc7745187a13de"
+    }
+   ],
+   "referee_overall": "PASS_NARROWED"
+  },
+  "m79/R1": {
+   "cluster": "C2",
+   "profile": "S5",
+   "profile_version": "S5.v1",
+   "area": "F",
+   "title": "Exact collapse phase boundary for SIGReg-regularised JEPA in a world with several futures",
+   "coq_recheck": "PASS",
+   "check_recheck": "PASS",
+   "coq_covers": "core",
+   "referees": [
+    {
+     "referee": "m79_R1_refF",
+     "model": "fable",
+     "overall": "PASS",
+     "narrowed": "",
+     "parts": [
+      {
+       "part": "(A) S_w(nu) >= S_w(delta_0) - tau_w Var(nu), any law, any window",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(A) pointwise core inequality (step A2) and two-point/Gaussian special cases",
+       "status": "machine_checked"
+      },
+      {
+       "part": "(A) optimality of tau_w (slope limit)",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(B) master inequality J >= J_0 + [alpha(1-rho_m^2) - beta tau_w/d] tr Cov",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(C) collapse globally optimal when alpha d (1-rho_m^2) >= beta tau_w; minimisers constant if strict",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(D) d>=2: explicit (f,g) beats collapse past the threshold",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(D) d=1: explicit (f,g) beats collapse when alpha(1-rho_s^2) < beta tau_w",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "Corollary: phase boundary iff for d>=2, lam_c formula, d=1 when rho_s=rho_m (exchangeable)",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "Constants tau = sqrt(2 pi)-sqrt(pi)/2, S(delta_0), 17-node tau_w",
+       "status": "written_proof_checked_by_referee"
+      }
+     ],
+     "reason": "No counterexample in 31301 exact checks, every proof step verified by hand with only cosmetic gaps, and the Coq file compiles and honestly covers the deterministic core (not the measure theory).",
+     "sha256": "57a9de711662cddc0048c4ad81d9243d6c603dae75bd918b6ce574124eb0141d"
+    }
+   ],
+   "referee_overall": "PASS"
+  },
+  "m34/R1": {
+   "cluster": "C2",
+   "profile": "P",
+   "profile_version": "P.v1",
+   "area": "F",
+   "title": "Exact complete-collapse threshold for a scalar LeJEPA in a stochastic world (finite slope of population SIGReg at collapse)",
+   "coq_recheck": "PASS",
+   "check_recheck": "PASS",
+   "coq_covers": "core",
+   "referees": [
+    {
+     "referee": "m34_R1_refO",
+     "model": "opus",
+     "overall": "PASS",
+     "narrowed": "",
+     "parts": [
+      {
+       "part": "(T) tangent inequality S(P) >= S0 - c0 v for all zero-mean finite-variance laws",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(T) for finitely supported laws, kernel form",
+       "status": "machine_checked"
+      },
+      {
+       "part": "kernel (MMD) form of S and Gaussian closed form s(v)",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(T) sharpness of c0",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(a) collapse is globally optimal iff lambda <= lambda*_G; unique minimiser if lambda < lambda*_G",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(b) collapse is not optimal above the threshold",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "formulas for kappa_id, kappa_lin, kappa_meas bounds",
+       "status": "written_proof_checked_by_referee"
+      },
+      {
+       "part": "(c) Gaussian exact optimum v*, its uniqueness and the minimiser characterisation",
+       "status": "written_proof_checked_by_referee"
+      }
+     ],
+     "reason": "The statement survived numeric attack, every proof step checks (including sharpness, the converse and the Gaussian optimum), and Coq faithfully covers the declared deterministic core.",
+     "sha256": "6575f8fa1378ff784e2e482094a1074e4768a493f1afcb1b414ffcd20860cfe5"
+    }
+   ],
+   "referee_overall": "PASS"
+  }
+ },
+ "prior_art": {
+  "C1": {
+   "title": "Floor and minimiser of population SIGReg on a k-dimensional subspace",
+   "members": [
+    "m17/R1",
+    "m42/R1",
+    "m08/R1"
+   ],
+   "sub_claims": [
+    {
+     "claim": "Pythagoras decomposition and positive floor: for every law mu supported on a k-dimensional linear subspace V of R^d (k<d), population SIGReg satisfies S(mu) = S*(k,d) + E_v int D(s) |psi_mu(s v) - psi*(s)|^2 ds with D>0 and S*(k,d)>0, so S(mu) >= S*(k,d) with equality iff psi_mu(eta) = psi*(|eta|) on V.",
+     "verdict": "PARTLY_KNOWN",
+     "reason": "The exact identity with weight D and the constant S*(k,d) was not found anywhere. But the structure is standard: SIGReg is a squared MMD (published, KerJEPA Thm 7), so restricting to laws on V and completing the square frequency by frequency is a Hilbert-space projection argument. Positivity of the loss on any proper subspace follows qualitatively from Cramer-Wold (LeJEPA). Depth: a short exercise for a specialist; folklore-level once the MMD view is taken. The content is in the explicit evaluation (next sub-claim), not in the decomposition itself.",
+     "nearest": [
+      "KerJEPA: Kernel Discrepancies for Euclidean Self-Supervised Learning (Zimmermann, Wiltzer, Szeto, Alvarez-Melis, Mackey)",
+      "LeJEPA Features Are Not Isotropic, and Should Not Be (Das, Chaudhari), arXiv 2611.31216",
+      "UR-JEPA: Uniform Rectifiability as a Regularizer for JEPAs (Le), arXiv 2606.01443"
+     ]
+    },
+    {
+     "claim": "Closed forms: with ell(x) = int_0^inf e^{-xy} y^{b-1}(1+y)^{-(a+b)} dy = Gamma(b) U(b,(3-k)/2,x), b=(d-k)/2, a=(k-1)/2, the optimal radial characteristic function is psi*(s) = e^{-s^2/2} U(b,(3-k)/2,s^2)/U(b,(3-k)/2,s^2/2) and the floor is S*(k,d) = sqrt(2pi/3) - (1/Beta(k/2,b)) int e^{-3s^2/2} ell(s^2)^2/ell(s^2/2) ds, obtained from |P_V u|^2 ~ Beta(k/2,(d-k)/2).",
+     "verdict": "NOT_FOUND",
+     "reason": "No source opened contains psi*, the Tricomi form, or any exact value of the constrained minimum. Depth: the ingredients are textbook (Beta law of the squared projection length of a uniform direction; the integral is DLMF 13.4.4), so the derivation is a routine computation of perhaps a page. Unpublished as far as this search shows, but a specialist would not call it deep.",
+     "nearest": [
+      "LeJEPA Features Are Not Isotropic, and Should Not Be (Das, Chaudhari), arXiv 2611.31216",
+      "LocaLeJEPA: Maximum Entropy Representations under Geometric Priors, arXiv 2610.28458",
+      "Limits of SIGReg for Label-Free Model Selection (Pandya), NeurIPS 2026"
+     ]
+    },
+    {
+     "claim": "Existence and form of the minimiser: psi*(|eta|) is a genuine characteristic function on V; the unique minimiser is the Gaussian scale mixture sqrt(T) g, g ~ N(0,P_V), T >= 1, with E exp(-x(T-1)/2) = ell(x)/ell(x/2), obtained from self-decomposability of the beta-prime law (c = 1/2 component); T has an atom at 1 of mass 2^{-(d-k)/2} (k>=2); the case k=1 by a limiting argument (two of three agents; the third leaves k=1 as a conjecture).",
+     "verdict": "NOT_FOUND",
+     "reason": "No source states that the constrained SIGReg optimum is a Gaussian scale mixture, nor the mixing law. The tool is classical and correctly applicable: beta-prime is a generalized gamma convolution (Bondesson 1979, not opened) and the inverse Beta is self-decomposable (Bosch-Simon, opened). Depth: this is the least routine part of the cluster, because a pointwise least-squares optimum of characteristic functions is not automatically positive definite, and recognising the ratio ell(x)/ell(x/2) as a self-decomposability factor is a real observation. Still a one-step application of a published theorem. The atom mass c^{k(0+)} = 2^{-b} is a standard fact about self-decomposable components (general statement not opened here). The k=1 limiting argument is elementary.",
+     "nearest": [
+      "Bosch, Simon: On the infinite divisibility of inverse Beta distributions, arXiv 1405.4176",
+      "Ismail, Kelker: Special Functions, Stieltjes Transforms and Infinite Divisibility (SIAM J. Math. Anal. 1979)"
+     ]
+    },
+    {
+     "claim": "Non-Gaussianity: the minimiser mu* is not Gaussian, so every Gaussian law supported on V (any mean, any covariance, including a point mass) has population SIGReg strictly above S*(k,d).",
+     "verdict": "NOT_FOUND",
+     "reason": "Not found as a statement. Given the closed form of psi* it is a short exercise (compare tails or iterate the functional equation), so it has no independent depth; its interest is interpretive.",
+     "nearest": [
+      "LeJEPA Features Are Not Isotropic, and Should Not Be (Das, Chaudhari), arXiv 2611.31216",
+      "Beyond Gaussian Worlds: Latent Geometry Matters for JEPAs, arXiv 2609.21656"
+     ]
+    },
+    {
+     "claim": "Second moments: for k >= 4, Cov(mu*) = ((d-3)/(k-3)) P_V, which exceeds the trace-matching value d/k; for k <= 3 (k<d), mu* has infinite second moment.",
+     "verdict": "NOT_FOUND",
+     "reason": "The constant (d-3)/(k-3) and the infinite-variance threshold k<=3 were not found in any opened source or search result. Depth: once the mixture representation holds it is E[1/Beta((k-1)/2,(d-k)/2)], a two-line moment computation. A neat, checkable constant, not a deep one.",
+     "nearest": [
+      "LeJEPA Features Are Not Isotropic, and Should Not Be (Das, Chaudhari), arXiv 2611.31216",
+      "UR-JEPA, arXiv 2606.01443"
+     ]
+    },
+    {
+     "claim": "Affine extension (agent m17 only): the same floor S*(k,d) lower-bounds population SIGReg for every law supported on an affine translate m+V (strictness not claimed).",
+     "verdict": "NOT_FOUND",
+     "reason": "Not found, and trivial: a phase factor cannot lower a pointwise least-squares floor. A remark, not a result.",
+     "nearest": [
+      "KerJEPA, arXiv 2512.19605"
+     ]
+    }
+   ],
+   "could_not_open": [
+    "Limits of SIGReg for Label-Free Model Selection: full text not found; only the NeurIPS abstract page was read. arXiv 2611.31216, suggested in the brief as its possible id, is a different paper (Das and Chaudhari, 'LeJEPA Features Are Not Isotropic, and Should Not Be'), which was opened.",
+    "LeJEPA arXiv 2511.08544v3 HTML: Section 4 and the appendix were only partly visible (Theorem 2 truncated, appendix proofs not read).",
+    "KerJEPA HTML: proof of Theorem 7 and Appendix E not visible; the statement of Theorem 7 was read from the PDF.",
+    "Bondesson 1979 (Ann. Probab.) and Bondesson 1992 (Lecture Notes in Statistics 76): not opened.",
+    "Ismail and Kelker 1979: search result only, not opened.",
+    "LeWorldModel (arXiv 2603.19312), SLIM, Epps and Pulley 1983, Baringhaus and Henze 1988, Henze and Wagner 1997: not opened."
+   ],
+   "search_limits": "About 25 minutes, 14 searches, 12 distinct documents opened. All page reads went through a summarising fetch tool on stored copies, some truncated at 100k characters, so a statement buried in an unread appendix could have been missed (LeJEPA appendix, KerJEPA Appendix E, the full Limits of SIGReg paper). Not checked: OpenReview and workshop papers, theses, blog posts beyond titles, non-English sources, papers posted in December 2026, the classical books on generalized gamma convolutions (for the atom-mass fact and for whether the c=1/2 factor of a beta-prime law is written out), the kernel-quadrature / kernel-herding literature on MMD projection onto constrained supports beyond one search, and the sliced-Wasserstein literature on degenerate targets. The mathematics of the claims was not re-verified here. NOT_FOUND is not a claim of priority."
+  },
+  "C2": {
+   "title": "Exact collapse threshold of LeJEPA with population SIGReg (constant sqrt(2 pi)(1 - 2^(-3/2)))",
+   "members": [
+    "m63/R1",
+    "m29/R1",
+    "m51/R1",
+    "m79/R1",
+    "m34/R1"
+   ],
+   "sub_claims": [
+    {
+     "claim": "Kernel (MMD) form of the population Epps-Pulley functional S(Q) = sqrt(2pi) E exp(-(y-y')^2/2) - 2 sqrt(pi) E exp(-y^2/4) + sqrt(2pi/3); its value at a point mass S0 = sqrt(2pi)(1 - sqrt2 + 1/sqrt3) = 0.40892; Gaussian closed form s(v) = sqrt(2pi)((2v+1)^(-1/2) - 2(v+2)^(-1/2) + 3^(-1/2)).",
+     "verdict": "KNOWN",
+     "reason": "The agents themselves list this as an input, not a contribution. The kernel form is classical (Epps and Pulley 1983, BHEP literature) and restated for SIGReg in KerJEPA; the Gaussian-in-variance closed form is in the Anisotropic paper in finite-batch form. The specific decimal S0 was not found printed, but it is a three-term Gaussian integral. Depth: none; textbook computation.",
+     "nearest": [
+      "KerJEPA: Kernel Discrepancies for Euclidean Self-Supervised Learning (arXiv 2512.19605)",
+      "Anisotropic Representations Improve Planning in JEPA World Models (arXiv 2609.37441)",
+      "Expanding SPHERE-JEPA (arXiv 2606.17603)"
+     ]
+    },
+    {
+     "claim": "Local slope at collapse: for centred Y with finite variance, (S(eps Y) - S0)/eps^2 -> -c0 Var(Y) with c0 = sqrt(2pi) - sqrt(pi)/2 = sqrt(2pi)(1 - 2^(-3/2)) = 1.62040 (general window: c = int t^2 (1 - phi) dnu), for every law, and -(c0/d) tr Cov after averaging over directions.",
+     "verdict": "PARTLY_KNOWN",
+     "reason": "The fact that SIGReg has a finite negative slope in variance at collapse is implicit in published closed forms (one derivative of a published Gaussian formula) and in the linearised treatment of SIGReg in Drive vs Decay. I did not find the constant sqrt(2pi)(1 - 2^(-3/2)), the general formula c = int t^2 (1 - phi) dnu, or the 1/d factor stated anywhere. Depth: a two-line Taylor expansion of the characteristic function; a specialist would call it an exercise.",
+     "nearest": [
+      "Anisotropic Representations Improve Planning in JEPA World Models (arXiv 2609.37441)",
+      "Drive vs. Decay: On the Training Dynamics of JEPAs (arXiv 2610.02344, NeurIPS 2026)",
+      "LeJEPA (arXiv 2511.08544)"
+     ]
+    },
+    {
+     "claim": "Global tangent inequality: for every real Y with finite variance, S(Y) >= S0 - c Var(Y), with the exact remainder identity S(Y) - S0 + c Var(Y) = int (1-phi) E[cos(tV) - 1 + t^2 V^2/2] dnu + int phi |1 - psi_Y|^2 dnu >= 0, optimal constant, equality only for Y = 0; hence SIGReg(z) >= SIGReg(0) - (c/d) tr Cov(z) for every encoder, also for truncated and quadrature windows.",
+     "verdict": "NOT_FOUND",
+     "reason": "Searched SIGReg/LeJEPA follow-ups, kernel-discrepancy papers and (by search snippets only) the Epps-Pulley/BHEP statistics literature; no statement of a variance lower bound for a weighted L2 characteristic-function distance at the point mass was found. Depth: short. The m29 proof is five lines (|psi|^2 = E cos(tV), 1 - cos x <= x^2/2, one algebraic identity). It is clean and apparently unstated, but it is the kind of inequality a specialist would call folklore-level once asked; the value is in noticing that the local slope is also a global bound.",
+     "nearest": [
+      "Three Necessary Principles for Self-Supervised Visual Representation Learning (arXiv 2608.08309)",
+      "KerJEPA (arXiv 2512.19605)",
+      "LeJEPA (arXiv 2511.08544)"
+     ]
+    },
+    {
+     "claim": "Collapse dichotomy for linear/affine LeJEPA with identity predictor, any data law with finite second moments: with M = (1-lam) D - (lam c/d) Sigma, collapse is a global minimiser iff it is a local minimiser iff M is PSD iff lam <= lam* = d mu_1/(d mu_1 + c0), mu_1 the smallest generalised eigenvalue of (D, Sigma) (= 2(1 - rho_max) for exchangeable views); unique below the threshold; number of escape directions = #{mu_i < lam c/((1-lam) d)}.",
+     "verdict": "PARTLY_KNOWN",
+     "reason": "The phenomenon (collapse is stable below a regulariser strength, modes escape one by one, SIGReg at low weight loses) and the method (second-moment generalised eigenproblem at the origin) are established for neighbouring objectives, and Drive vs Decay tabulates a local SIGReg escape condition. I did not find the closed-form threshold d mu/(d mu + c0), the Epps-Pulley constant in it, or the local = global equivalence. Depth: given the tangent inequality, the theorem is a Rayleigh-quotient assembly (a few lines); the substantive content is the pairing 'sharp local slope is a global bound', which makes the threshold exact and distribution-free. Modest but real. Caveat for the lab: the result is for the unnormalised population functional; implemented SIGReg carries a factor N and mean-over-coordinates conventions, which move lam* a lot.",
+     "nearest": [
+      "Drive vs. Decay (arXiv 2610.02344, NeurIPS 2026)",
+      "Three Necessary Principles for SSL (arXiv 2608.08309)",
+      "Anisotropic Representations Improve Planning in JEPA World Models (arXiv 2609.37441)"
+     ]
+    },
+    {
+     "claim": "Predictor and nonlinear extensions: (i) with a linear predictor the threshold uses mu_lin = 1 - max_i rho_i^2 (canonical correlations) and is sharp; (ii) for every measurable encoder and predictor with equal marginals, J(f,g) >= J_0 + [alpha (1 - rho_m^2) - beta tau/d] tr Cov f(x) with rho_m the Hirschfeld-Gebelein-Renyi maximal correlation, so collapse is a global optimum iff alpha d (1 - rho_m^2) >= beta tau (d >= 2); (iii) scalar case with kappa_meas = inf E Var(z'|z)/Var z.",
+     "verdict": "NOT_FOUND",
+     "reason": "No source ties a SIGReg collapse boundary to canonical or maximal correlation. Depth: routine once the tangent inequality is available: E|g(f(x)) - f(x')|^2 >= E Var(f(x')|x) >= (1 - rho_m^2) Var f is the textbook property of maximal correlation, and the linear-predictor case is completing the square. The reach (all encoders, all predictors) is the most quotable part of the cluster, but it is a corollary, not a new technique.",
+     "nearest": [
+      "The JEPA Paradox in Language (arXiv 2607.23531)",
+      "Preserving Unstable Modes Through Inverse Dynamics in JEPA World Models (arXiv 2610.07540)",
+      "Drive vs. Decay (arXiv 2610.02344)"
+     ]
+    },
+    {
+     "claim": "Dimension dilution: the anti-collapse slope of sliced SIGReg at collapse is c0/d per unit of total embedding variance, so with a summed prediction loss lam* -> 1 as d grows and collapse becomes the global optimum once d >= lam c0/((1-lam) mu).",
+     "verdict": "PARTLY_KNOWN",
+     "reason": "That sliced SIGReg weakens with dimension is published in two November 2026 papers in other forms. The exact c0/d slope at collapse and its consequence for lam* were not found. Depth: immediate from E_u[u u^T] = I/d; also an artefact of comparing a summed prediction loss with a direction-averaged regulariser, so it depends on normalisation conventions.",
+     "nearest": [
+      "LeJEPA Features Are Not Isotropic, and Should Not Be (arXiv 2611.31216)",
+      "Limits of SIGReg for Label-Free Model Selection (NeurIPS 2026)",
+      "KerJEPA (arXiv 2512.19605)"
+     ]
+    },
+    {
+     "claim": "Gaussian world, d = 1, above the threshold (m34 (c)): the optimal embedding variance v* in (0,1] is the unique root of (2v+1)^(-3/2) - (v+2)^(-3/2) = (1-lam) kappa_G/(lam sqrt(2pi)), with minimum value (1-lam) kappa_G v* + lam s(v*); v* < 1 whenever kappa_G > 0 (variance shrinkage).",
+     "verdict": "PARTLY_KNOWN",
+     "reason": "The reduced problem 'prediction cost linear in variance plus Gaussian closed-form SIGReg' and the resulting shrinkage below unit variance are published for the linear Gaussian model. The explicit equation for v* was not found. Depth: one-variable calculus on a known closed form; exercise.",
+     "nearest": [
+      "Anisotropic Representations Improve Planning in JEPA World Models (arXiv 2609.37441)"
+     ]
+    }
+   ],
+   "could_not_open": [
+    "https://openreview.net/forum?id=28Lu8kziKP (ICML 2026 BHEP dynamics paper, Lee and Lee: browser verification wall; only the ICML abstract page was read. Main residual risk: its closed-form eigenvalue ODEs may contain the slope at zero for Gaussian embeddings.)",
+    "https://openreview.net/forum?id=1ykWB6zkgH (Limits of SIGReg full text: verification wall; abstract page only)",
+    "https://arxiv.org/pdf/2610.02344 Appendix J and I.9 (Drive vs Decay: page text cut at 120k characters, ending in Appendix C; the SIGReg derivation and the definition of rho were not read)",
+    "https://arxiv.org/html/2511.08544v3 Sec. 4.2-4.3 and Appendix B (LeJEPA boundedness theorems: outside the readable 120k characters)",
+    "https://arxiv.org/html/2611.31216v1 Prop. B.1 and Remark B.4 in full (appendix beyond the readable part)",
+    "https://arxiv.org/pdf/2609.37441 App. B.2 and B.5 text (Eq. 17 and the noncollapse bound are quoted from the fetch summary of the first 100k characters; the last part read covered App. E-F only)",
+    "https://haiyuwu.github.io/visreg/index.html (client error)",
+    "github.com/jose-melo/drive-vs-decay (repository access not enabled in this session)"
+   ],
+   "search_limits": "About 25 minutes, 18 web queries, roughly 25 pages opened through a summarising fetch tool that reads at most 100k characters per call and 120k per page, so long appendices were not seen; direct downloads from arXiv were blocked, so no full-text grep for the constants. Not checked: the body of the ICML 2026 BHEP paper, Drive vs Decay Appendix J, the classical statistics literature beyond search snippets (Epps and Pulley 1983, Baringhaus and Henze 1988, Henze and Wagner 1997, fixed-alternative limit theory were not opened), Ziyin et al. beyond the abstract, C-JEPA, VICReg/Barlow Twins/DirectPred theory papers, MCR2/TCR, non-English sources, theses, blog posts and code repositories. The posterior-collapse literature for linear VAEs (arXiv 1911.02469, opened) is a structural analogue (threshold on a variance parameter against data eigenvalues) but was not used as prior art. Numerical note: m51 prints kappa = 1.620415 and s0 = 0.408864; the exact values are 1.6204013 and 0.4089231 (m63, m29, m79, m34 agree with these)."
+  },
+  "C3": {
+   "title": "Per-direction drop rule, rank bound, and competing-directions counterexample for linear LeJEPA",
+   "members": [
+    "m63/R2",
+    "m51/R2"
+   ],
+   "sub_claims": [
+    {
+     "claim": "Ingredient lemma. For a centred Gaussian projection of variance s the population Epps-Pulley value is S_G(s)=sqrt(2pi)[(1+2s)^(-1/2)-2(2+s)^(-1/2)+3^(-1/2)], and its slope obeys S_G'(s) >= -c0 with c0=sqrt(2pi)(1-2^(-3/2))=1.62040..., equality only at s=0 (so S_G(v)-S_G(w) >= -c0 (v-w) for 0<=w<=v).",
+     "verdict": "PARTLY_KNOWN",
+     "reason": "No source found with the constant sqrt(2pi)(1-2^(-3/2)) or the slope inequality (searches on the constant in symbols and decimals returned nothing). But the closed form is a one-line Gaussian integral (equivalently a Gaussian-kernel MMD between N(0,s) and N(0,1), per KerJEPA Prop. 1) and the slope bound is a five-line calculus exercise. Depth: folklore-level; a specialist would not count it as a result on its own. I checked the constants and the closed form numerically (quadrature agrees to 1e-15; min slope on [0,50] is -1.6204013 at s=0). Note m51 prints kappa as 1.620415; the correct value is 1.620401.",
+     "nearest": [
+      "KerJEPA: Kernel Discrepancies for Euclidean Self-Supervised Learning (Zimmermann et al., arXiv 2512.19605)",
+      "LeJEPA: Provable and Scalable Self-Supervised Learning Without the Heuristics (Balestriero and LeCun, arXiv 2511.08544)",
+      "VISReg: Variance-Invariance-Sketching Regularization for JEPA training (Wu, Balestriero, Levine, arXiv 2606.02572)"
+     ]
+    },
+    {
+     "claim": "Drop rule and rank bound for Gaussian linear LeJEPA with population SIGReg: with mu_j the eigenvalues of Sigma^(-1/2) D Sigma^(-1/2) and theta = lam c0 /((1-lam) d), removing from W any canonical direction with mu_j >= theta strictly lowers the loss (m51: L(W)-L(W_t) >= (2t-t^2)(a mu - b kappa/d)|W Sigma p|^2), so every local and global minimiser ignores those directions and rank(W) <= #{j: mu_j < theta}.",
+     "verdict": "PARTLY_KNOWN",
+     "reason": "The exact SIGReg statement (threshold lam c0/((1-lam)d) on the whitened unpredictability eigenvalues, valid at every local minimiser, with the explicit decrease inequality) was not found in any opened source. The phenomenon and the form of the result are established: unstable-mode count bounds rank (Drive vs Decay, local), and per-direction thresholds shared by all stationary points with rank = count in Gaussian linear SSL (Ziyin et al.; PEIRA for canonical correlations). Depth: once the slope lemma is noted the proof is about ten lines (orthogonal split of trace and variance, average over the sphere). A competent specialist would call it a straightforward but genuine instance; the new content is the SIGReg-specific constant, the 1/d from slicing, and that it holds beyond the linearisation. Not a deep theorem.",
+     "nearest": [
+      "Drive vs. Decay: On the Training Dynamics of Joint-Embedding Predictive Architectures (De Melo Costa et al., NeurIPS 2026, arXiv 2610.02344)",
+      "What shapes the loss landscape of self-supervised learning? (Ziyin, Lubana, Ueda, Tanaka, arXiv 2210.00638)",
+      "PEIRA: Learning Predictive Encoders through Inter-View Regressor Alignment (Arbel, Terver, Ponce, arXiv 2605.17671)"
+     ]
+    },
+    {
+     "claim": "Competition (shielding) inequality: for F(C)=E_u S_G(u^T C u), (d/dc) F(C + c e e^T) > -c0/d whenever (C,c) != (0,0), with equality exactly at complete collapse; i.e. the SIGReg reward per unit variance for a new embedding direction is largest at collapse and strictly smaller once anything else is embedded.",
+     "verdict": "PARTLY_KNOWN",
+     "reason": "The qualitative effect (already-learned features reduce the isotropy regulariser's drive on later ones) is published for a BHEP proxy. The exact inequality for the sliced EP functional was not found, but it is an immediate corollary of the slope lemma (differentiate under E_u). Depth: a two-line consequence; folklore-level.",
+     "nearest": [
+      "Understanding Feature Learning Dynamics in Isotropic Regularizers via BHEP Statistics (Lee and Lee, ICML 2026 HiLD workshop)",
+      "The Content-Geometry Tradeoff in World Models: When JEPA Learns Latent Maps (Ren et al., arXiv 2611.35007)"
+     ]
+    },
+    {
+     "claim": "Counterexample to attainment of the rank bound: d=n=2, Sigma=I, D=diag(0,mu_2), a=(1-lam)mu_2/lam in [0.77,0.81] (< c0/2=0.8102, e.g. lam=1/2, canonical correlation 0.6). Both data directions are strict descent directions at W=0 and x_2 alone would be learned, yet every global minimiser has W e_2=0 and rank exactly 1; numerically the same holds for all a > 0.3284.",
+     "verdict": "NOT_FOUND",
+     "reason": "No source gives an explicit model where the SIGReg global optimum has rank strictly below the number of modes unstable at collapse with spare embedding capacity, nor the window [0.77,0.81] or the numerical threshold 0.3284. This is the most substantive item of the cluster: a small but non-trivial case analysis (three cases with explicit numerical margins), not a one-liner, though it is a 2x2 toy. I reproduced it numerically for a=0.8: 40 random restarts of BFGS on J(W) give min J=0.09846 at singular values (1.3386, 0), c1*=1.7918, column 2 of W zero, against J(0)=0.4089. NOT_FOUND is not a priority claim; the gap between 'unstable at collapse' and 'used at the optimum' is expected by anyone who knows the regulariser is non-separable.",
+     "nearest": [
+      "Drive vs. Decay: On the Training Dynamics of Joint-Embedding Predictive Architectures (De Melo Costa et al., NeurIPS 2026, arXiv 2610.02344)",
+      "What shapes the loss landscape of self-supervised learning? (Ziyin, Lubana, Ueda, Tanaka, arXiv 2210.00638)",
+      "Understanding Feature Learning Dynamics in Isotropic Regularizers via BHEP Statistics (Lee and Lee, ICML 2026 HiLD workshop)"
+     ]
+    }
+   ],
+   "could_not_open": [
+    "https://openreview.net/forum?id=28Lu8kziKP (BHEP workshop paper full text: browser-verification page; only the ICML abstract page was read)",
+    "Drive vs. Decay Appendix J and I.8 (SIGReg dose on the stability ratio; mode dominance): beyond the 120k characters the fetcher returns for https://arxiv.org/pdf/2610.02344 and https://arxiv.org/html/2610.02344v1",
+    "LeJEPA Section 4.2 and Appendix B (exact bounded-gradient/curvature statements): not in the retrievable part of https://arxiv.org/html/2511.08544v3",
+    "KerJEPA appendices E to G (closed-form sliced MMD limits): truncated in https://arxiv.org/html/2512.19605v1",
+    "https://arxiv.org/abs/2210.00638 gave abstract only; the PDF was read instead"
+   ],
+   "search_limits": "About 25 minutes; web search (US index) plus a fetch tool that summarises pages through a small model and truncates at about 120k characters, so theorem statements are reported second-hand and long appendices were missed. Direct download from arXiv was not permitted in this environment. Not opened: Tian, Chen, Ganguli 2021 (DirectPred); Epps and Pulley 1983; Baringhaus and Henze 1988; Henze and Wagner 1997; Simon et al. 2023 (stepwise SSL); VICReg/Barlow Twins CCA papers; MCR2/TCR; Littwin et al. No search of OpenReview submissions, NeurIPS 2026 workshop papers, Semantic Scholar citation graphs of LeJEPA, or non-English sources. Other search hits opened and found irrelevant to these claims: SADL (2611.21596), lambda-JEPA (2609.35288), Weak-SIGReg (2603.05924), a SIGReg tutorial blog (rezabyt.github.io), arXiv 2602.17779. The brief's lead 'Limits of SIGReg (arXiv 2611.31216)' resolves on arXiv to Das and Chaudhari, 'LeJEPA Features Are Not Isotropic, and Should Not Be'; the NeurIPS paper 'Limits of SIGReg for Label-Free Model Selection' (neurips.cc/virtual/2026/162774) appeared in results but was not opened."
+  },
+  "C4": {
+   "title": "Expected finite-batch SIGReg and the batch-size-1 collapse result",
+   "members": [
+    "m29/R2"
+   ],
+   "sub_claims": [
+    {
+     "claim": "(a) Closed form. For a batch y_1..y_N, EP_N = (sqrt(2pi)/N) sum_{j,k} exp(-(y_j-y_k)^2/2) - 2 sqrt(pi) sum_j exp(-y_j^2/4) + N sqrt(2pi/3); its expectation over an i.i.d. batch is T_N(Y) = N S(Y) + sqrt(2pi)(1 - E exp(-(Y-Y')^2/2)), i.e. N times the population statistic plus a diagonal (V-statistic) bias term.",
+     "verdict": "KNOWN",
+     "reason": "The bias identity is LeJEPA's own Theorem 6 and is restated in Shared Gaussianization Prop. 4; the Gaussian-kernel closed form is the classical BHEP/Epps-Pulley formula. The agent's own note already concedes (a) is not new. Depth: textbook V-statistic computation.",
+     "nearest": [
+      "LeJEPA: Provable and Scalable Self-Supervised Learning Without the Heuristics (Balestriero, LeCun), arXiv 2511.08544",
+      "Shared Gaussianization: What Gaussian Regularizers Certify About Contrastive Learning, and What They Miss (Zhao, Chen, Zhang, Zou, Che), arXiv 2610.10299",
+      "Baringhaus, Ebner, Henze: The limit distribution of weighted L2-goodness-of-fit statistics under fixed alternatives, with applications. Ann. Inst. Stat. Math. 69 (2017)"
+     ]
+    },
+    {
+     "claim": "(b) Batch size 1. T_1(Y) - T_1(0) = 2 sqrt(pi) E[1 - exp(-Y^2/4)] >= 0 with equality iff Y = 0 a.s.; hence for any encoder, data and lam in (0,1], complete collapse z = 0 is the unique global minimiser of the expected batch-size-1 LeJEPA loss.",
+     "verdict": "PARTLY_KNOWN",
+     "reason": "No source states the N = 1 result, but it is immediate from the published bias formula or simply from EP_1(y) = integral |e^{ity} - e^{-t^2/2}|^2 w dt = const - 2 sqrt(pi) exp(-y^2/4). Depth: a short exercise; a specialist would call it folklore/trivial (batch size 1 is also outside any practical regime, and with one sample no distributional test is meaningful). Its value is as a clean counterexample to 'SIGReg cannot be minimised by collapse', not as a theorem.",
+     "nearest": [
+      "LeJEPA: Provable and Scalable Self-Supervised Learning Without the Heuristics (Balestriero, LeCun), arXiv 2511.08544",
+      "Shared Gaussianization: What Gaussian Regularizers Certify About Contrastive Learning, and What They Miss (Zhao, Chen, Zhang, Zou, Che), arXiv 2610.10299",
+      "UR-JEPA: Uniform Rectifiability as a Regularizer for JEPA (Le), arXiv 2606.01443"
+     ]
+    },
+    {
+     "claim": "(c) Global tangent bound for N >= 2: T_N(Y) >= T_N(0) - c_N Var(Y) for every finite-variance Y, with c_N = sqrt(pi)((N-1) sqrt2 - N/2) = N c_P - sqrt(2pi) > 0, c_P = sqrt(2pi)(1 - 2^{-3/2}); equality iff Y = 0; the constant is sharp (it is the small-scale slope of T_N(eps Y) at eps = 0 for centred Y).",
+     "verdict": "NOT_FOUND",
+     "reason": "Searches for the constant, for a small-variance/near-collapse expansion of Epps-Pulley/BHEP, and for a variance lower bound found nothing. Depth, honestly: the sharp slope c_N is a one-line derivative of published formulas (c_P from the Gaussian-kernel closed form, minus sqrt(2pi) from the Theorem 6 bias); only the global inequality (pointwise kernel bound plus positive-definiteness of K) adds something, and that is a neat but short exercise (about half a page). Not a substantive standalone result; NOT_FOUND is not a priority claim. Classical originals (Epps-Pulley 1983, Baringhaus-Henze 1988, Henze-Wagner 1997) were not opened and treat standardised data, where the collapsed point is not in scope.",
+     "nearest": [
+      "LeJEPA: Provable and Scalable Self-Supervised Learning Without the Heuristics (Balestriero, LeCun), arXiv 2511.08544",
+      "Shared Gaussianization: What Gaussian Regularizers Certify About Contrastive Learning, and What They Miss (Zhao, Chen, Zhang, Zou, Che), arXiv 2610.10299",
+      "LeJEPA Features Are Not Isotropic, and Should Not Be (Das, Chaudhari), arXiv 2611.31216"
+     ]
+    },
+    {
+     "claim": "(d) Collapse dichotomy for affine LeJEPA with expected batch-N SIGReg (N >= 2): L_N(W,b) - L_N(0,0) >= tr(W M_N W^T), M_N = (1-lam) D - (lam c_N/d) Sigma; collapse (0,0) is a global minimiser iff it is a local minimiser iff M_N is PSD iff lam <= d mu_1/(c_N + d mu_1), so the critical SIGReg weight falls with batch size as c_N = N c_P - sqrt(2pi).",
+     "verdict": "PARTLY_KNOWN",
+     "reason": "The form 'collapse/aligned point is a local minimiser iff lam < 1/(1 + B*gain)' with the batch factor B, and the fact that the critical SIGReg weight decreases with batch size, are published (Shared Gaussianization, Oct 2026), and a linearised collapse-escape condition with a SIGReg term is in Drive vs. Decay. Given (c), (d) is routine linear algebra (the same generalised-eigenvalue argument as VICReg/CCA-type linear analyses). New only in the explicit constant c_N, the collapse channel and global equivalence. Depth: corollary-level; the numeric prediction (N = 256, d = 16, lam = 0.05 collapses unless mu < 1.356) is the testable content.",
+     "nearest": [
+      "Shared Gaussianization: What Gaussian Regularizers Certify About Contrastive Learning, and What They Miss (Zhao, Chen, Zhang, Zou, Che), arXiv 2610.10299",
+      "Drive vs. Decay: On the Training Dynamics of Joint-Embedding Predictive Architectures, arXiv 2610.02344",
+      "LeJEPA: Provable and Scalable Self-Supervised Learning Without the Heuristics (Balestriero, LeCun), arXiv 2511.08544"
+     ]
+    }
+   ],
+   "could_not_open": [
+    "https://openreview.net/forum?id=28Lu8kziKP (Lee and Lee, 'Understanding Feature Learning Dynamics in Isotropic Regularizers via BHEP Statistics', ICML 2026 workshop): browser-verification page; only the abstract was read at https://icml.cc/virtual/2026/72453",
+    "Limits of SIGReg full text: only the NeurIPS abstract page https://neurips.cc/virtual/2026/162774 was read",
+    "LeJEPA appendix proof of Theorem 6 and the appendices of arXiv 2610.02344 (Appendix J, SIGReg dose rho), 2610.10299, 2611.31216, 2512.19605 beyond the first ~100k characters: the fetch tool did not return those parts reliably",
+    "Direct download from arxiv.org by curl (host not allowed in this session); arXiv pages were read through the fetch tool only"
+   ],
+   "search_limits": "About 25 minutes. Pages were read through a fetch tool that answers via a summarising model, so quoted theorem text is as relayed and may be slightly garbled; theorem numbers for LeJEPA refer to v2. Not opened: Epps and Pulley 1983, Baringhaus and Henze 1988, Henze and Wagner 1997 originals (closed form taken from Baringhaus-Ebner-Henze 2017); Serfling or other textbooks for the V-statistic bias; KerJEPA (2512.19605) later sections; VICReg/Barlow Twins/BYOL/DirectPred/MCR2 linear-theory papers were not re-opened for (d) since they contain no Epps-Pulley constant. No search of non-English sources, theses, GitHub issues or code comments. Constants were not searched numerically. The population (N to infinity) constant c_P belongs to another cluster (R1) and was not separately examined here."
+  },
+  "C5": {
+   "title": "Scale law and scale/shape factorisation of population SIGReg on Gaussian embeddings; ranking reversal under rescaling",
+   "members": [
+    "m05/R1",
+    "m74/R1"
+   ],
+   "sub_claims": [
+    {
+     "claim": "(1) Closed forms. For any law, S_P(u) = sqrt(2pi)(E exp(-(y-y')^2/2) - sqrt2 E exp(-y^2/4) + 1/sqrt3) (Gaussian-kernel form). For z ~ N(0,Sigma), SIGReg_pop = E_u G(u^T Sigma u) with G(v) = sqrt(2pi)((1+2v)^-1/2 - 2(2+v)^-1/2 + 3^-1/2), so it depends only on the eigenvalues; collapse value kappa_0 = sqrt(2pi)(1 - sqrt2 + 1/sqrt3) = 0.40892. (m74 a, b, e; m05 a)",
+     "verdict": "KNOWN",
+     "reason": "Both agents disclaim novelty here. The kernel form is KerJEPA Prop. 1 / classical BHEP; the Gaussian formula is the textbook MMD between two centred Gaussians; Limits of SIGReg states the eigenvalue-only dependence. Folklore-level computation.",
+     "nearest": [
+      "KerJEPA: Kernel Discrepancies for Euclidean Self-Supervised Learning, arXiv 2512.19605",
+      "Limits of SIGReg for Label-Free Model Selection (Pandya), NeurIPS 2026",
+      "Anisotropic Representations Improve Planning in JEPA World Models, arXiv 2609.37441"
+     ]
+    },
+    {
+     "claim": "(2) Scale/shape sandwich. g(v) = rho(v)(v-1)^2 with rho explicit, positive, decreasing; hence for every PSD Sigma, sqrt(2pi) rho(lambda_max) M <= SIGReg_pop <= sqrt(2pi) rho(0) M with M = (tau-1)^2 + 2V/(d+2) (tau = mean eigenvalue, V = spectral variance), constants attained; trace-normalised version is a sandwich around (2/(d+2))(d/PR - 1) with PR the participation ratio. (m05 b, c, d)",
+     "verdict": "PARTLY_KNOWN",
+     "reason": "The 1/d dilution and the 2V/(d+2) slice-variance quantity, including its leading constant, are in Das and Chaudhari Prop. B.1 as a local expansion. The global sandwich is new as far as I found, but it is a neat algebraic exercise (a difference-of-reciprocals identity plus monotonicity, then textbook sphere moments). Modest depth; the cleanest new item is the exact identity g = rho (v-1)^2 with explicit sharp constants.",
+     "nearest": [
+      "LeJEPA Features Are Not Isotropic, and Should Not Be (Das, Chaudhari), arXiv 2611.31216",
+      "Some facts about random orthonormal vectors and matrices (blog)",
+      "VISReg: Variance-Invariance-Sketching Regularization for JEPA training, arXiv 2606.02572"
+     ]
+    },
+    {
+     "claim": "(3) Scale law for arbitrary laws. For any law P, L_P(c) = SIGReg_pop(cz) satisfies L_P(0) = kappa_0 and L_P(c) -> sqrt(2pi)(sum_x P({x})^2 - sqrt2 P({0}) + 1/sqrt3) as c -> infinity; for atomless P the limit is kappa_inf = sqrt(2pi/3) = 1.4472 > kappa_0 (ratio 3.539), so every atomless encoder rescaled enough is ranked below the collapsed encoder, in every dimension. (m74 b, c, d)",
+     "verdict": "PARTLY_KNOWN",
+     "reason": "Scale sensitivity of SIGReg is published empirically (162x). The explicit limit and the 'every atomless encoder, rescaled far enough, loses to collapse' statement were not found, but they follow in a few lines from the kernel form by bounded convergence (Wiener-type atom formula). Folklore-level for a kernel-methods specialist; useful as a clean, quotable fact.",
+     "nearest": [
+      "Limits of SIGReg for Label-Free Model Selection (Pandya), NeurIPS 2026",
+      "Wiener's atom-detection formula (Lean eval problem page)",
+      "LeJEPA, arXiv 2511.08544"
+     ]
+    },
+    {
+     "claim": "(4) Gaussian threshold. G is strictly decreasing on [0,1], strictly increasing on [1,inf), G < kappa_inf; unique v* in (6.7158, 6.7159) with G(v*) = G(0), so N(0, c^2 I_d) beats the collapsed encoder iff c < c* = 2.59149, independent of d. (m74 f)",
+     "verdict": "NOT_FOUND",
+     "reason": "Constants 2.5915 / 6.7158 not found in any source opened or in searches. Verified numerically here: v* = 6.715829, c* = 2.591492, kappa_0 = 0.408923, kappa_inf = 1.447203, ratio 3.539058. Depth: one-variable calculus plus root finding, a short exercise. Main residual risk: the unread Limits of SIGReg text.",
+     "nearest": [
+      "Anisotropic Representations Improve Planning in JEPA World Models, arXiv 2609.37441",
+      "Limits of SIGReg for Label-Free Model Selection (Pandya), NeurIPS 2026"
+     ]
+    },
+    {
+     "claim": "(5) Ranking reversal with dimensional collapse. With latent s ~ N(0,I_d), the information-preserving but mis-scaled encoder z = sqrt2 s has strictly larger population SIGReg (hence worse LeJEPA population loss, L_pred = 0 for both) than the rank-r encoder z = sqrt(d/r)(s_1..s_r,0..0) for every 14 <= r < d, although the linear probe for s_d is perfect for the first and at chance for the second. General condition 2 rho(0)(d-r)/(r(d+2)) < g(c^2). (m05 e)",
+     "verdict": "PARTLY_KNOWN",
+     "reason": "The phenomenon (SIGReg prefers a probe-useless representation; weak against rank collapse; strongly scale-sensitive) is published. The specific pair and the r >= 14 bound were not found, but they are an immediate corollary of (1) and (2) with numbers plugged in (checked: g(2) = 0.024564 > 2 g(0)/14 = 0.023305). Exercise level; value is as a crisp counterexample.",
+     "nearest": [
+      "Limits of SIGReg for Label-Free Model Selection (Pandya), NeurIPS 2026",
+      "LeJEPA Features Are Not Isotropic, and Should Not Be (Das, Chaudhari), arXiv 2611.31216"
+     ]
+    }
+   ],
+   "could_not_open": [
+    "https://openreview.net/forum?id=1ykWB6zkgH (Limits of SIGReg full text: browser-verification wall; only NeurIPS abstract pages read). Main residual risk for sub-claims 1, 4 and 5.",
+    "arXiv 2611.31216 is Das and Chaudhari, not Limits of SIGReg; its Prop. B.1 was read via the fetch tool's summary of the PDF, the final ~20k characters were not read.",
+    "LeJEPA Sec. 4.2-4.3 and appendices only partly retrievable; KerJEPA appendices (beyond 100k characters) not read.",
+    "Closed-form MMD paper arXiv 1901.03227: read, gives Gaussian-vs-sample formula only, not two-Gaussian closed form.",
+    "Epps and Pulley 1983, Baringhaus and Henze 1988, Henze and Wagner 1997 originals not opened (classical setting is standardised, so scale results would not appear there)."
+   ],
+   "search_limits": "No access to the Limits of SIGReg full text, which is the single most likely place for an explicit G(v) table, a rescaling curve and possibly a collapse comparison. Did not read Drive vs Decay App. J, Shared Gaussianization beyond 100k chars, or Bahadur-efficiency papers on Epps-Pulley (2106.13962). Did not re-verify proofs beyond numerical checks of the constants (v*, c*, kappa_0, kappa_inf, ratio, rho(1), Das-Chaudhari c_1 = sqrt(2pi) rho(1), and the r >= 14 inequality, all confirmed)."
+  },
+  "C6": {
+   "title": "Whitened SIGReg as a monotone function of probe accuracy in a two-class Gaussian model; d^-4 blindness to class structure",
+   "members": [
+    "m36/R1",
+    "m74/R2"
+   ],
+   "sub_claims": [
+    {
+     "claim": "(A) Whitened SIGReg W(Z)=SIGReg_pop(Sigma^(-1/2)(Z-mu)) is invariant under every invertible affine map, and so is linear-probe accuracy.",
+     "verdict": "KNOWN",
+     "reason": "Standard invariance argument for standardised characteristic-function tests (Baringhaus-Henze line). Folklore; a few lines.",
+     "nearest": [
+      "Ebner and Henze, Tests for multivariate normality: a critical review with emphasis on weighted L2-statistics (TEST 2020)",
+      "Ebner, Edelmann, Henze, Ouimet, Richards, The Spectra of the Henze-Zirkler and Henze-Wagner Operators for BHEP Tests"
+     ]
+    },
+    {
+     "claim": "(B) Closed form: in the two-class homoscedastic Gaussian model, after whitening, every projection is the symmetric mixture 0.5N(+-s,1-s^2), s=a<u,m>, its SIGReg term is F(s) (explicit three-term Gaussian expression; equivalently sqrt(2pi)F(s^2) in R2's notation), and W = G_d(a)=E_u F(a u_1) depends on the encoder only through a=sqrt(delta^T Sigma^-1 delta) (equivalently only through probe accuracy). Includes F(1)=0.109357 for d=1.",
+     "verdict": "PARTLY_KNOWN",
+     "reason": "Routine exercise: Gaussian-kernel expectations of Gaussian mixtures have standard closed forms and the population EP functional is published (Ebner-Henze Thm 3.1; Baringhaus-Henze 1988 for multivariate). The one-parameter reduction is Sherman-Morrison. A specialist would call this folklore; the specific formula was not found in print.",
+     "nearest": [
+      "Ebner and Henze, Bahadur efficiencies of the Epps-Pulley test for normality",
+      "KerJEPA: Kernel Discrepancies for Euclidean Self-Supervised Learning",
+      "Limits of SIGReg for Label-Free Model Selection (Pandya, NeurIPS 2026), abstract page only"
+     ]
+    },
+    {
+     "claim": "(C) Probe accuracy in the model is Phi(a/sqrt(1-a^2)), with a^2 = q/(1+q), q = delta^T Sigma_w^-1 delta (within-class Mahalanobis), i.e. a is the total-covariance Mahalanobis norm.",
+     "verdict": "KNOWN",
+     "reason": "Textbook LDA (Anderson). Folklore.",
+     "nearest": [
+      "Pivotal Estimation of Linear Discriminant Analysis in High Dimensions",
+      "Radojicic, Nordhausen, Virta, Large-sample properties of unsupervised estimation of the linear discriminant using projection pursuit (EJS 2021)"
+     ]
+    },
+    {
+     "claim": "(D) F is strictly increasing on [0,1] with F(0)=0, so W is a strictly increasing function of probe accuracy over the whole model class: lower whitened SIGReg always selects the worse encoder (total rank reversal), with the chance-level encoder the unique minimiser. (R2 proves only the weaker part: W(0)=0 < W(a) for a>0, and conjectures monotonicity.)",
+     "verdict": "PARTLY_KNOWN",
+     "reason": "Positivity and unique minimiser at chance are immediate (consistency of the EP functional). The pair-reversal phenomenon is reported (empirically) in Limits of SIGReg, and monotonicity of the kurtosis index in separation is published. Strict monotonicity of the exact EP functional over the whole range was not found; it is a modest but genuine analytic lemma (sign/single-crossing argument with a tail bound), not deep. The interpretive point that non-Gaussianity of projections increases with cluster separation is classical projection-pursuit folklore.",
+     "nearest": [
+      "Limits of SIGReg for Label-Free Model Selection (Pandya, NeurIPS 2026), abstract page only",
+      "Radojicic, Nordhausen, Virta, Large-sample properties of unsupervised estimation of the linear discriminant using projection pursuit (EJS 2021)",
+      "Ebner and Henze, Bahadur efficiencies of the Epps-Pulley test for normality"
+     ]
+    },
+    {
+     "claim": "(E) Dimension law: F(s)/s^8 -> (35/3888)sqrt(2pi/3) as s->0 (leading term proportional to squared fourth cumulant), and d^4 W_d(a) -> (1225/1296)sqrt(2pi/3) a^8 = 1.3679 a^8; R2 adds the non-asymptotic bound |W_d(a) - c a^8 m_4(d)| <= M a^10 m_5(d) and |d^4 W_d - 1.368 a^8| <= (1260 c a^8 + 945 M a^10)/d.",
+     "verdict": "PARTLY_KNOWN",
+     "reason": "The exact constants were not found, but the derivation is routine: Taylor expansion h(x)=-x^4/12+O(x^6) (fourth-cumulant leading term of a symmetric perturbation), a Gaussian 8th moment, and standard sphere moments. A specialist would regard the d^-4 rate as an expected consequence (first nonvanishing cumulant mismatch is order 4, squared, diluted by u_1^8). The non-asymptotic bound in R2 is a careful but elementary addition. Practical message (signal ~1e-12 at d=1024, below sampling noise) is new as a quantitative statement but the qualitative phenomenon is in Limits of SIGReg.",
+     "nearest": [
+      "Limits of SIGReg for Label-Free Model Selection (Pandya, NeurIPS 2026), abstract page only",
+      "Ramdas et al., On the Decreasing Power of Kernel and Distance based Nonparametric Hypothesis Tests in High Dimensions (AAAI 2015)",
+      "LeJEPA Features Are Not Isotropic, and Should Not Be (arXiv 2611.31216; note: this arXiv id is NOT the Limits of SIGReg paper)"
+     ]
+    }
+   ],
+   "could_not_open": [
+    "Limits of SIGReg full paper: https://openreview.net/forum?id=1ykWB6zkgH (OpenReview browser verification page; no arXiv or PDF link found)",
+    "Project Euclid copy of Radojicic et al. (bot protection; opened the utupub.fi mirror instead)",
+    "LeJEPA (arXiv 2511.08544) html: fetched, but Sections 4.3 and 6.2 (slicing/curse of dimensionality; loss vs probe accuracy) were not returned by the fetch tool"
+   ],
+   "search_limits": "The decisive unchecked source is the full Limits of SIGReg paper (only its abstract was readable); if it contains a two-component mixture formula, (B) and possibly (E) become KNOWN. Not opened: Baringhaus-Henze 1988, Henze-Wagner 1997, Henze 1997 extreme smoothing, Pena-Prieto 2001, Huber 1985, Diaconis-Freedman 1984, Hall 1989 Hermite projection index, MCR2/TCR and VICReg-line papers (judged irrelevant to this cluster). Note for the lab: arXiv 2611.31216 is 'LeJEPA Features Are Not Isotropic, and Should Not Be', not 'Limits of SIGReg'."
+  },
+  "C7": {
+   "title": "Global minimisers of linear JEPA with a coding-rate (log det) or moments-only regulariser: reverse water-filling on canonical-correlation modes; contrast with PCA",
+   "members": [
+    "m22/R1",
+    "m88/R1",
+    "m13/R1"
+   ],
+   "sub_claims": [
+    {
+     "claim": "S1 (closed form, identity predictor). For L(W) = tr(W D W^T) - (mu/2) log det(I + alpha W Sigma W^T), the global minimum is sum_{j<=d} h(m_j); at every minimiser Cov(z) has eigenvalues v_j = max(0, mu/(2 m_j) - 1/alpha), where m_j are the generalised eigenvalues of (D, Sigma) (equivalently m_j = 2(1 - rho_j), rho_j eigenvalues of the symmetrised whitened cross-moment), and the row space is spanned by the r bottom generalised eigenvectors (top canonical directions).",
+     "verdict": "PARTLY_KNOWN",
+     "reason": "Not found stated for the JEPA/SSL loss in any opened source, but it is the composition of two classical facts: the SFA/CCA generalised eigenproblem (subspace) and MIMO log-det water-filling (variances), glued by a von Neumann / Ky Fan trace inequality. The CorInfoMax loss is essentially this objective, so a specialist would consider the linear optimum folklore-level. Depth: a careful exercise (a page of matrix analysis), not a substantive new theorem.",
+     "nearest": [
+      "Joint-Embedding vs Reconstruction: Provable Benefits of Latent Space Prediction for SSL (Van Assel et al.)",
+      "On the numeric stability of the SFA implementation sfa-tk (linear slow feature analysis)",
+      "Telatar, Capacity of multi-antenna Gaussian channels"
+     ]
+    },
+    {
+     "claim": "S2 (threshold and rank law). Mode j is active iff m_j < mu alpha/2, i.e. rho_j > 1 - mu alpha/4 for exchangeable views; W = 0 is the unique minimiser iff rho_1 <= 1 - mu alpha/4; rank = min(d, #active); the loss is unbounded below if some direction is perfectly predictable (m_1 = 0, rho = 1); at the optimum the prediction-error eigenvalues are mu/2 - m_j/alpha.",
+     "verdict": "PARTLY_KNOWN",
+     "reason": "The specific constant 1 - mu alpha/4 was not found, but it is a one-line consequence of S1 (gamma_m'(0) = m - mu alpha/2). The phenomenon (canonical modes activating at thresholds of a trade-off parameter) is classical via the Gaussian IB. Unboundedness at rho = 1 is immediate. Folklore-level corollary.",
+     "nearest": [
+      "Information Bottleneck for Gaussian Variables (Chechik et al., JMLR 2005)",
+      "What Should an Information Bottleneck Encoder Learn? Separating Representation Learning from Rate Control",
+      "Drive vs. Decay: Training dynamics of JEPAs"
+     ]
+    },
+    {
+     "claim": "S3 (contrast with PCA). In the additive-noise two-view model x = s + e, x' = s + e', the active modes are ranked by canonical correlation a_i/(a_i + b_i) (an SNR), not by variance; with isotropic noise N = sigma^2 I the minimiser row space is exactly the top principal subspace with v_j = max(0, mu t_j/(4 sigma^2) - 1/alpha) (affinely rescaled truncated PCA); anisotropic noise gives explicit examples where JEPA and PCA pick orthogonal directions.",
+     "verdict": "PARTLY_KNOWN",
+     "reason": "That CCA/SFA directions equal PCA directions under isotropic noise and differ otherwise is textbook; the variance formula is a substitution into S1. Short exercise.",
+     "nearest": [
+      "Joint-Embedding vs Reconstruction (Van Assel et al.)",
+      "Information Bottleneck for Gaussian Variables (Chechik et al.)"
+     ]
+    },
+    {
+     "claim": "S4 (trained linear predictor). With a learned P and symmetric cross-moment, the per-mode cost drops from 2(1 - rho) to 1 - rho^2, modes are ranked by |rho| (anti-correlated modes become usable), min value sum h(1 - rho_(j)^2), Cov(z) spectrum max(0, mu/(2(1 - rho^2)) - 1/alpha), r_B >= r_A and min F_B <= min F_A; for general C a lower bound with singular values holds; explicit examples where PCA, identity-predictor and trained-predictor JEPA pick three orthogonal directions, or identity collapses while trained predictor keeps an anti-correlated mode.",
+     "verdict": "NOT_FOUND",
+     "reason": "No source opened states this comparison for any log-det JEPA loss. Ingredients are classical (optimal linear regression residual 1 - rho^2; same trace and water-filling argument as S1). The reduction for general C uses singular-value interlacing. Depth: modest; the identity-versus-trained contrast (rho versus |rho|) is the most quotable part, but a specialist could derive it in an afternoon.",
+     "nearest": [
+      "PEIRA: Learning Predictive Encoders through Inter-View Regressor Alignment",
+      "Information Bottleneck for Gaussian Variables (Chechik et al.)",
+      "Drive vs. Decay"
+     ]
+    },
+    {
+     "claim": "S5 (non-symmetric counterexample). For a rotation pair E[x' x^T] = rho R_theta, d = 1, the trained-predictor optimum is h(1 - rho^2 cos^2 theta), strictly above the singular-value bound h(1 - rho^2); at theta = pi/2 and mu alpha <= 2 complete collapse is the unique optimum even for deterministic rotation dynamics (rho = 1).",
+     "verdict": "NOT_FOUND",
+     "reason": "Not found, but it is a d = 1 calculation (w^T R_theta w = cos theta |w|^2). The idea that a 1-d linear predictor cannot capture rotational (complex-eigenvalue) dynamics is folklore and is in the spirit of the Koopman-invariant JEPA paper (arXiv 2511.09783, not opened here). Low depth.",
+     "nearest": [
+      "Drive vs. Decay"
+     ]
+    },
+    {
+     "claim": "S6 (critical coupling). For the trained predictor at mu alpha = 2, the optimal coding rate (1/2) log det(I + alpha Cov(z)) equals -(1/2) sum_j log(1 - rho_j^2) (the Gaussian mutual information between views when d = n) and L_pred = (1/alpha) sum rho_j^2.",
+     "verdict": "NOT_FOUND",
+     "reason": "Algebraic identity obtained by substituting mu alpha = 2 into S4's variances; the MI formula is classical (Gelfand-Yaglom). Cute observation, folklore-level depth.",
+     "nearest": [
+      "What Should an Information Bottleneck Encoder Learn?"
+     ]
+    },
+    {
+     "claim": "S7 (moments-only regulariser). With Omega = nu ||W Sigma W^T - I||_F^2 the same structure holds with per-mode variance max(1 - c/(2 nu), 0), threshold c < 2 nu, value c - c^2/(4 nu).",
+     "verdict": "PARTLY_KNOWN",
+     "reason": "The agent itself presents this half as known; it is the VICReg-type linear optimum with the scalar quadratic solved per mode. Routine.",
+     "nearest": [
+      "Contrastive and Non-Contrastive SSL Recover Global and Local Spectral Embedding Methods",
+      "On the Stepwise Nature of Self-Supervised Learning"
+     ]
+    }
+   ],
+   "could_not_open": [
+    "Van Assel et al. 2505.12477: only the closed-form fragments (eq. 12, App. A.1) were readable; the definition of P_k was not seen",
+    "Several long pages were read only in their first 100k characters (2608.08309, 2609.35288, 2605.17671, 2610.02344, 2205.11508, 2305.17326)"
+   ],
+   "search_limits": "Did not open: MCR2 original (Yu et al. 2020) and 'A Global Geometric Analysis of MCR2' (2406.01909), EMP-SSL/TCR papers, Maximum Entropy Coding (2210.11464), Explicit MI maximisation (2409.04747), Littwin et al. 2407.03475, Koopman JEPA 2511.09783, Dynamical Components Analysis / past-future IB (log-det predictive-information objectives for linear projections), Information Flow in SSL (2309.17281), 'From Common Information to CCA' (2610.28978), and the white-box LeJEPA paper (2608.04213). No Google Scholar or citation-graph search; no textbook check (e.g. Cover and Thomas, Palomar MIMO surveys) for the weighted-power water-filling with rank cap. The classical statistics leads (Epps-Pulley, BHEP, energy tests) are irrelevant to this cluster and were not searched."
+  },
+  "C8": {
+   "title": "Virial identity at stationary points of covariance-regularised JEPA with a free linear output layer",
+   "members": [
+    "m22/R2"
+   ],
+   "sub_claims": [
+    {
+     "claim": "(i)/(ii) + Remark: with f_B=(I+B)f, f is output-stationary iff E_f = (mu alpha/2) K (I+alpha K)^{-1} for L_cr = tr E - (mu/2) log det(I+alpha K), and iff E_f = 2 nu K (I-K) for L_mo = tr E + nu||K-I||_F^2; every stationary point of any model with a free linear output layer is output-stationary.",
+     "verdict": "PARTLY_KNOWN",
+     "reason": "Not found stated in this exact form for coding-rate or VICReg-Frobenius JEPA losses. But it is the standard first-order condition grad_A L * A^T = 0 for a free last layer (a Noether/virial-type contraction), applied to two simple regularisers; a specialist would call it a short exercise / folklore. The architecture-free framing via the Remark is the only packaging contribution.",
+     "nearest": [
+      "What shapes the loss landscape of self-supervised learning? (Ziyin, Lubana, Ueda, Tanaka, ICLR 2023)",
+      "Information Bottleneck for Gaussian Variables (Chechik, Globerson, Tishby, Weiss, JMLR 2005)",
+      "Dual Perspectives on Non-Contrastive Self-Supervised Learning (Ponce, Terver, Hebert, Arbel, 2025)"
+     ]
+    },
+    {
+     "claim": "(iii) Coding-rate consequences at any output-stationary point: E and K commute, E has eigenvalues (mu/2) alpha kappa/(1+alpha kappa) < mu/2, L_pred < mu d/2, and L_cr = sum_j psi(kappa_j) with psi(k) = (mu/2)[alpha k/(1+alpha k) - ln(1+alpha k)] strictly decreasing (loss value depends only on the spectrum).",
+     "verdict": "NOT_FOUND",
+     "reason": "No source found giving the saturation E-eigenvalue formula, the bound L_pred < mu d/2, or L_cr as sum of psi(kappa_j) at stationary points of alignment + coding rate. Once (i) holds this is a direct diagonalisation; depth is a routine corollary, not a substantive result. NOT_FOUND is not a priority claim.",
+     "nearest": [
+      "Matrix Information Theory for Self-Supervised Learning (Zhang et al., ICML 2024)",
+      "Attention-Only White-Box Transformer via LeJEPA-Based Self-Supervised Pretraining (2026)",
+      "Information Flow in Self-Supervised Learning (Tan et al., 2023)"
+     ]
+    },
+    {
+     "claim": "(iv) Moments-only consequences at any output-stationary point: E and K commute, K <= I (every embedding eigenvalue at most 1), L_pred <= nu d/2, and L_mo = nu (d - ||K||_F^2).",
+     "verdict": "PARTLY_KNOWN",
+     "reason": "The formulas are known at global optima of the VICReg-with-squared-variance loss; extending them to all output-stationary points is a routine corollary of (ii). Folklore depth.",
+     "nearest": [
+      "Contrastive and Non-Contrastive Self-Supervised Learning Recover Global and Local Spectral Embedding Methods (Balestriero and LeCun, NeurIPS 2022)",
+      "The SSL Interplay: Augmentations, Inductive Bias, and Generalization (Cabannes et al., ICML 2023)"
+     ]
+    },
+    {
+     "claim": "(v, moments-only) Level law with exchangeable views: for a unit eigenvector u of K with kappa>0 and r = Corr(u^T z, u^T z'), kappa = 1 - (1-r)/nu and r > 1 - nu; if no direction has r > 1 - nu, only K = 0 is output-stationary.",
+     "verdict": "PARTLY_KNOWN",
+     "reason": "The formula and threshold coincide with Cabannes et al. Lemma 2 after reparametrisation (beta = 1/nu); per-mode threshold phenomenon is standard. Only the 'every stationary point, any architecture' scope is new, and that follows trivially from (ii). Folklore.",
+     "nearest": [
+      "The SSL Interplay: Augmentations, Inductive Bias, and Generalization (Cabannes et al., ICML 2023)",
+      "Don't Fill Every Dimension: Spectral Anisotropic Anti-Collapse for Unknown-K Self-Supervised Clustering (Jin, Ye, Li, Zhao, Song, Dec 2026)",
+      "What shapes the loss landscape of self-supervised learning? (Ziyin et al., ICLR 2023)"
+     ]
+    },
+    {
+     "claim": "(v, coding rate) Level law with exchangeable views: kappa = mu/(4(1-r)) - 1/alpha with 1 - mu alpha/4 < r < 1; if no direction has r > 1 - mu alpha/4, only the fully collapsed K = 0 is output-stationary.",
+     "verdict": "PARTLY_KNOWN",
+     "reason": "Exact formula and threshold not found in any opened source; the phenomenon (a direction is used only if its cross-view correlation beats a loss-dependent threshold; otherwise total collapse) is well known for VICReg, InfoNCE expansions and Gaussian IB. Given (i), it is a one-line per-mode computation (4(1-r)(1+alpha kappa) = mu alpha). Folklore depth; exact statement NOT located, so 'partly known' rests on the phenomenon, not the formula.",
+     "nearest": [
+      "Information Bottleneck for Gaussian Variables (Chechik et al., JMLR 2005)",
+      "Don't Fill Every Dimension (Jin et al., Dec 2026)",
+      "Self-Supervised Learning with an Information Maximization Criterion (CorInfoMax)"
+     ]
+    }
+   ],
+   "could_not_open": [
+    "https://hal.science/hal-05567552/document (Gaussian Joint Embeddings for Self-Supervised Representation Learning; bot-protection page)",
+    "https://arxiv.org/html/2411.01767v4 (Optimal Data Augmentations in SSL; Section 4 VICReg/Barlow theorems not reached in the fetched portion)",
+    "https://arxiv.org/pdf/2610.38012 opened but only first 100k chars read (scale-invariant learning virial law; not SSL)"
+   ],
+   "search_limits": "Did not open MCR2 (Yu et al. 2020), ReduNet, TCR/EMP-SSL or MEC (2210.11464) papers directly, Tian-Chen-Ganguli 2021 DirectPred, Shwartz-Ziv information-theoretic VICReg, Garrido et al. duality paper, or Ziyin's symmetry/conservation-law papers; only searched English web/arXiv; did not read appendices of Cabannes et al. or Balestriero-LeCun beyond fetched portions. Classical Epps-Pulley/BHEP literature judged irrelevant to this cluster and not searched."
+  },
+  "C9": {
+   "title": "A learned linear predictor makes complete collapse a non-global local minimum (coding rate or VICReg-type regulariser)",
+   "members": [
+    "m13/R2"
+   ],
+   "sub_claims": [
+    {
+     "claim": "Sharp criterion: for linear JEPA without stop-gradient, L(W,P)=E||PWx-Wx'||^2 plus a coding-rate term -(mu/2)logdet(I+alpha W Sigma W^T) (or squared VICReg-type penalty lam||W Sigma W^T - I||_F^2), the completely collapsed point (0,P0) is a local minimiser if kappa(P0) > mu*alpha/2 (resp. 2*lam) and is not one if kappa(P0) < that threshold, where kappa(P) is the smallest eigenvalue of the prediction quadratic form; proved via the global bound F >= (kappa(P)-theta)*tr(W Sigma W^T).",
+     "verdict": "PARTLY_KNOWN",
+     "reason": "The phenomenon (collapse stability set by a predictor-dependent decay term against a drive/anti-collapse term) is published in Drive vs Decay for stop-gradient dynamics, and collapse-as-local-minimum thresholds for regularised linear SSL are in Ziyin et al. The exact landscape criterion for no-stop-gradient JEPA with coding-rate or squared VICReg penalty was not found. Depth: short exercise (log(1+y)<=y, smallest eigenvalue of a PSD form, Weyl continuity, second-order escape); a specialist would call it folklore once the setting is fixed.",
+     "nearest": [
+      "Drive vs. Decay: On the Training Dynamics of Joint-Embedding Predictive Architectures (arXiv 2610.02344, NeurIPS 2026)",
+      "What shapes the loss landscape of self-supervised learning? (Ziyin et al., arXiv 2210.00638, ICLR 2023)"
+     ]
+    },
+    {
+     "claim": "Existence for all data and weights: kappa(P) >= (1-||K||_op)(1+sigma_min(P)^2), so whenever ||K||_op<1, every scaled orthogonal predictor sO with s^2 > theta/(1-||K||_op) - 1 makes (0,sO) a collapsed local minimiser, for every mu, alpha, lam; i.e. large predictor scale traps the model in collapse.",
+     "verdict": "PARTLY_KNOWN",
+     "reason": "The qualitative point that large predictor scale makes collapse stable is stated in Drive vs Decay (dynamics, stop-gradient). The explicit bound is a two-line Schur/Cauchy-Schwarz estimate on the joint second-moment matrix [[I,K],[K^T,I]] >= (1-||K||)I; routine.",
+     "nearest": [
+      "Drive vs. Decay (arXiv 2610.02344)",
+      "Understanding self-supervised learning dynamics without contrastive pairs (Tian, Chen, Ganguli, arXiv 2102.06810)"
+     ]
+    },
+    {
+     "claim": "These collapsed local minima are non-global: if K is symmetric with an eigenvalue rho, |rho|<1, and 1-rho^2 < mu*alpha/2 (resp. < 2*lam), then inf F_B < 0 (resp. inf F_V < lam*d), via a rank-one encoder with predictor rho e1 e1^T; explicit scalar instance rho=0.9, mu=1, alpha=4 with global minimum -0.72438 and collapsed local minima at |p0-0.9|>sqrt(1.81).",
+     "verdict": "NOT_FOUND",
+     "reason": "No source found stating spurious (non-global) collapsed local minima for regularised no-stop-gradient JEPA with a learned predictor. But the non-globality itself is a one-line computation (rank-one direction with prediction cost 1-rho^2 below the regulariser slope); the content is in combining it with sub-claims 1-2. Not a claim of priority.",
+     "nearest": [
+      "Dual Perspectives on Non-Contrastive Self-Supervised Learning (arXiv 2507.01028)",
+      "Contrasting the landscape of contrastive and non-contrastive learning (Pokle et al., arXiv 2203.15702)"
+     ]
+    },
+    {
+     "claim": "With the identity predictor (P=I), W=0 is a local minimiser of the alignment-plus-coding-rate (or squared VICReg-type) objective iff it is a global minimiser iff 2(1-rho_1) >= mu*alpha/2 (resp. 2*lam), rho_1 the top eigenvalue of the symmetrised normalised cross-covariance.",
+     "verdict": "PARTLY_KNOWN",
+     "reason": "A routine corollary of convexity/water-filling (and of the same Ziyin-type curvature comparison); with P=I the regularised objective has no spurious collapsed minimum. Folklore-level; its value is only as the contrast to sub-claims 1-2.",
+     "nearest": [
+      "What shapes the loss landscape of self-supervised learning? (arXiv 2210.00638)",
+      "Learning Diverse and Discriminative Representations via MCR2 (arXiv 2006.08558) / TCR water-filling (listed in context prior_art.md)"
+     ]
+    }
+   ],
+   "could_not_open": [
+    "Drive vs Decay Appendix J (derivations of the SIGReg/VICReg doses): the fetch tool's text excerpts did not reach it",
+    "Understanding Early Collapse in Predictive World-Model Pretraining (ICLR 2026 workshop): only the abstract page https://iclr.cc/virtual/2026/10018046 was opened, full paper not read"
+   ],
+   "search_limits": "About 20 minutes. Not checked: C-JEPA (2410.19560) and Littwin et al. (2407.03475) full texts (both stop-gradient/EMA without explicit anti-collapse term, per lab prior-art list); MCR2/TCR papers in full; Halvagal et al. implicit variance regularisation; Richemond et al. on BYOL predictor orthogonality; Jing et al. 2022; LeJEPA full text for any predictor remark; deep or nonlinear landscape papers; non-arXiv venues. Fetches used a summarising model, so a precise statement could have been missed."
+  },
+  "C10": {
+   "title": "Exact solution of scalar population LeJEPA on a binary latent: collapse threshold and optimal variance (6/7) ln 2",
+   "members": [
+    "m47/R1",
+    "m91/R1",
+    "m60/R1"
+   ],
+   "sub_claims": [
+    {
+     "claim": "Closed form: for a two-point law z in {al, be} with equal weights, population SIGReg (Epps-Pulley, weight exp(-t^2/2), d=1) equals a(1+exp(-(al-be)^2/2)) - sqrt(pi)(exp(-al^2/4)+exp(-be^2/4)) + sqrt(2pi/3), a = sqrt(2pi)/2; L_pred = p(al-be)^2; and the expected unstandardised batch statistic is the population value plus (1/N)(sqrt(2pi)/2)(1-exp(-(al-be)^2/2)).",
+     "verdict": "KNOWN",
+     "reason": "Textbook Gaussian integrals; the BHEP/Epps-Pulley computational formula and its fixed-alternative limit are classical (Epps and Pulley 1983, Baringhaus and Henze 1988). Pure exercise.",
+     "nearest": [
+      "Tests for multivariate normality -- a critical review with emphasis on weighted L2-statistics (Ebner, Henze)",
+      "KerJEPA: Kernel Discrepancies for Euclidean Self-Supervised Learning",
+      "arXiv 2605.15394 (Epps-Pulley closed form, Eq. 19)"
+     ]
+    },
+    {
+     "claim": "Pure SIGReg (mu*p = 0, population): over all two-point equal-weight laws the unique minimisers are +-sqrt(v*) with v* = (6/7) ln 2 = 0.59413 (x* = 2^(-3/14)), minimum value sqrt(2pi)(1/2 + 1/sqrt3 - (7/8)2^(2/7)) = 0.026854 > 0; i.e. the SIGReg optimum for a binary latent is centred and does not whiten (variance < 1).",
+     "verdict": "PARTLY_KNOWN",
+     "reason": "Exact constant not found in any opened source. But it is a one-line calculus exercise (derivative of (1/2)e^{-2a^2} - sqrt2 e^{-a^2/4} gives e^{-7a^2/4} = 2^{-3/2}); equivalently the optimal equal-weight 2-point Gaussian-kernel MMD quantiser of N(0,1), which kernel-quadrature specialists would call folklore. The non-whitening phenomenon is already reported numerically (2607.26924) and qualitatively (2611.31216). Verified numerically here (v* = 0.59412, S_min = 0.0268543).",
+     "nearest": [
+      "Quantization Of Probability Measures In Maximum Mean Discrepancy Distance",
+      "Temporally Centered SIGReg Improves LeWorldModel Representations (arXiv 2607.26924)",
+      "LeJEPA Features Are Not Isotropic, and Should Not Be (Das, Chaudhari, arXiv 2611.31216)"
+     ]
+    },
+    {
+     "claim": "Finite-batch version: with the expected unstandardised batch statistic, the pure-SIGReg optimal variance is v*(N) = (4/7) ln(2 sqrt2 (1 - 1/N)) = (6/7) ln 2 + (4/7) ln(1 - 1/N).",
+     "verdict": "NOT_FOUND",
+     "reason": "Not found anywhere, but a routine corollary of sub-claims 1 and 2 (the 1/N bias only rescales the e^{-2v} coefficient by kappa = 1 - 1/N). Exercise level.",
+     "nearest": [
+      "Tests for multivariate normality -- a critical review (Ebner, Henze)"
+     ]
+    },
+    {
+     "claim": "Collapse threshold: for population LeJEPA (1-lam)E(z-z')^2 + lam*SIGReg on a binary latent with flip probability p and arbitrary encoder f:{-1,1}->R, complete collapse z = 0 is the unique global minimiser iff lam <= lam_c(p) = 8p/(8p + sqrt(pi)(2 sqrt2 - 1)) (equivalently 4p/(4p + sqrt(2pi) - sqrt(pi)/2); lam_c(1/2) = 0.5524), and otherwise the global minimisers are exactly the two zero-bias odd read-outs z = +-sqrt(v*) s with v* the unique root of an explicit equation, strictly decreasing in the prediction weight and <= (6/7) ln 2.",
+     "verdict": "NOT_FOUND",
+     "reason": "No source found giving any collapse threshold in the SIGReg weight, let alone this constant or a global minimiser classification. Depth: modest. The threshold value is the sign of the derivative at v = 0 on the symmetric slice (easy); the substantive part is showing that asymmetric/biased encoders never win (cosh(y) <= exp(y^2/2) symmetrisation plus a far-region bound) and convexity in x = exp(-v/4). A competent specialist could do it in an afternoon; it is a clean worked example rather than a deep theorem, and specific to d = 1, two atoms, identity predictor. Numerically confirmed here (collapse at lam = 0.54, spread at 0.56 for p = 1/2).",
+     "nearest": [
+      "When Does LeJEPA Learn a World Model? (Klindt, LeCun, Balestriero, arXiv 2605.26379)",
+      "LeJEPA (arXiv 2511.08544)",
+      "VISReg (arXiv 2606.02572)"
+     ]
+    }
+   ],
+   "could_not_open": [
+    "Full text of Das and Chaudhari arXiv 2611.31216 (only abstract page on deeplearn.org opened)",
+    "Full text of 'Limits of SIGReg' (only NeurIPS abstract page opened; no arXiv version found)",
+    "Lee and Lee, 'Understanding Feature Learning Dynamics in Isotropic Regularizers via BHEP Statistics' (ICML 2026): only abstract page opened, no arXiv",
+    "Drive vs Decay Appendix J and LeJEPA Section 4.2/Appendix B were truncated in fetches"
+   ],
+   "search_limits": "Did not open Karvonen-Sarkka kernel quadrature papers, Tenreiro on weight selection, Henze and Wagner 1997, or Epps and Pulley 1983 originals; did not search SSL theory beyond JEPA/SIGReg (VICReg/Barlow Twins collapse thresholds for discrete data not checked); 'Why Self-Supervised Encoders Want to Be Normal' (2604.27743) and the SPHERE-JEPA family paper (2606.17603) not opened. Exact constant (6/7) ln 2 searched only via web search, which handles formulas poorly."
+  },
+  "C11": {
+   "title": "Innovation trade-off: shared-encoder whitened linear JEPA keeps unpredictable directions; delay-line example with loss sin^2(pi/(n+1))",
+   "members": [
+    "m03/R1"
+   ],
+   "sub_claims": [
+    {
+     "claim": "(A) For a shared whitened linear encoder (W W^T = I_d, Cov(x)=Cov(x')=I) and linear predictor P, L(W,P) = ||P - W K W^T||_F^2 + d - ||W K W^T||_F^2, so min_P L = d - ||W K W^T||_F^2 at P = W K W^T.",
+     "verdict": "KNOWN",
+     "reason": "Routine least-squares elimination of the predictor; published in a more general form (2611.35007 Thm 2.1) and the same Frobenius objective appears in Tang et al. Folklore-level exercise.",
+     "nearest": [
+      "The Content-Geometry Tradeoff in World Models: When JEPA Learns Latent Maps (arXiv 2611.35007)",
+      "Understanding Self-Predictive Learning for Reinforcement Learning (Tang et al., ICML 2023, arXiv 2212.03319)"
+     ]
+    },
+    {
+     "claim": "(B) For d = 1 the minimum over unit w and scalar p is 1 - rho(S)^2 with S = (K+K^T)/2; minimisers are unit eigenvectors of S with |eigenvalue| = rho(S), p = eigenvalue; the optimum sees only the symmetric (time-reversible) part of K.",
+     "verdict": "PARTLY_KNOWN",
+     "reason": "One-line consequence of w^T K w = w^T S w plus the Rayleigh quotient; equivalent to MAF / TICA with a signed-to-absolute change. Folklore; the JEPA framing is the only addition.",
+     "nearest": [
+      "Extracting Common Time Trends from Concurrent Time Series: Maximum Autocorrelation Factors (arXiv 1502.01073)",
+      "Understanding Self-Predictive Learning for RL (Tang et al. 2023)",
+      "TICA / VAMP literature (Wu and Noe, Variational approach for learning Markov processes, arXiv 1707.04659)"
+     ]
+    },
+    {
+     "claim": "(C1) On the n-tap delay line (K = shift J), min over unit w and p equals sin^2(pi/(n+1)), with exactly four minimisers (+-h, cos(pi/(n+1))) and (+-h~, -cos(pi/(n+1))), h_i proportional to sin(i pi/(n+1)).",
+     "verdict": "PARTLY_KNOWN",
+     "reason": "Direct corollary of the numerical radius of the Jordan block (and of the classical MA(q) maximum-autocorrelation bound, not verified in text). Textbook exercise once (B) is written down.",
+     "nearest": [
+      "On the numerical radius of the truncated adjoint shift (arXiv 1202.3963)",
+      "O. D. Anderson, On a paper by Davies, Pate and Frost concerning maximum autocorrelations for moving average processes (Aust. J. Statist. 1975)"
+     ]
+    },
+    {
+     "claim": "(C2)+(C3) Every optimal shared encoder puts weight (2/(n+1)) sin^2(pi/(n+1)) > 0 on the unpredictable future coordinate x'_n; encoders that erase it (w_n = 0) have minimum loss sin^2(pi/n), strictly worse by sin(pi/(n(n+1))) sin((2n+1)pi/(n(n+1))). Hence a shared-encoder whitened linear JEPA does not 'collapse the unpredictable'.",
+     "verdict": "NOT_FOUND",
+     "reason": "The specific counterexample and closed forms were not found. Mathematically it is (B) plus the numerical radii of the n and n-1 Jordan blocks, so a specialist would call it an exercise; the value is the clean JEPA-relevant counterexample, consistent with the known TICA/VAMP and Tang et al. message that one shared map symmetrises non-reversible dynamics.",
+     "nearest": [
+      "Understanding Self-Predictive Learning for RL (Tang et al. 2023), Section 5",
+      "Koopman Invariants as Drivers of Emergent Time-Series Clustering in JEPA (arXiv 2511.09783)",
+      "The Content-Geometry Tradeoff in World Models (arXiv 2611.35007)"
+     ]
+    },
+    {
+     "claim": "(C4) With separate unit context and target encoders the delay-line loss is 0 (a = e_2, b = e_1, p = 1).",
+     "verdict": "KNOWN",
+     "reason": "Trivial; the CCA/VAMP/SVD picture with separate maps is standard.",
+     "nearest": [
+      "Understanding Self-Predictive Learning for RL (Tang et al. 2023), Section 5"
+     ]
+    }
+   ],
+   "could_not_open": [
+    "Davies, Pate and Frost (Biometrika 1974) full text: only catalog entries of Anderson's follow-ups were reachable; the cos(pi/(q+2)) formula is from memory, unverified.",
+    "VAMP (arXiv 1707.04659) and Littwin et al. (2407.03475) not opened in this pass (search results only).",
+    "VJEPA (arXiv 2601.14354) not opened."
+   ],
+   "search_limits": "About 25 minutes. Did not open VJEPA/Var-JEPA, Le Lan et al. beyond one fetch (2306.10171, which has no shared-encoder analysis), Wiskott SFA papers, Box-Tiao canonical analysis, or Khetarpal et al. appendices in full. Did not search Google Scholar or books on MA autocorrelation bounds. Classical statistics leads (Epps-Pulley, BHEP) are irrelevant to this cluster and were skipped."
+  }
+ }
+}

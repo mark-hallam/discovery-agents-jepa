@@ -1,0 +1,303 @@
+[
+ {
+  "kind": "referee",
+  "agent": "m17",
+  "result": "R1",
+  "model": "fable",
+  "prompt_file": "./math/ledger/prompts/referee_m17_R1_refF.md",
+  "out": "./math/referees/m17_R1_refF"
+ },
+ {
+  "kind": "referee",
+  "agent": "m42",
+  "result": "R1",
+  "model": "opus",
+  "prompt_file": "./math/ledger/prompts/referee_m42_R1_refO.md",
+  "out": "./math/referees/m42_R1_refO"
+ },
+ {
+  "kind": "referee",
+  "agent": "m08",
+  "result": "R1",
+  "model": "fable",
+  "prompt_file": "./math/ledger/prompts/referee_m08_R1_refF.md",
+  "out": "./math/referees/m08_R1_refF"
+ },
+ {
+  "kind": "referee",
+  "agent": "m63",
+  "result": "R1",
+  "model": "opus",
+  "prompt_file": "./math/ledger/prompts/referee_m63_R1_refO.md",
+  "out": "./math/referees/m63_R1_refO"
+ },
+ {
+  "kind": "referee",
+  "agent": "m29",
+  "result": "R1",
+  "model": "fable",
+  "prompt_file": "./math/ledger/prompts/referee_m29_R1_refF.md",
+  "out": "./math/referees/m29_R1_refF"
+ },
+ {
+  "kind": "referee",
+  "agent": "m51",
+  "result": "R1",
+  "model": "opus",
+  "prompt_file": "./math/ledger/prompts/referee_m51_R1_refO.md",
+  "out": "./math/referees/m51_R1_refO"
+ },
+ {
+  "kind": "referee",
+  "agent": "m79",
+  "result": "R1",
+  "model": "fable",
+  "prompt_file": "./math/ledger/prompts/referee_m79_R1_refF.md",
+  "out": "./math/referees/m79_R1_refF"
+ },
+ {
+  "kind": "referee",
+  "agent": "m34",
+  "result": "R1",
+  "model": "opus",
+  "prompt_file": "./math/ledger/prompts/referee_m34_R1_refO.md",
+  "out": "./math/referees/m34_R1_refO"
+ },
+ {
+  "kind": "referee",
+  "agent": "m63",
+  "result": "R2",
+  "model": "fable",
+  "prompt_file": "./math/ledger/prompts/referee_m63_R2_refF.md",
+  "out": "./math/referees/m63_R2_refF"
+ },
+ {
+  "kind": "referee",
+  "agent": "m51",
+  "result": "R2",
+  "model": "opus",
+  "prompt_file": "./math/ledger/prompts/referee_m51_R2_refO.md",
+  "out": "./math/referees/m51_R2_refO"
+ },
+ {
+  "kind": "referee",
+  "agent": "m29",
+  "result": "R2",
+  "model": "fable",
+  "prompt_file": "./math/ledger/prompts/referee_m29_R2_refF.md",
+  "out": "./math/referees/m29_R2_refF"
+ },
+ {
+  "kind": "referee",
+  "agent": "m29",
+  "result": "R2",
+  "model": "opus",
+  "prompt_file": "./math/ledger/prompts/referee_m29_R2_refO.md",
+  "out": "./math/referees/m29_R2_refO"
+ },
+ {
+  "kind": "referee",
+  "agent": "m05",
+  "result": "R1",
+  "model": "opus",
+  "prompt_file": "./math/ledger/prompts/referee_m05_R1_refO.md",
+  "out": "./math/referees/m05_R1_refO"
+ },
+ {
+  "kind": "referee",
+  "agent": "m74",
+  "result": "R1",
+  "model": "fable",
+  "prompt_file": "./math/ledger/prompts/referee_m74_R1_refF.md",
+  "out": "./math/referees/m74_R1_refF"
+ },
+ {
+  "kind": "referee",
+  "agent": "m36",
+  "result": "R1",
+  "model": "fable",
+  "prompt_file": "./math/ledger/prompts/referee_m36_R1_refF.md",
+  "out": "./math/referees/m36_R1_refF"
+ },
+ {
+  "kind": "referee",
+  "agent": "m74",
+  "result": "R2",
+  "model": "opus",
+  "prompt_file": "./math/ledger/prompts/referee_m74_R2_refO.md",
+  "out": "./math/referees/m74_R2_refO"
+ },
+ {
+  "kind": "referee",
+  "agent": "m22",
+  "result": "R1",
+  "model": "opus",
+  "prompt_file": "./math/ledger/prompts/referee_m22_R1_refO.md",
+  "out": "./math/referees/m22_R1_refO"
+ },
+ {
+  "kind": "referee",
+  "agent": "m88",
+  "result": "R1",
+  "model": "fable",
+  "prompt_file": "./math/ledger/prompts/referee_m88_R1_refF.md",
+  "out": "./math/referees/m88_R1_refF"
+ },
+ {
+  "kind": "referee",
+  "agent": "m13",
+  "result": "R1",
+  "model": "opus",
+  "prompt_file": "./math/ledger/prompts/referee_m13_R1_refO.md",
+  "out": "./math/referees/m13_R1_refO"
+ },
+ {
+  "kind": "referee",
+  "agent": "m22",
+  "result": "R2",
+  "model": "fable",
+  "prompt_file": "./math/ledger/prompts/referee_m22_R2_refF.md",
+  "out": "./math/referees/m22_R2_refF"
+ },
+ {
+  "kind": "referee",
+  "agent": "m22",
+  "result": "R2",
+  "model": "opus",
+  "prompt_file": "./math/ledger/prompts/referee_m22_R2_refO.md",
+  "out": "./math/referees/m22_R2_refO"
+ },
+ {
+  "kind": "referee",
+  "agent": "m13",
+  "result": "R2",
+  "model": "fable",
+  "prompt_file": "./math/ledger/prompts/referee_m13_R2_refF.md",
+  "out": "./math/referees/m13_R2_refF"
+ },
+ {
+  "kind": "referee",
+  "agent": "m13",
+  "result": "R2",
+  "model": "opus",
+  "prompt_file": "./math/ledger/prompts/referee_m13_R2_refO.md",
+  "out": "./math/referees/m13_R2_refO"
+ },
+ {
+  "kind": "referee",
+  "agent": "m47",
+  "result": "R1",
+  "model": "fable",
+  "prompt_file": "./math/ledger/prompts/referee_m47_R1_refF.md",
+  "out": "./math/referees/m47_R1_refF"
+ },
+ {
+  "kind": "referee",
+  "agent": "m91",
+  "result": "R1",
+  "model": "opus",
+  "prompt_file": "./math/ledger/prompts/referee_m91_R1_refO.md",
+  "out": "./math/referees/m91_R1_refO"
+ },
+ {
+  "kind": "referee",
+  "agent": "m60",
+  "result": "R1",
+  "model": "fable",
+  "prompt_file": "./math/ledger/prompts/referee_m60_R1_refF.md",
+  "out": "./math/referees/m60_R1_refF"
+ },
+ {
+  "kind": "referee",
+  "agent": "m03",
+  "result": "R1",
+  "model": "fable",
+  "prompt_file": "./math/ledger/prompts/referee_m03_R1_refF.md",
+  "out": "./math/referees/m03_R1_refF"
+ },
+ {
+  "kind": "referee",
+  "agent": "m03",
+  "result": "R1",
+  "model": "opus",
+  "prompt_file": "./math/ledger/prompts/referee_m03_R1_refO.md",
+  "out": "./math/referees/m03_R1_refO"
+ },
+ {
+  "kind": "priorart",
+  "cluster": "C1",
+  "model": "fable",
+  "prompt_file": "./math/ledger/prompts/priorart_C1.md",
+  "out": "./math/priorart/C1"
+ },
+ {
+  "kind": "priorart",
+  "cluster": "C2",
+  "model": "fable",
+  "prompt_file": "./math/ledger/prompts/priorart_C2.md",
+  "out": "./math/priorart/C2"
+ },
+ {
+  "kind": "priorart",
+  "cluster": "C3",
+  "model": "fable",
+  "prompt_file": "./math/ledger/prompts/priorart_C3.md",
+  "out": "./math/priorart/C3"
+ },
+ {
+  "kind": "priorart",
+  "cluster": "C4",
+  "model": "fable",
+  "prompt_file": "./math/ledger/prompts/priorart_C4.md",
+  "out": "./math/priorart/C4"
+ },
+ {
+  "kind": "priorart",
+  "cluster": "C5",
+  "model": "fable",
+  "prompt_file": "./math/ledger/prompts/priorart_C5.md",
+  "out": "./math/priorart/C5"
+ },
+ {
+  "kind": "priorart",
+  "cluster": "C6",
+  "model": "fable",
+  "prompt_file": "./math/ledger/prompts/priorart_C6.md",
+  "out": "./math/priorart/C6"
+ },
+ {
+  "kind": "priorart",
+  "cluster": "C7",
+  "model": "fable",
+  "prompt_file": "./math/ledger/prompts/priorart_C7.md",
+  "out": "./math/priorart/C7"
+ },
+ {
+  "kind": "priorart",
+  "cluster": "C8",
+  "model": "fable",
+  "prompt_file": "./math/ledger/prompts/priorart_C8.md",
+  "out": "./math/priorart/C8"
+ },
+ {
+  "kind": "priorart",
+  "cluster": "C9",
+  "model": "fable",
+  "prompt_file": "./math/ledger/prompts/priorart_C9.md",
+  "out": "./math/priorart/C9"
+ },
+ {
+  "kind": "priorart",
+  "cluster": "C10",
+  "model": "fable",
+  "prompt_file": "./math/ledger/prompts/priorart_C10.md",
+  "out": "./math/priorart/C10"
+ },
+ {
+  "kind": "priorart",
+  "cluster": "C11",
+  "model": "fable",
+  "prompt_file": "./math/ledger/prompts/priorart_C11.md",
+  "out": "./math/priorart/C11"
+ }
+]

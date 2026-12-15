@@ -1,0 +1,98 @@
+trap_nonneg
+     : forall s rho mu alpha w p : R,
+       0 < s -> 0 < mu -> 0 < alpha -> mu * alpha / 2 <= q rho p -> 0 <= F s rho mu alpha w p
+Axioms:
+ClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+Classical_Prop.classic : forall P : Prop, P \/ ~ P
+trap_local_min
+     : forall s rho mu alpha p0 : R,
+       0 < s ->
+       0 < mu ->
+       0 < alpha ->
+       mu * alpha / 2 < q rho p0 ->
+       exists delta : R,
+         0 < delta /\
+         (forall w p : R, Rabs (p - p0) < delta -> F s rho mu alpha 0 p0 <= F s rho mu alpha w p)
+Axioms:
+ClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+Classical_Prop.classic : forall P : Prop, P \/ ~ P
+escape_small_w
+     : forall s rho mu alpha w p : R,
+       0 < s ->
+       0 < mu ->
+       0 < alpha ->
+       0 <= q rho p ->
+       q rho p < mu * alpha / 2 ->
+       w <> 0 -> q rho p * (alpha * (s * (w * w))) < mu * alpha / 2 - q rho p -> F s rho mu alpha w p < 0
+Axioms:
+ClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+Classical_Prop.classic : forall P : Prop, P \/ ~ P
+no_predictor_collapse_iff_global
+     : forall s rho mu alpha : R,
+       0 < s ->
+       0 < mu ->
+       0 < alpha ->
+       rho <= 1 ->
+       (mu * alpha / 2 <= 2 * (1 - rho) -> forall w : R, 0 <= F s rho mu alpha w 1) /\
+       (2 * (1 - rho) < mu * alpha / 2 ->
+        forall w : R,
+        w <> 0 ->
+        2 * (1 - rho) * (alpha * (s * (w * w))) < mu * alpha / 2 - 2 * (1 - rho) -> F s rho mu alpha w 1 < 0)
+Axioms:
+ClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+Classical_Prop.classic : forall P : Prop, P \/ ~ P
+q_lower_bound
+     : forall rho k p : R, - k <= rho <= k -> (1 - k) * (1 + p * p) <= q rho p
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+trap_core_matrix_level
+     : forall L tau logdet gamma sig2 mu alpha : R,
+       0 < mu ->
+       0 <= tau ->
+       gamma * (1 + sig2) * tau <= L ->
+       logdet <= alpha * tau ->
+       (gamma * (1 + sig2) - mu * alpha / 2) * tau <= L - mu / 2 * logdet /\
+       (mu * alpha / 2 <= gamma * (1 + sig2) -> 0 <= L - mu / 2 * logdet)
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+vic_trap
+     : forall s rho lam w p : R,
+       0 < s -> 0 < lam -> 2 * lam <= q rho p -> FV s rho lam 0 p = lam /\ lam <= FV s rho lam w p
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+vic_escape
+     : forall s rho lam w p : R,
+       0 < s ->
+       0 < lam ->
+       q rho p < 2 * lam -> w <> 0 -> lam * (s * (w * w)) < 2 * lam - q rho p -> FV s rho lam w p < lam
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+VERDICT: PASS (compiled; MAIN theorems: trap_nonneg trap_local_min escape_small_w no_predictor_collapse_iff_global q_lower_bound trap_core_matrix_level vic_trap vic_escape; only standard-library axioms)

@@ -1,0 +1,10 @@
+A: S closed form, max abs err vs quadrature: 5.9165e-31 on 34 points
+A: R_N closed form (exact enumeration over batches), max abs err: 1.5777e-30
+Traceback (most recent call last):
+  File "./math/referees/m47_R1_refF/attack.py", line 82, in <module>
+    vals = np.trapz(np.abs(phi - g) ** 2 * g, tgrid, axis=1)
+           ^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/numpy/__init__.py", line 769, in __getattr__
+    raise AttributeError(f"module {__name__!r} has no attribute {attr!r}")
+AttributeError: module 'numpy' has no attribute 'trapz'. Did you mean: 'trace'?
+exit 1

@@ -1,0 +1,36 @@
+ok   N formula vs definition d=2,k=1  relerr=6.3e-13
+ok   N formula vs definition d=3,k=1  relerr=1.69e-21
+ok   N formula vs definition d=3,k=2  relerr=6.51e-13
+ok   N formula vs definition d=5,k=4  relerr=6.92e-13
+ok   N formula vs definition d=7,k=3  relerr=0.0
+ok   N formula vs definition d=16,k=8  relerr=9.13e-16
+ok   E1 example (3,1)  err=8.64e-18
+ok   m(2,1)>0 and < pointmass  m=0.0775590053224  delta0=0.408923
+ok   m(3,1)>0 and < pointmass  m=0.0934022658181  delta0=0.408923
+ok   m(3,2)>0 and < pointmass  m=0.0364625313911  delta0=0.408923
+ok   m(5,4)>0 and < pointmass  m=0.0127713305551  delta0=0.408923
+ok   m(8,2)>0 and < pointmass  m=0.0655441472378  delta0=0.408923
+ok   m(16,8)>0 and < pointmass  m=0.014793599617  delta0=0.408923
+ok   (c2) 2E[T]=(d-3)/(k-3) d=5,k=4  target=2.0 seq=['1.998056832', '1.999980549', '1.999999805', '1.999999998']
+ok   (c2) 2E[T]=(d-3)/(k-3) d=6,k=4  target=3.0 seq=['2.995423552', '2.999954169', '2.999999542', '2.999999995']
+ok   (c2) 2E[T]=(d-3)/(k-3) d=6,k=5  target=1.5 seq=['1.499992185', '1.499999999', '1.5', '1.5']
+ok   (c2) 2E[T]=(d-3)/(k-3) d=9,k=7  target=1.5 seq=['1.499998875', '1.5', '1.5', '1.5']
+ok   (c2) 2E[T]=(d-3)/(k-3) d=16,k=8  target=2.6 seq=['2.59999623', '2.6', '2.6', '2.6']
+ok   (c2) 2E[T]=(d-3)/(k-3) d=64,k=63  target=1.016666667 seq=['1.016666408', '1.016666667', '1.016666667', '1.016666667']
+ok   (c2) 2E[T]=(d-3)/(k-3) d=64,k=4  target=61.0 seq=['60.43095984', '60.99426481', '60.99994264', '60.99999943']
+ok   (c3) E T diverges d=2,k=1  seq=1294.55,6.95829e+6,3.61545e+14,1.84385e+30
+ok   (c3) E T diverges d=3,k=1  seq=1486.32,7.47868e+6,3.75107e+14,1.87848e+30
+ok   (c3) E T diverges d=3,k=2  seq=66.6256,6610.42,6.60989e+7,6.60989e+15
+ok   (c3) E T diverges d=4,k=3  seq=5.16446,9.76831,18.9786,37.3993
+ok   (c3) E T diverges d=16,k=1  seq=2029.88,8.65749e+6,4.02603e+14,1.945e+30
+ok   (c3) E T diverges d=16,k=2  seq=302.683,30447.0,3.04488e+8,3.04488e+16
+ok   (c3) E T diverges d=16,k=3  seq=42.8382,102.571,222.306,461.775
+FAIL SIGReg_pop(mu*) computed from definition = m  d=3,k=2  val=0.03646013997 m=0.03646253139
+ok   SIGReg_pop(mu*) computed from definition = m  d=5,k=4  val=0.01277133038 m=0.01277133056
+FAIL SIGReg_pop(mu*) computed from definition = m  d=3,k=1  val=0.09296655749 m=0.09340226582
+FAIL SIGReg_pop(mu*) computed from definition = m  d=8,k=2  val=0.0655077089 m=0.06554414724
+
+TESTS_RUN 31 FAILS 3
+  FAILED: ('SIGReg_pop(mu*) computed from definition = m  d=3,k=2', 'val=0.03646013997 m=0.03646253139')
+  FAILED: ('SIGReg_pop(mu*) computed from definition = m  d=3,k=1', 'val=0.09296655749 m=0.09340226582')
+  FAILED: ('SIGReg_pop(mu*) computed from definition = m  d=8,k=2', 'val=0.0655077089 m=0.06554414724')

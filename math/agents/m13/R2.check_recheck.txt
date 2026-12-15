@@ -1,0 +1,2 @@
+time 3.8s
+CHECK PASS

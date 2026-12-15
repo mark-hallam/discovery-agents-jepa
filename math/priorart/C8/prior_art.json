@@ -1,0 +1,78 @@
+{
+  "cluster": "C8",
+  "sub_claims": [
+    {
+      "claim": "(i)/(ii) + Remark: with f_B=(I+B)f, f is output-stationary iff E_f = (mu alpha/2) K (I+alpha K)^{-1} for L_cr = tr E - (mu/2) log det(I+alpha K), and iff E_f = 2 nu K (I-K) for L_mo = tr E + nu||K-I||_F^2; every stationary point of any model with a free linear output layer is output-stationary.",
+      "verdict": "PARTLY_KNOWN",
+      "nearest_sources": [
+        {"title": "What shapes the loss landscape of self-supervised learning? (Ziyin, Lubana, Ueda, Tanaka, ICLR 2023)", "url": "https://ntt-research.com/wp-content/uploads/2023/02/What-shapes-the-loss-landscape-of-self-supervised-learning.pdf", "opened": true, "what_it_states": "Linear last-layer model f=W phi(x); stationarity condition -2WB + 4W Sigma W^T W Sigma = 0 (proof Eq. 30), solved in closed form (Thm 1, Eq. 9) for the local expansion of InfoNCE/VICReg/Barlow-type losses.", "difference": "Same technique (first-order condition in the free last layer) but for a Taylor-expanded quartic loss in data covariances; not the exact identity E = g(K) for coding-rate or Frobenius-moment regularisers."},
+        {"title": "Information Bottleneck for Gaussian Variables (Chechik, Globerson, Tishby, Weiss, JMLR 2005)", "url": "https://jmlr2020.csail.mit.edu/papers/volume6/chechik05a/chechik05a.pdf", "opened": true, "what_it_states": "Sets the derivative of log|A Sigma A^T + I| terms w.r.t. the linear projection A to zero to get necessary conditions (Thm 3.1 derivation).", "difference": "Different objective (two log-dets, Gaussian), no prediction-error term; same matrix-calculus step."},
+        {"title": "Dual Perspectives on Non-Contrastive Self-Supervised Learning (Ponce, Terver, Hebert, Arbel, 2025)", "url": "https://arxiv.org/abs/2507.01028", "opened": true, "what_it_states": "Lemma 4.3: contracting the gradient flow with the encoder A gives d/dt ||A||^2/2 = -(E||BAx-Ay||^2 + lambda||A||^2), an Euler/scaling identity; Lemma 4.2 balance B^T B = AA^T at limit points.", "difference": "Scaling-contraction identity for an unregularised predictive loss with weight decay; no covariance/coding-rate regulariser, no E=g(K) identity."},
+        {"title": "Self-Supervised Learning with an Information Maximization Criterion (CorInfoMax, Ozsoy et al., NeurIPS 2022)", "url": "https://arxiv.org/pdf/2209.07999", "opened": true, "what_it_states": "Loss log det(R1+eps I)+log det(R2+eps I) - (2/(eps N))||Z1-Z2||_F^2 (Eq. 6); gradients given (App. M) but no stationary-point analysis.", "difference": "Our identity is the stationarity condition of essentially this loss under left-multiplication; not stated there."}
+      ],
+      "reason": "Not found stated in this exact form for coding-rate or VICReg-Frobenius JEPA losses. But it is the standard first-order condition grad_A L * A^T = 0 for a free last layer (a Noether/virial-type contraction), applied to two simple regularisers; a specialist would call it a short exercise / folklore. The architecture-free framing via the Remark is the only packaging contribution."
+    },
+    {
+      "claim": "(iii) Coding-rate consequences at any output-stationary point: E and K commute, E has eigenvalues (mu/2) alpha kappa/(1+alpha kappa) < mu/2, L_pred < mu d/2, and L_cr = sum_j psi(kappa_j) with psi(k) = (mu/2)[alpha k/(1+alpha k) - ln(1+alpha k)] strictly decreasing (loss value depends only on the spectrum).",
+      "verdict": "NOT_FOUND",
+      "nearest_sources": [
+        {"title": "Matrix Information Theory for Self-Supervised Learning (Zhang et al., ICML 2024)", "url": "https://arxiv.org/pdf/2305.17326", "opened": true, "what_it_states": "Thm 4.2: TCR minimiser under unit-norm constraint is (1/B)ZZ^T = I/d; M-MAE loss = L_MAE - lambda TCR (Eq. 11) not analysed at stationarity.", "difference": "No combined alignment + coding-rate stationarity, no saturation bound, no loss-at-stationarity formula."},
+        {"title": "Attention-Only White-Box Transformer via LeJEPA-Based Self-Supervised Pretraining (2026)", "url": "https://arxiv.org/pdf/2608.04213", "opened": true, "what_it_states": "Thm 1 and App. A.2: coding rate and SIGReg covariance term share optimum Sigma = I under tr(Sigma)=d; L = L_pred + alpha L_SIGReg (Eq. 19) not analysed.", "difference": "Our claim analyses the combined JEPA loss at every stationary point."},
+        {"title": "Information Flow in Self-Supervised Learning (Tan et al., 2023)", "url": "https://arxiv.org/html/2309.17281v3", "opened": true, "what_it_states": "Bounds on matrix MI / TCR in terms of loss value (Thms 4.3, 4.13, 4.17); identity maximises TCR (Prop 4.15).", "difference": "Bounds and isolated maximisers only."}
+      ],
+      "reason": "No source found giving the saturation E-eigenvalue formula, the bound L_pred < mu d/2, or L_cr as sum of psi(kappa_j) at stationary points of alignment + coding rate. Once (i) holds this is a direct diagonalisation; depth is a routine corollary, not a substantive result. NOT_FOUND is not a priority claim."
+    },
+    {
+      "claim": "(iv) Moments-only consequences at any output-stationary point: E and K commute, K <= I (every embedding eigenvalue at most 1), L_pred <= nu d/2, and L_mo = nu (d - ||K||_F^2).",
+      "verdict": "PARTLY_KNOWN",
+      "nearest_sources": [
+        {"title": "Contrastive and Non-Contrastive Self-Supervised Learning Recover Global and Local Spectral Embedding Methods (Balestriero and LeCun, NeurIPS 2022)", "url": "https://arxiv.org/pdf/2205.11508.pdf", "opened": true, "what_it_states": "Thm 1 (VICReg with squared variance term): optimum from eigendecomposition of I - 11^T/N - (gamma/alpha)(D-G) (Eq. 8); min L_VIC = alpha (K - ||lambda_{1:K}||_2^2).", "difference": "Same loss-value formula nu(d - ||K||_F^2) and eigenvalues <= 1, but only at the global minimiser of the nonparametric (free embedding) problem; ours holds at every output-stationary point of any architecture with a linear head."},
+        {"title": "The SSL Interplay: Augmentations, Inductive Bias, and Generalization (Cabannes et al., ICML 2023)", "url": "https://pdf.arxiv.org/pdf/2302.02774", "opened": true, "what_it_states": "Lemma 2: for beta*invariance + ||E[psi psi^T] - I||^2 the minimiser is psi_i = sqrt(mu_i) f_i with mu_i = 1 - beta + beta lambda_i (lambda_i in [0,1] eigenvalues of the augmentation operator T), so mu_i <= 1.", "difference": "Global minimiser in L2 function space; ours is every stationary point with a free last layer."}
+      ],
+      "reason": "The formulas are known at global optima of the VICReg-with-squared-variance loss; extending them to all output-stationary points is a routine corollary of (ii). Folklore depth."
+    },
+    {
+      "claim": "(v, moments-only) Level law with exchangeable views: for a unit eigenvector u of K with kappa>0 and r = Corr(u^T z, u^T z'), kappa = 1 - (1-r)/nu and r > 1 - nu; if no direction has r > 1 - nu, only K = 0 is output-stationary.",
+      "verdict": "PARTLY_KNOWN",
+      "nearest_sources": [
+        {"title": "The SSL Interplay: Augmentations, Inductive Bias, and Generalization (Cabannes et al., ICML 2023)", "url": "https://pdf.arxiv.org/pdf/2302.02774", "opened": true, "what_it_states": "Lemma 2: mu_i = 1 - beta + beta lambda_i, lambda_i = eigenvalue of the cross-view augmentation-averaging operator T = I - L/2; Lemma 3: modes with non-positive eigenvalue are dropped.", "difference": "With beta = 1/nu and lambda_i = r this is exactly kappa = 1 - (1-r)/nu and the threshold r > 1 - nu, at the global minimiser. Ours states it at every output-stationary point (incl. saddles) in terms of the learned direction's own view correlation."},
+        {"title": "Don't Fill Every Dimension: Spectral Anisotropic Anti-Collapse for Unknown-K Self-Supervised Clustering (Jin, Ye, Li, Zhao, Song, Dec 2026)", "url": "https://www.alphaxiv.org/abs/2612.spectral-anticollapse-self-supervised-clustering.pdf", "opened": true, "what_it_states": "Eq. 4 per-mode loss 2(1-rho_j) lambda_j + variance term; Prop 1 sigma* = min{1, 1/(4(1-rho_j))} for hinge-sqrt VICReg; Prop 2 threshold rho* = 1 - mu/2 for SpecVar.", "difference": "Same per-mode reduction 2 kappa (1-r) and correlation thresholds, but for hinge/linear variance terms, not the Frobenius moment loss."},
+        {"title": "What shapes the loss landscape of self-supervised learning? (Ziyin et al., ICLR 2023)", "url": "https://ntt-research.com/wp-content/uploads/2023/02/What-shapes-the-loss-landscape-of-self-supervised-learning.pdf", "opened": true, "what_it_states": "Prop 2 and Thm 3: collapse of a subspace when augmentation variance dominates data variance; complete collapse when all B eigenvalues <= 0.", "difference": "Collapse thresholds in augmentation-vs-data covariance for expanded losses; same phenomenon."}
+      ],
+      "reason": "The formula and threshold coincide with Cabannes et al. Lemma 2 after reparametrisation (beta = 1/nu); per-mode threshold phenomenon is standard. Only the 'every stationary point, any architecture' scope is new, and that follows trivially from (ii). Folklore."
+    },
+    {
+      "claim": "(v, coding rate) Level law with exchangeable views: kappa = mu/(4(1-r)) - 1/alpha with 1 - mu alpha/4 < r < 1; if no direction has r > 1 - mu alpha/4, only the fully collapsed K = 0 is output-stationary.",
+      "verdict": "PARTLY_KNOWN",
+      "nearest_sources": [
+        {"title": "Information Bottleneck for Gaussian Variables (Chechik et al., JMLR 2005)", "url": "https://jmlr2020.csail.mit.edu/papers/volume6/chechik05a/chechik05a.pdf", "opened": true, "what_it_states": "Thm 3.1: mode i is used only when beta > beta_i^c = 1/(1-lambda_i), lambda_i eigenvalues of Sigma_{x|y} Sigma_x^{-1}; norms ||A_i||^2 = (beta(1-lambda_i)-1)/(r_i lambda_i).", "difference": "Analogous log-det correlation-threshold law for a different objective (Gaussian IB); different formula."},
+        {"title": "Don't Fill Every Dimension (Jin et al., Dec 2026)", "url": "https://www.alphaxiv.org/abs/2612.spectral-anticollapse-self-supervised-clustering.pdf", "opened": true, "what_it_states": "Per-mode invariance term 2(1-rho)lambda and the 1/(4(1-rho)) form for hinge-sqrt VICReg (Prop 1).", "difference": "Not the coding rate; our formula with 1/alpha offset and threshold 1 - mu alpha/4 not there."},
+        {"title": "Self-Supervised Learning with an Information Maximization Criterion (CorInfoMax)", "url": "https://arxiv.org/pdf/2209.07999", "opened": true, "what_it_states": "Alignment + log det loss; collapse prevention argued qualitatively only.", "difference": "No threshold or level law."}
+      ],
+      "reason": "Exact formula and threshold not found in any opened source; the phenomenon (a direction is used only if its cross-view correlation beats a loss-dependent threshold; otherwise total collapse) is well known for VICReg, InfoNCE expansions and Gaussian IB. Given (i), it is a one-line per-mode computation (4(1-r)(1+alpha kappa) = mu alpha). Folklore depth; exact statement NOT located, so 'partly known' rests on the phenomenon, not the formula."
+    }
+  ],
+  "queries_run": [
+    "stationary points coding rate log det invariance loss self-supervised linear projector closed form covariance",
+    "VICReg stationary point condition linear last layer variance less than one covariance of embedding view correlation",
+    "total coding rate TCR invariance optimal eigenvalues water-filling augmentation correlation closed form EMP-SSL theory",
+    "\"coding rate\" self-supervised invariance term stationary point \"(I + \\alpha\" analysis theorem alignment error equals",
+    "maximum entropy coding MEC log det alignment self-supervised theoretical analysis optimal solution eigenvalues augmentation correlation",
+    "virial theorem scaling argument self-supervised learning loss stationary point embedding rescaling identity",
+    "VICReg closed-form solution linear model eigenvalues augmentation invariance spectral embedding Balestriero LeCun 2022 theorem",
+    "Cabannes SSL interplay VICReg closed form kernel variance loss stationary eigen decomposition",
+    "CorInfoMax log determinant correlative information maximization self-supervised analysis stationary point linear optimal solution",
+    "\"coding rate\" alignment regularized linear encoder optimal solution reverse water-filling self-supervised canonical correlation threshold collapse",
+    "theory self-supervised \"total coding rate\" invariance loss global optimum characterization eigenvalue per-mode correlation augmentation",
+    "Barlow Twins OR VICReg unconstrained features last layer stationary points analysis self-supervised all critical points characterized",
+    "Gaussian information bottleneck critical beta thresholds canonical correlation eigenvalues Chechik 2005",
+    "self-supervised log-det entropy regularizer plus alignment loss optimal embedding eigenvalues max(0 closed form two views linear Gaussian analysis",
+    "JEPA coding rate regularizer stationary points prediction error covariance embedding covariance identity 2026"
+  ],
+  "could_not_open": [
+    "https://hal.science/hal-05567552/document (Gaussian Joint Embeddings for Self-Supervised Representation Learning; bot-protection page)",
+    "https://arxiv.org/html/2411.01767v4 (Optimal Data Augmentations in SSL; Section 4 VICReg/Barlow theorems not reached in the fetched portion)",
+    "https://arxiv.org/pdf/2610.38012 opened but only first 100k chars read (scale-invariant learning virial law; not SSL)"
+  ],
+  "search_limits": "Did not open MCR2 (Yu et al. 2020), ReduNet, TCR/EMP-SSL or MEC (2210.11464) papers directly, Tian-Chen-Ganguli 2021 DirectPred, Shwartz-Ziv information-theoretic VICReg, Garrido et al. duality paper, or Ziyin's symmetry/conservation-law papers; only searched English web/arXiv; did not read appendices of Cabannes et al. or Balestriero-LeCun beyond fetched portions. Classical Epps-Pulley/BHEP literature judged irrelevant to this cluster and not searched."
+}

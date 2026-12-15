@@ -1,0 +1,155 @@
+{
+ "cluster": "C3",
+ "sub_claims": [
+  {
+   "claim": "Ingredient lemma. For a centred Gaussian projection of variance s the population Epps-Pulley value is S_G(s)=sqrt(2pi)[(1+2s)^(-1/2)-2(2+s)^(-1/2)+3^(-1/2)], and its slope obeys S_G'(s) >= -c0 with c0=sqrt(2pi)(1-2^(-3/2))=1.62040..., equality only at s=0 (so S_G(v)-S_G(w) >= -c0 (v-w) for 0<=w<=v).",
+   "verdict": "PARTLY_KNOWN",
+   "nearest_sources": [
+    {
+     "title": "KerJEPA: Kernel Discrepancies for Euclidean Self-Supervised Learning (Zimmermann et al., arXiv 2512.19605)",
+     "url": "https://arxiv.org/html/2512.19605v1",
+     "opened": true,
+     "what_it_states": "Prop. 1: the Epps-Pulley functional equals a Gaussian-kernel MMD^2 against a Gaussian target; Thm 7 writes SIGReg as a spherical average of 1D EP. Abstract mentions a closed-form high-dimensional limit of sliced MMDs (appendices E to G not reachable).",
+     "difference": "Does not write S_G(s) for a Gaussian input in the part read, and has no slope bound or constant c0. Given Prop. 1, S_G is the textbook MMD between two centred Gaussians."
+    },
+    {
+     "title": "LeJEPA: Provable and Scalable Self-Supervised Learning Without the Heuristics (Balestriero and LeCun, arXiv 2511.08544)",
+     "url": "https://arxiv.org/html/2511.08544v3",
+     "opened": true,
+     "what_it_states": "Claims bounded loss, gradient and curvature of the EP statistic (introduction; Section 4.2 text was not in the retrievable part).",
+     "difference": "Qualitative boundedness in the embeddings; no sharp constant in the variance variable, no statement that the steepest slope is at collapse."
+    },
+    {
+     "title": "VISReg: Variance-Invariance-Sketching Regularization for JEPA training (Wu, Balestriero, Levine, arXiv 2606.02572)",
+     "url": "https://arxiv.org/html/2606.02572",
+     "opened": true,
+     "what_it_states": "States qualitatively, with a simulation (Fig. 2), that the gradient of the Epps-Pulley test diminishes as the embedding collapses.",
+     "difference": "No formula. Consistent with ours (d/d sigma = 2 sigma S_G'(sigma^2) -> 0) but does not give c0 or the global slope bound."
+    },
+    {
+     "title": "The limit distribution of weighted L2-goodness-of-fit statistics under fixed alternatives (Baringhaus, Ebner, Henze, AISM 2017)",
+     "url": "https://www.ism.ac.jp/editsec/aism/pdf/s10463-016-0567-8.pdf",
+     "opened": true,
+     "what_it_states": "Example 1, eq. (13): fixed-alternative limit Delta_beta = integral |C(t)-exp(-t^2/2)|^2 weight dt for the BHEP/Epps-Pulley statistic, with closed forms for Laplace-type alternatives.",
+     "difference": "Classical statistic is standardised (location-scale invariant), so a normal with non-unit variance is not an alternative there; the scale dependence S_G(s) never arises."
+    }
+   ],
+   "reason": "No source found with the constant sqrt(2pi)(1-2^(-3/2)) or the slope inequality (searches on the constant in symbols and decimals returned nothing). But the closed form is a one-line Gaussian integral (equivalently a Gaussian-kernel MMD between N(0,s) and N(0,1), per KerJEPA Prop. 1) and the slope bound is a five-line calculus exercise. Depth: folklore-level; a specialist would not count it as a result on its own. I checked the constants and the closed form numerically (quadrature agrees to 1e-15; min slope on [0,50] is -1.6204013 at s=0). Note m51 prints kappa as 1.620415; the correct value is 1.620401."
+  },
+  {
+   "claim": "Drop rule and rank bound for Gaussian linear LeJEPA with population SIGReg: with mu_j the eigenvalues of Sigma^(-1/2) D Sigma^(-1/2) and theta = lam c0 /((1-lam) d), removing from W any canonical direction with mu_j >= theta strictly lowers the loss (m51: L(W)-L(W_t) >= (2t-t^2)(a mu - b kappa/d)|W Sigma p|^2), so every local and global minimiser ignores those directions and rank(W) <= #{j: mu_j < theta}.",
+   "verdict": "PARTLY_KNOWN",
+   "nearest_sources": [
+    {
+     "title": "Drive vs. Decay: On the Training Dynamics of Joint-Embedding Predictive Architectures (De Melo Costa et al., NeurIPS 2026, arXiv 2610.02344)",
+     "url": "https://arxiv.org/pdf/2610.02344",
+     "opened": true,
+     "what_it_states": "Per-mode stability ratio mu_i = gamma_i/sigma_i (eq. 6); Corollary 3.3, eq. (8): rank of the growing component W_+(t) <= r_tight = number of unstable modes (capped by d, N), from the gradient flow linearised at the collapsed point; states its results are local and 'say nothing about non-trivial equilibria elsewhere'. Table 3 treats SIGReg as a shift of the ratio (escape iff mu > 1 - rho/p_l); the derivation (Appendix J) was beyond the retrievable text.",
+     "difference": "Local, dynamical, EMA/stop-gradient JEPA with linear predictor; no Epps-Pulley closed form, no constant c0, no 1/d threshold seen, nothing about minimisers. Ours is a global and all-local-minimiser statement for the actual sliced EP functional with an explicit threshold."
+    },
+    {
+     "title": "What shapes the loss landscape of self-supervised learning? (Ziyin, Lubana, Ueda, Tanaka, arXiv 2210.00638)",
+     "url": "https://arxiv.org/pdf/2210.00638",
+     "opened": true,
+     "what_it_states": "Linear model, Gaussian data. Theorem 1 and Proposition 2: closed-form stationary points; direction i is collapsed at all stationary points iff a per-direction threshold holds (weighted InfoNCE: ((1-alpha)/N) c_i >= a_i; with weight decay + gamma); complete collapse iff all directions are below threshold; rank of every local minimum = min(m, d*), m = number of above-threshold directions.",
+     "difference": "Same shape of theorem (per-direction threshold valid at every stationary point, rank = count) but for the quartic landscape of contrastive/normalised losses, not SIGReg. There the count IS attained; no 1/d factor from slicing."
+    },
+    {
+     "title": "PEIRA: Learning Predictive Encoders through Inter-View Regressor Alignment (Arbel, Terver, Ponce, arXiv 2605.17671)",
+     "url": "https://arxiv.org/html/2605.17671",
+     "opened": true,
+     "what_it_states": "Propositions 4.1 to 4.4: equilibria align with canonical-correlation directions; a canonical direction survives only above a threshold on its correlation (c^2 >= 4 lambda for self-distillation; soft threshold max(sqrt(c)-lambda,0) for PEIRA; trivial solution unique if lambda >= sqrt(c_1)); global minimisers have rank r_max = number above threshold.",
+     "difference": "Threshold-on-canonical-correlation rule and rank count for a different regulariser (optimal linear regressor trace), no SIGReg analysis."
+    },
+    {
+     "title": "Understanding Dimensional Collapse in Contrastive Self-supervised Learning (Jing, Vincent, LeCun, Tian, arXiv 2110.09348)",
+     "url": "https://ar5iv.labs.arxiv.org/html/2110.09348",
+     "opened": true,
+     "what_it_states": "Theorem 1: linear InfoNCE gradient flow W' = W X with X = Sigma_0 - Sigma_1 (data minus augmentation covariance); directions where X has negative eigenvalues collapse.",
+     "difference": "Dynamics with X frozen, InfoNCE, no rank count or minimiser statement."
+    },
+    {
+     "title": "LeJEPA Features Are Not Isotropic, and Should Not Be (Das and Chaudhari, arXiv 2611.31216; the brief's 'Limits of SIGReg' arXiv id resolves to this paper)",
+     "url": "https://arxiv.org/pdf/2611.31216",
+     "opened": true,
+     "what_it_states": "Prop. B.1, eq. (11),(13): expected SIGReg statistic for N(0,Sigma) embeddings with r equal nonzero eigenvalues, perturbatively; the rank penalty 2(d-r)/(r(d+2)) falls as 1/d at fixed r/d; empirically SIGReg accepts batches of rank 75% of d.",
+     "difference": "Regulariser-only, perturbative near isotropy; no prediction term, no threshold on directions, no rank bound for minimisers."
+    }
+   ],
+   "reason": "The exact SIGReg statement (threshold lam c0/((1-lam)d) on the whitened unpredictability eigenvalues, valid at every local minimiser, with the explicit decrease inequality) was not found in any opened source. The phenomenon and the form of the result are established: unstable-mode count bounds rank (Drive vs Decay, local), and per-direction thresholds shared by all stationary points with rank = count in Gaussian linear SSL (Ziyin et al.; PEIRA for canonical correlations). Depth: once the slope lemma is noted the proof is about ten lines (orthogonal split of trace and variance, average over the sphere). A competent specialist would call it a straightforward but genuine instance; the new content is the SIGReg-specific constant, the 1/d from slicing, and that it holds beyond the linearisation. Not a deep theorem."
+  },
+  {
+   "claim": "Competition (shielding) inequality: for F(C)=E_u S_G(u^T C u), (d/dc) F(C + c e e^T) > -c0/d whenever (C,c) != (0,0), with equality exactly at complete collapse; i.e. the SIGReg reward per unit variance for a new embedding direction is largest at collapse and strictly smaller once anything else is embedded.",
+   "verdict": "PARTLY_KNOWN",
+   "nearest_sources": [
+    {
+     "title": "Understanding Feature Learning Dynamics in Isotropic Regularizers via BHEP Statistics (Lee and Lee, ICML 2026 HiLD workshop)",
+     "url": "https://icml.cc/virtual/2026/72453",
+     "opened": true,
+     "what_it_states": "Abstract only (OpenReview full text blocked): for an unsliced BHEP proxy of SIGReg, closed-form eigenvalue ODEs; 'early saturation of the top features sharply weakens the driving force for later features', explaining stepwise delays, with stable convergence to isotropy.",
+     "difference": "Dynamical statement for a BHEP surrogate without random projections and (apparently) without a prediction term; ours is a static exact inequality for the sliced functional. Same qualitative phenomenon."
+    },
+    {
+     "title": "The Content-Geometry Tradeoff in World Models: When JEPA Learns Latent Maps (Ren et al., arXiv 2611.35007)",
+     "url": "https://arxiv.org/html/2611.35007",
+     "opened": true,
+     "what_it_states": "Proposition A.2 (sliced variance floor SVReg, one latent coordinate): growth rate of a newcomer mode into a latent held by another; without stop-gradient 'whichever factor fills the latent first can keep it'.",
+     "difference": "Different regulariser (one-sided variance floor), capacity-limited single coordinate; not the EP functional, no -c0/d bound."
+    }
+   ],
+   "reason": "The qualitative effect (already-learned features reduce the isotropy regulariser's drive on later ones) is published for a BHEP proxy. The exact inequality for the sliced EP functional was not found, but it is an immediate corollary of the slope lemma (differentiate under E_u). Depth: a two-line consequence; folklore-level."
+  },
+  {
+   "claim": "Counterexample to attainment of the rank bound: d=n=2, Sigma=I, D=diag(0,mu_2), a=(1-lam)mu_2/lam in [0.77,0.81] (< c0/2=0.8102, e.g. lam=1/2, canonical correlation 0.6). Both data directions are strict descent directions at W=0 and x_2 alone would be learned, yet every global minimiser has W e_2=0 and rank exactly 1; numerically the same holds for all a > 0.3284.",
+   "verdict": "NOT_FOUND",
+   "nearest_sources": [
+    {
+     "title": "Drive vs. Decay: On the Training Dynamics of Joint-Embedding Predictive Architectures (De Melo Costa et al., NeurIPS 2026, arXiv 2610.02344)",
+     "url": "https://arxiv.org/pdf/2610.02344",
+     "opened": true,
+     "what_it_states": "Appendix C: r_tight 'is therefore an upper bound and not a prediction of ERank'; for the fixed-predictor linear flow 'the fastest escaping mode eventually dominates and the effective rank relaxes toward one (Appendix I.8)'; empirical correlation, not equality, between the unstable count and effective rank.",
+     "difference": "Non-attainment is acknowledged, but as a dynamical/empirical fact for a different (EMA, stop-gradient) flow. No statement about global minimisers of a SIGReg loss, no explicit example."
+    },
+    {
+     "title": "What shapes the loss landscape of self-supervised learning? (Ziyin, Lubana, Ueda, Tanaka, arXiv 2210.00638)",
+     "url": "https://arxiv.org/pdf/2210.00638",
+     "opened": true,
+     "what_it_states": "Proposition 2: for the contrastive-type quartic landscape every local minimum reaches the maximal rank min(m, d*).",
+     "difference": "Opposite behaviour: there the above-threshold count is attained when capacity allows. Shows our strictness is specific to the sliced EP regulariser."
+    },
+    {
+     "title": "Understanding Feature Learning Dynamics in Isotropic Regularizers via BHEP Statistics (Lee and Lee, ICML 2026 HiLD workshop)",
+     "url": "https://icml.cc/virtual/2026/72453",
+     "opened": true,
+     "what_it_states": "Abstract: training with the BHEP proxy 'still converges stably to isotropy'.",
+     "difference": "No prediction term in the conclusion; our example has a non-isotropic, rank-deficient global optimum."
+    }
+   ],
+   "reason": "No source gives an explicit model where the SIGReg global optimum has rank strictly below the number of modes unstable at collapse with spare embedding capacity, nor the window [0.77,0.81] or the numerical threshold 0.3284. This is the most substantive item of the cluster: a small but non-trivial case analysis (three cases with explicit numerical margins), not a one-liner, though it is a 2x2 toy. I reproduced it numerically for a=0.8: 40 random restarts of BFGS on J(W) give min J=0.09846 at singular values (1.3386, 0), c1*=1.7918, column 2 of W zero, against J(0)=0.4089. NOT_FOUND is not a priority claim; the gap between 'unstable at collapse' and 'used at the optimum' is expected by anyone who knows the regulariser is non-separable."
+  }
+ ],
+ "queries_run": [
+  "\"Drive vs. Decay\" JEPA linearised gradient flow per-mode stability ratio unstable modes rank arXiv 2610.02344",
+  "\"Limits of SIGReg\" arXiv 2611.31216 rank-r LeJEPA linear",
+  "\"Understanding Feature Learning Dynamics in Isotropic Regularizers via BHEP Statistics\"",
+  "SIGReg linear encoder Gaussian data closed form Epps-Pulley collapse threshold canonical correlation rank of minimizer LeJEPA theory",
+  "Epps-Pulley statistic Gaussian alternative closed form \"(1+2\" variance population limit BHEP fixed alternative normal with different variance",
+  "LeJEPA SIGReg dimensional collapse theory linear model \"random projections\" gradient at collapse scales 1/d threshold directions learned rank deficient optimum",
+  "\"SIGReg\" OR \"LeJEPA\" linear encoder theory \"canonical correlation\" OR \"generalized eigenvalue\" threshold \"rank\" minimizer Gaussian 2026 arXiv",
+  "sliced Epps-Pulley regularizer \"under-uses\" OR \"dimensional collapse\" SIGReg analysis \"spherical average\" embedded directions shield remaining directions effective rank LeJEPA collapse proof",
+  "Ziyin \"What shapes the loss landscape of self-supervised learning\" collapse threshold linear dimensional collapse eigenvalue condition",
+  "LeJEPA SIGReg theory 2026 arXiv \"linear\" \"Gaussian\" closed-form loss landscape \"partial collapse\" OR \"dimensional collapse\" threshold lambda \"Epps-Pulley\" population analysis stationary points",
+  "Jing Vincent LeCun Tian \"Understanding Dimensional Collapse in Contrastive Self-supervised Learning\" theorem augmentation covariance larger than data covariance directions collapse linear",
+  "\"Epps-Pulley\" OR \"SIGReg\" \"1 - 2^{-3/2}\" OR \"1-2^{-3/2}\" OR \"1.6204\" OR \"0.4089\" slope variance collapse Gaussian",
+  "Lee \"Feature Learning Dynamics in Isotropic Regularizers via BHEP Statistics\" LeJEPA SIGReg eigenvalue ODE stepwise saturation top features weaken driving force",
+  "SIGReg \"does not\" use all dimensions OR \"rank\" \"upper bound\" linear LeJEPA global minimizer \"predictable\" feature dropped Gaussian toy \"competition\" regularizer sliced average embedding dimension"
+ ],
+ "could_not_open": [
+  "https://openreview.net/forum?id=28Lu8kziKP (BHEP workshop paper full text: browser-verification page; only the ICML abstract page was read)",
+  "Drive vs. Decay Appendix J and I.8 (SIGReg dose on the stability ratio; mode dominance): beyond the 120k characters the fetcher returns for https://arxiv.org/pdf/2610.02344 and https://arxiv.org/html/2610.02344v1",
+  "LeJEPA Section 4.2 and Appendix B (exact bounded-gradient/curvature statements): not in the retrievable part of https://arxiv.org/html/2511.08544v3",
+  "KerJEPA appendices E to G (closed-form sliced MMD limits): truncated in https://arxiv.org/html/2512.19605v1",
+  "https://arxiv.org/abs/2210.00638 gave abstract only; the PDF was read instead"
+ ],
+ "search_limits": "About 25 minutes; web search (US index) plus a fetch tool that summarises pages through a small model and truncates at about 120k characters, so theorem statements are reported second-hand and long appendices were missed. Direct download from arXiv was not permitted in this environment. Not opened: Tian, Chen, Ganguli 2021 (DirectPred); Epps and Pulley 1983; Baringhaus and Henze 1988; Henze and Wagner 1997; Simon et al. 2023 (stepwise SSL); VICReg/Barlow Twins CCA papers; MCR2/TCR; Littwin et al. No search of OpenReview submissions, NeurIPS 2026 workshop papers, Semantic Scholar citation graphs of LeJEPA, or non-English sources. Other search hits opened and found irrelevant to these claims: SADL (2611.21596), lambda-JEPA (2609.35288), Weak-SIGReg (2603.05924), a SIGReg tutorial blog (rezabyt.github.io), arXiv 2602.17779. The brief's lead 'Limits of SIGReg (arXiv 2611.31216)' resolves on arXiv to Das and Chaudhari, 'LeJEPA Features Are Not Isotropic, and Should Not Be'; the NeurIPS paper 'Limits of SIGReg for Label-Free Model Selection' (neurips.cc/virtual/2026/162774) appeared in results but was not opened."
+}

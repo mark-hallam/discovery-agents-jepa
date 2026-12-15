@@ -1,0 +1,19 @@
+{"result": "m05/R1", "referee": "refO",
+ "numeric_attack": {"tests_run": 1863, "counterexample_found": false, "detail": "attack.py: (a) quadrature vs closed form at 8 v values to ~1e-25; (b) symbolic identity at rational points, rho monotone/positive on grid to v=1e12; (c),(d) 300 random PSD Sigma (d up to 40, rank-1, scalar, Sigma=0, near-I) with MC sphere averages and exact d=2 quadrature; (e) threshold for all 14<=r<d up to d=1e9, r=13 fails at large d, MC SIGReg comparison, sampled probe risks 0 and 0.9994. No failures."},
+ "proof": {"verdict": "correct", "first_error": "none", "gaps": ["(e) needs d>=15 for 'every pair 14<=r<d' to be non-vacuous (implicit, harmless)"], "citations_relied_on_unverified": []},
+ "coq": {"what_coq_proves_plain": "For real v>=0 with g, rho as in the statement: g(v)=rho(v)(v-1)^2; rho>0; rho non-increasing; g>=0; g=0 iff v=1; g(v)<=g(0)(v-1)^2; rho(L)(v-1)^2<=g(v) for 0<=v<=L; rho(1)=1/(12 sqrt3); the same sandwich summed over any finite list of nonnegative values; and g(0)*2(d-r)/(r(d+2)) < g(2) for all real 14<=r<=d. Standard axioms only.", "covers": "core", "fidelity_issues": []},
+ "parts": [
+  {"part": "(a) closed form S(u)=sqrt(2pi) g(u^T Sigma u)", "status": "written_proof_checked_by_referee"},
+  {"part": "(b) factorisation g=rho(v-1)^2, rho>0 decreasing, two-sided bound", "status": "machine_checked"},
+  {"part": "(c) scale/shape sandwich for population SIGReg with equality cases", "status": "written_proof_checked_by_referee"},
+  {"part": "(d) trace-normalised participation-ratio sandwich", "status": "written_proof_checked_by_referee"},
+  {"part": "(e) numerical threshold for c=sqrt2, r>=14", "status": "machine_checked"},
+  {"part": "(e) SIGReg values of A_c, B_r, L_pred=0, probe risks 0 vs 1, ranking reversal", "status": "written_proof_checked_by_referee"}
+ ],
+ "objections": [
+  {"claim": "Threshold r>=14 in (e) might be loose or wrong at the edge", "test": "attack.py: condition holds for all 14<=r<d up to d=1e9; r=13 at d=1e6 gives 2rho(0)(d-r)/(r(d+2)) > g(2)", "outcome": "refuted"},
+  {"claim": "Lower bound with rho(lambda_max) might fail for rank-deficient or Sigma=0 cases", "test": "attack.py kinds 2 and 3 plus exact d=2 quadrature at (0,0),(3,0)", "outcome": "refuted"}
+ ],
+ "overall": "PASS",
+ "narrowed_statement": "",
+ "one_line_reason": "No counterexample in 1863 checks; every proof step re-derived and correct; Coq faithfully proves the factorisation, monotonicity, pointwise/finite-slice sandwich and the numeric core of the reversal."}

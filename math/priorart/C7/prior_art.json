@@ -1,0 +1,96 @@
+{
+  "cluster": "C7",
+  "sub_claims": [
+    {
+      "claim": "S1 (closed form, identity predictor). For L(W) = tr(W D W^T) - (mu/2) log det(I + alpha W Sigma W^T), the global minimum is sum_{j<=d} h(m_j); at every minimiser Cov(z) has eigenvalues v_j = max(0, mu/(2 m_j) - 1/alpha), where m_j are the generalised eigenvalues of (D, Sigma) (equivalently m_j = 2(1 - rho_j), rho_j eigenvalues of the symmetrised whitened cross-moment), and the row space is spanned by the r bottom generalised eigenvectors (top canonical directions).",
+      "verdict": "PARTLY_KNOWN",
+      "nearest_sources": [
+        {"title": "Joint-Embedding vs Reconstruction: Provable Benefits of Latent Space Prediction for SSL (Van Assel et al.)", "url": "https://arxiv.org/html/2505.12477v2", "opened": true, "what_it_states": "Closed form for linear joint embedding: minimise alignment tr(W Sigma_aug W^T) under the hard whitening constraint W S W^T = I_k; minimiser W* = T P_k^T (X^T X/n + Sigma)^{-1/2} (eq. 12), i.e. a generalised eigenproblem of alignment versus second moment.", "difference": "Hard constraint, no log det; gives the subspace but not the variance profile, rank law or value."},
+        {"title": "On the numeric stability of the SFA implementation sfa-tk (linear slow feature analysis)", "url": "https://arxiv.org/pdf/0912.1064", "opened": true, "what_it_states": "Linear SFA solves C' w = lambda B w with C' = E[xdot xdot^T], B = Cov (eq. 14), keeping the smallest lambda (slowest) directions.", "difference": "Same subspace (bottom generalised eigenvectors of (D, Sigma)) under a hard unit-variance constraint; no log det, no variance profile."},
+        {"title": "Telatar, Capacity of multi-antenna Gaussian channels", "url": "https://ocw.mit.edu/courses/18-996-random-matrix-theory-and-its-applications-spring-2004/1738feb82c3c51937590ab882fc69473_telatar_capacity.pdf", "opened": true, "what_it_states": "Sec. 3.2: max log det(I + H Q H^*) s.t. tr Q <= P has Q diagonal in the eigenbasis of H^*H with Q_ii = (mu - lambda_i^{-1})^+ (water-filling).", "difference": "Setting Q' = M^{1/2} V^T V M^{1/2} turns the Lagrangian form of the JEPA loss into exactly this problem with per-mode noise m_i/alpha, giving v_i = (level/m_i - 1/alpha)^+; the JEPA version adds the rank-d cap and the fixed Lagrange weight. A routine corollary."},
+        {"title": "Contrastive and Non-Contrastive SSL Recover Global and Local Spectral Embedding Methods (Balestriero and LeCun 2022)", "url": "https://ar5iv.labs.arxiv.org/html/2205.11508", "opened": true, "what_it_states": "Theorem 3: linear VICReg optimum is the top-K eigenvectors of a generalised (Laplacian versus covariance) eigenproblem, closed form eq. 12.", "difference": "VICReg, not coding rate; no water-filling variances."},
+        {"title": "Matrix Information Theory for SSL (Zhang et al.)", "url": "https://arxiv.org/pdf/2305.17326", "opened": true, "what_it_states": "Thm 4.2: TCR (log det) alone under unit-norm constraint is minimised by ZZ^T/B = I/d; no joint optimum with alignment, no linear encoder.", "difference": "Our objective couples log det with the invariance term over a linear encoder."},
+        {"title": "Self-Supervised Learning with an Information Maximization Criterion (CorInfoMax)", "url": "https://proceedings.neurips.cc/paper_files/paper/2022/file/e4cd50120b6d7e8daff1749d6bbaa889-Paper-Conference.pdf", "opened": true, "what_it_states": "Objective log det(R1 + eps I) + log det(R2 + eps I) - (2/eps) E||z1 - z2||^2 (eq. 4), essentially the same loss; no optimality analysis of a linear encoder.", "difference": "Same loss family is used in practice; closed-form minimiser not given."}
+      ],
+      "reason": "Not found stated for the JEPA/SSL loss in any opened source, but it is the composition of two classical facts: the SFA/CCA generalised eigenproblem (subspace) and MIMO log-det water-filling (variances), glued by a von Neumann / Ky Fan trace inequality. The CorInfoMax loss is essentially this objective, so a specialist would consider the linear optimum folklore-level. Depth: a careful exercise (a page of matrix analysis), not a substantive new theorem."
+    },
+    {
+      "claim": "S2 (threshold and rank law). Mode j is active iff m_j < mu alpha/2, i.e. rho_j > 1 - mu alpha/4 for exchangeable views; W = 0 is the unique minimiser iff rho_1 <= 1 - mu alpha/4; rank = min(d, #active); the loss is unbounded below if some direction is perfectly predictable (m_1 = 0, rho = 1); at the optimum the prediction-error eigenvalues are mu/2 - m_j/alpha.",
+      "verdict": "PARTLY_KNOWN",
+      "nearest_sources": [
+        {"title": "Information Bottleneck for Gaussian Variables (Chechik et al., JMLR 2005)", "url": "https://people.kth.se/~mflierl/EQ2845/chechik05a.pdf", "opened": true, "what_it_states": "Thm 3.1: optimal GIB projection uses CCA eigenvectors that switch on at critical values beta_i^c = 1/(1 - lambda_i), lambda_i = 1 - rho_i^2, with continuously growing row norms alpha_i.", "difference": "Same phenomenon (canonical modes switching on at per-mode thresholds, rank set by trade-off parameter), different objective and constants."},
+        {"title": "What Should an Information Bottleneck Encoder Learn? Separating Representation Learning from Rate Control", "url": "https://arxiv.org/pdf/2610.36255", "opened": true, "what_it_states": "Prop. 1: GIB with log-det rate, alpha_i^2 = [beta rho_i^2 - 1]_+ / (1 - rho_i^2), active iff beta > 1/rho_i^2.", "difference": "Positive-part threshold on canonical correlations of the same shape; different objective and threshold constant."},
+        {"title": "Drive vs. Decay: Training dynamics of JEPAs", "url": "https://arxiv.org/html/2610.02344", "opened": true, "what_it_states": "Local escape conditions from collapse for SIGReg, VICReg, weight decay, identity predictor (Table 3); no log-det, no global minimiser.", "difference": "Local dynamic thresholds versus our exact global threshold for log det."}
+      ],
+      "reason": "The specific constant 1 - mu alpha/4 was not found, but it is a one-line consequence of S1 (gamma_m'(0) = m - mu alpha/2). The phenomenon (canonical modes activating at thresholds of a trade-off parameter) is classical via the Gaussian IB. Unboundedness at rho = 1 is immediate. Folklore-level corollary."
+    },
+    {
+      "claim": "S3 (contrast with PCA). In the additive-noise two-view model x = s + e, x' = s + e', the active modes are ranked by canonical correlation a_i/(a_i + b_i) (an SNR), not by variance; with isotropic noise N = sigma^2 I the minimiser row space is exactly the top principal subspace with v_j = max(0, mu t_j/(4 sigma^2) - 1/alpha) (affinely rescaled truncated PCA); anisotropic noise gives explicit examples where JEPA and PCA pick orthogonal directions.",
+      "verdict": "PARTLY_KNOWN",
+      "nearest_sources": [
+        {"title": "Joint-Embedding vs Reconstruction (Van Assel et al.)", "url": "https://arxiv.org/html/2505.12477v2", "opened": true, "what_it_states": "Closed forms showing joint embedding and reconstruction pick different subspaces depending on augmentation/noise alignment with irrelevant high-variance features.", "difference": "Same qualitative message for hard-whitening JE; ours is for the log-det loss and gives variances."},
+        {"title": "Information Bottleneck for Gaussian Variables (Chechik et al.)", "url": "https://people.kth.se/~mflierl/EQ2845/chechik05a.pdf", "opened": true, "what_it_states": "Optimal directions are CCA directions, not PCA directions.", "difference": "Different objective."}
+      ],
+      "reason": "That CCA/SFA directions equal PCA directions under isotropic noise and differ otherwise is textbook; the variance formula is a substitution into S1. Short exercise."
+    },
+    {
+      "claim": "S4 (trained linear predictor). With a learned P and symmetric cross-moment, the per-mode cost drops from 2(1 - rho) to 1 - rho^2, modes are ranked by |rho| (anti-correlated modes become usable), min value sum h(1 - rho_(j)^2), Cov(z) spectrum max(0, mu/(2(1 - rho^2)) - 1/alpha), r_B >= r_A and min F_B <= min F_A; for general C a lower bound with singular values holds; explicit examples where PCA, identity-predictor and trained-predictor JEPA pick three orthogonal directions, or identity collapses while trained predictor keeps an anti-correlated mode.",
+      "verdict": "NOT_FOUND",
+      "nearest_sources": [
+        {"title": "PEIRA: Learning Predictive Encoders through Inter-View Regressor Alignment", "url": "https://arxiv.org/html/2605.17671", "opened": true, "what_it_states": "Props 4.3-4.4: with an optimal ridge predictor and norm penalty, minimisers are thresholded canonical directions with filter max(sqrt(c) - lambda, 0)^{1/2}; minimisers contain only positively correlated components; negative-sign components appear in self-distillation equilibria.", "difference": "No log det, no identity-versus-trained comparison, different filter; our claim says a trained predictor admits anti-correlated modes at cost 1 - rho^2."},
+        {"title": "Information Bottleneck for Gaussian Variables (Chechik et al.)", "url": "https://people.kth.se/~mflierl/EQ2845/chechik05a.pdf", "opened": true, "what_it_states": "Thresholds depend on 1 - rho^2 (lambda_i), i.e. modes ranked by |rho|.", "difference": "Different objective; no predictor."},
+        {"title": "Drive vs. Decay", "url": "https://arxiv.org/html/2610.02344", "opened": true, "what_it_states": "Identity-predictor escape condition and empirical evidence that freezing the predictor causes collapse.", "difference": "Local/empirical, no global minimiser."}
+      ],
+      "reason": "No source opened states this comparison for any log-det JEPA loss. Ingredients are classical (optimal linear regression residual 1 - rho^2; same trace and water-filling argument as S1). The reduction for general C uses singular-value interlacing. Depth: modest; the identity-versus-trained contrast (rho versus |rho|) is the most quotable part, but a specialist could derive it in an afternoon."
+    },
+    {
+      "claim": "S5 (non-symmetric counterexample). For a rotation pair E[x' x^T] = rho R_theta, d = 1, the trained-predictor optimum is h(1 - rho^2 cos^2 theta), strictly above the singular-value bound h(1 - rho^2); at theta = pi/2 and mu alpha <= 2 complete collapse is the unique optimum even for deterministic rotation dynamics (rho = 1).",
+      "verdict": "NOT_FOUND",
+      "nearest_sources": [
+        {"title": "Drive vs. Decay", "url": "https://arxiv.org/html/2610.02344", "opened": true, "what_it_states": "Per-mode linear stability analysis of JEPA; no rotation counterexample for log det.", "difference": "Ours is an exact global statement for a d = 1 rotation."}
+      ],
+      "reason": "Not found, but it is a d = 1 calculation (w^T R_theta w = cos theta |w|^2). The idea that a 1-d linear predictor cannot capture rotational (complex-eigenvalue) dynamics is folklore and is in the spirit of the Koopman-invariant JEPA paper (arXiv 2511.09783, not opened here). Low depth."
+    },
+    {
+      "claim": "S6 (critical coupling). For the trained predictor at mu alpha = 2, the optimal coding rate (1/2) log det(I + alpha Cov(z)) equals -(1/2) sum_j log(1 - rho_j^2) (the Gaussian mutual information between views when d = n) and L_pred = (1/alpha) sum rho_j^2.",
+      "verdict": "NOT_FOUND",
+      "nearest_sources": [
+        {"title": "What Should an Information Bottleneck Encoder Learn?", "url": "https://arxiv.org/pdf/2610.36255", "opened": true, "what_it_states": "Prop. 2 uses the classical Gaussian formula I = -(1/2) sum log(1 - rho_i^2) over canonical correlations.", "difference": "The formula is classical; the identity with the JEPA optimum at mu alpha = 2 is not stated there."}
+      ],
+      "reason": "Algebraic identity obtained by substituting mu alpha = 2 into S4's variances; the MI formula is classical (Gelfand-Yaglom). Cute observation, folklore-level depth."
+    },
+    {
+      "claim": "S7 (moments-only regulariser). With Omega = nu ||W Sigma W^T - I||_F^2 the same structure holds with per-mode variance max(1 - c/(2 nu), 0), threshold c < 2 nu, value c - c^2/(4 nu).",
+      "verdict": "PARTLY_KNOWN",
+      "nearest_sources": [
+        {"title": "Contrastive and Non-Contrastive SSL Recover Global and Local Spectral Embedding Methods", "url": "https://ar5iv.labs.arxiv.org/html/2205.11508", "opened": true, "what_it_states": "Thm 3 / eq. 12: linear VICReg optimum W* = Cov(X)^{-1}(Cov(X) - (gamma/(alpha N)) X^T L X)^{1/2}, a generalised eigenproblem with linearly shrunk eigenvalues.", "difference": "Same mechanism (variances shrink linearly in the alignment cost); our version states the positive-part threshold explicitly."},
+        {"title": "On the Stepwise Nature of Self-Supervised Learning", "url": "https://arxiv.org/pdf/2303.15438v2.pdf", "opened": true, "what_it_states": "Linear Barlow Twins ||W Gamma W^T - I||_F^2: converged W has embedding eigenvalues 1 on top-d modes with gamma_j > 0 (Def. 4.2, Prop 4.3).", "difference": "Different loss (cross-correlation only, no separate alignment term)."}
+      ],
+      "reason": "The agent itself presents this half as known; it is the VICReg-type linear optimum with the scalar quadratic solved per mode. Routine."
+    }
+  ],
+  "queries_run": [
+    "coding rate log det regularizer invariance loss linear encoder global minimizer canonical correlation water-filling self-supervised",
+    "TCR total coding rate self-supervised invariance closed form optimal representation eigenvalues reverse water-filling",
+    "Gaussian information bottleneck Chechik critical beta canonical correlation analysis optimal projection",
+    "Matrix Information Theory for Self-Supervised Learning log det linear closed form optimal",
+    "linear self-supervised learning log-determinant objective optimum generalized eigenvalue problem spectral closed form collapse threshold rank regularization strength",
+    "maximal coding rate reduction linear encoder two views augmentation closed form minimizer canonical correlation",
+    "slow feature analysis generalized eigenvalue problem smallest eigenvalues covariance unit variance decorrelation constraint",
+    "Van Assel joint embedding reconstruction closed form linear 2505.12477",
+    "coding rate invariance self-supervised linear model theoretical analysis optimal solution eigenvalues water-filling EMP-SSL theory",
+    "linear JEPA log det regularizer closed form canonical correlation collapse threshold predictor",
+    "Maximum Entropy Coding self-supervised log det cross-covariance linear analysis optimal",
+    "maximize log det(I + W Sigma W^T) minus tr(W D W^T) generalized eigenvectors water-filling optimal linear transform closed form",
+    "Telatar capacity multi-antenna Gaussian channels water-filling log det trace constraint optimal covariance eigenvectors",
+    "Balestriero LeCun 2022 Contrastive and Non-Contrastive SSL Recover Global and Local Spectral Embedding Methods VICReg closed form",
+    "On the Stepwise Nature of Self-Supervised Learning Barlow Twins linear closed form eigenvalues",
+    "linear projection maximizing mutual information between two Gaussian views canonical correlation -1/2 log(1-rho^2)",
+    "self-supervised linear encoder log det variance regularizer alignment canonical correlation global optimum theorem soft whitening rank collapse 2025 2026"
+  ],
+  "could_not_open": [
+    "Van Assel et al. 2505.12477: only the closed-form fragments (eq. 12, App. A.1) were readable; the definition of P_k was not seen",
+    "Several long pages were read only in their first 100k characters (2608.08309, 2609.35288, 2605.17671, 2610.02344, 2205.11508, 2305.17326)"
+  ],
+  "search_limits": "Did not open: MCR2 original (Yu et al. 2020) and 'A Global Geometric Analysis of MCR2' (2406.01909), EMP-SSL/TCR papers, Maximum Entropy Coding (2210.11464), Explicit MI maximisation (2409.04747), Littwin et al. 2407.03475, Koopman JEPA 2511.09783, Dynamical Components Analysis / past-future IB (log-det predictive-information objectives for linear projections), Information Flow in SSL (2309.17281), 'From Common Information to CCA' (2610.28978), and the white-box LeJEPA paper (2608.04213). No Google Scholar or citation-graph search; no textbook check (e.g. Cover and Thomas, Palomar MIMO surveys) for the weighted-power water-filling with rank cap. The classical statistics leads (Epps-Pulley, BHEP, energy tests) are irrelevant to this cluster and were not searched."
+}

@@ -1,0 +1,75 @@
+ok   (i) S(u)=sqrt(2pi)F(beta^2), beta=0.0 0.0
+ok   (i) S(u)=sqrt(2pi)F(beta^2), beta=0.1 1.3238408348760611e-10
+ok   (i) S(u)=sqrt(2pi)F(beta^2), beta=0.35 3.5893826586783983e-06
+ok   (i) S(u)=sqrt(2pi)F(beta^2), beta=0.6 0.0004106374015347894
+ok   (i) S(u)=sqrt(2pi)F(beta^2), beta=0.85 0.014433285583039761
+ok   (i) S(u)=sqrt(2pi)F(beta^2), beta=1.0 0.10935737610379374
+ok   F(0)=0 
+ok   Cov(z)=I (Monte Carlo) 
+ok   (i) Monte Carlo of the model, d=3 a=0.9 (np.float64(0.023874014236130392), np.float64(0.023946423283922706))
+ok   (ii) d=2 direct average over the circle 
+ok   (ii) d=3 direct average (u_1 uniform on [-1,1]) 
+ok   (ii) W_d(0)=0 and W_d(a)>0 
+M = 4.125276884902161013002971517399095407814
+ok   M <= 4.13 
+ok   (iii) |sqrt(2pi)F(x)-c x^4| <= M x^5 on a grid of (0,1] 0.09632957573880435
+ok   pointwise |h(bt)+ (bt)^4/12| <= b^6 Theta(t) 
+ok   Beta moments d=1 
+ok   (iii) |W_d(a) - c a^8 m4(d)| <= M a^10 m5(d), d=1 a=0.3 (9.901607472635321e-07, 8.547539819469534e-07)
+ok   (iii) |W_d(a) - c a^8 m4(d)| <= M a^10 m5(d), d=1 a=0.7 (0.0018248387794181694, 0.0007510267657189115)
+ok   (iii) |W_d(a) - c a^8 m4(d)| <= M a^10 m5(d), d=1 a=1.0 (0.10935737610379374, 0.013027800364989387)
+ok   Beta moments d=2 
+ok   (iii) |W_d(a) - c a^8 m4(d)| <= M a^10 m5(d), d=2 a=0.3 (2.667761367476724e-07, 2.3372179193862007e-07)
+ok   (iii) |W_d(a) - c a^8 m4(d)| <= M a^10 m5(d), d=2 a=0.7 (0.0004554599948187488, 0.00020535888125126485)
+ok   (iii) |W_d(a) - c a^8 m4(d)| <= M a^10 m5(d), d=2 a=1.0 (0.023897169384328655, 0.0035622891623017855)
+ok   Beta moments d=3 
+ok   (iii) |W_d(a) - c a^8 m4(d)| <= M a^10 m5(d), d=3 a=0.3 (1.0710006398101989e-07, 9.49726646607726e-08)
+ok   (iii) |W_d(a) - c a^8 m4(d)| <= M a^10 m5(d), d=3 a=0.7 (0.00017166000754802651, 8.344741841321238e-05)
+ok   (iii) |W_d(a) - c a^8 m4(d)| <= M a^10 m5(d), d=3 a=1.0 (0.008049670143189526, 0.0014475333738877096)
+ok   Beta moments d=7 
+ok   (iii) |W_d(a) - c a^8 m4(d)| <= M a^10 m5(d), d=7 a=0.3 (1.087728058200636e-08, 9.962167621759364e-09)
+ok   (iii) |W_d(a) - c a^8 m4(d)| <= M a^10 m5(d), d=7 a=0.7 (1.4722533098320898e-05, 8.75322570767962e-06)
+ok   (iii) |W_d(a) - c a^8 m4(d)| <= M a^10 m5(d), d=7 a=1.0 (0.000508379196911244, 0.0001518391650931164)
+ok   Beta moments d=16 
+ok   (iii) |W_d(a) - c a^8 m4(d)| <= M a^10 m5(d), d=16 a=0.3 (7.480462162112884e-10, 7.082478543594548e-10)
+ok   (iii) |W_d(a) - c a^8 m4(d)| <= M a^10 m5(d), d=16 a=0.7 (8.53390358642285e-07, 6.22299640155348e-07)
+ok   (iii) |W_d(a) - c a^8 m4(d)| <= M a^10 m5(d), d=16 a=1.0 (2.1829142431025467e-05, 1.0794815643338743e-05)
+ok   Beta moments d=64 
+ok   (iii) |W_d(a) - c a^8 m4(d)| <= M a^10 m5(d), d=64 a=0.3 (4.5452150712213375e-12, 4.463746981257068e-12)
+ok   (iii) |W_d(a) - c a^8 m4(d)| <= M a^10 m5(d), d=64 a=0.7 (4.3374077580824326e-09, 3.922056555600933e-09)
+ok   (iii) |W_d(a) - c a^8 m4(d)| <= M a^10 m5(d), d=64 a=1.0 (8.407178537849524e-08, 6.803455237398368e-08)
+ok   Beta moments d=256 
+ok   (iii) |W_d(a) - c a^8 m4(d)| <= M a^10 m5(d), d=256 a=0.3 (2.00461535053548e-14, 1.9947851255873704e-14)
+ok   (iii) |W_d(a) - c a^8 m4(d)| <= M a^10 m5(d), d=256 a=0.7 (1.8005532781918097e-11, 1.752711368201676e-11)
+ok   (iii) |W_d(a) - c a^8 m4(d)| <= M a^10 m5(d), d=256 a=1.0 (3.2135628109979317e-10, 3.0403675134695487e-10)
+ok   (iv) d^4 W_d(a) -> sqrt(2pi/3)(35/36)^2 a^8, a=0.5 [0.877804654964825, 0.967766368313033, 0.9918332355163769, 0.9979514940161454]
+ok   (iv) d^4 W_d(a) -> sqrt(2pi/3)(35/36)^2 a^8, a=1.0 [1.0311213334152682, 1.0089886016784844, 1.0023198316699655, 1.0005844463708633]
+ok   (iv) explicit rate, d=1 a=0.3 
+ok   (iv) explicit rate, d=1 a=0.7 
+ok   (iv) explicit rate, d=1 a=1.0 
+ok   (iv) explicit rate, d=2 a=0.3 
+ok   (iv) explicit rate, d=2 a=0.7 
+ok   (iv) explicit rate, d=2 a=1.0 
+ok   (iv) explicit rate, d=3 a=0.3 
+ok   (iv) explicit rate, d=3 a=0.7 
+ok   (iv) explicit rate, d=3 a=1.0 
+ok   (iv) explicit rate, d=7 a=0.3 
+ok   (iv) explicit rate, d=7 a=0.7 
+ok   (iv) explicit rate, d=7 a=1.0 
+ok   (iv) explicit rate, d=16 a=0.3 
+ok   (iv) explicit rate, d=16 a=0.7 
+ok   (iv) explicit rate, d=16 a=1.0 
+ok   (iv) explicit rate, d=64 a=0.3 
+ok   (iv) explicit rate, d=64 a=0.7 
+ok   (iv) explicit rate, d=64 a=1.0 
+ok   (iv) explicit rate, d=256 a=0.3 
+ok   (iv) explicit rate, d=256 a=0.7 
+ok   (iv) explicit rate, d=256 a=1.0 
+ok   (iv) explicit rate, d=1024 a=0.3 
+ok   (iv) explicit rate, d=1024 a=0.7 
+ok   (iv) explicit rate, d=1024 a=1.0 
+ok   constants: c=0.013028.., limit const=1.36792.., 1260c<16.5, 945M<3903 
+ok   105*c = sqrt(2pi/3)(35/36)^2 
+ok   optimal linear probe accuracy = Phi(a/sqrt(1-a^2)) (np.float64(0.980605), np.float64(0.9805262721289874))
+numerical evidence only (conjecture, not claimed): F increasing on a grid of [0,1]: True
+CHECK PASS

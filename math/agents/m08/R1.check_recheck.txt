@@ -1,0 +1,16 @@
+d= 2 k= 1  floor m=0.07755901  SIGReg(Psi*)=0.07755901  best Gaussian=0.09846424 (lam=1.7918)  min gap of test laws=6.56e-03
+d= 3 k= 1  floor m=0.09340227  SIGReg(Psi*)=0.09340225  best Gaussian=0.12664367 (lam=2.7115)  min gap of test laws=5.01e-03
+d= 3 k= 2  floor m=0.03646253  SIGReg(Psi*)=0.03646253  best Gaussian=0.04118560 (lam=1.4736)  min gap of test laws=9.75e-03
+d= 4 k= 2  floor m=0.05004462  SIGReg(Psi*)=0.05004462  best Gaussian=0.05967618 (lam=1.9787)  min gap of test laws=1.38e-03
+d= 5 k= 2  floor m=0.05689664  SIGReg(Psi*)=0.05689664  best Gaussian=0.06988857 (lam=2.4997)  min gap of test laws=1.39e-02
+d= 5 k= 3  floor m=0.03039651  SIGReg(Psi*)=0.03039651  best Gaussian=0.03409753 (lam=1.6772)  min gap of test laws=5.80e-03
+d= 5 k= 4  floor m=0.01277133  SIGReg(Psi*)=0.01277133  best Gaussian=0.01342192 (lam=1.2549)  min gap of test laws=3.35e-03
+d= 8 k= 1  floor m=0.10718703  SIGReg(Psi*)=0.10718695  best Gaussian=0.15523978 (lam=7.7836)  min gap of test laws=3.13e-02
+d= 8 k= 4  floor m=0.02825628  SIGReg(Psi*)=0.02825628  best Gaussian=0.03172877 (lam=2.0417)  min gap of test laws=8.03e-03
+d= 8 k= 7  floor m=0.00468608  SIGReg(Psi*)=0.00468608  best Gaussian=0.00478245 (lam=1.1475)  min gap of test laws=1.08e-03
+d=16 k= 6  floor m=0.02339438  SIGReg(Psi*)=0.02339438  best Gaussian=0.02596178 (lam=2.7480)  min gap of test laws=7.00e-03
+d=32 k= 3  floor m=0.05449711  SIGReg(Psi*)=0.05449711  best Gaussian=0.06825299 (lam=11.4090)  min gap of test laws=3.24e-03
+d=5 k=2: optimised 6-component Gaussian scale mixture 0.05690036 >= floor 0.05689664; best Gaussian 0.06988857
+d=8 k=4: optimised 6-component Gaussian scale mixture 0.02825727 >= floor 0.02825628; best Gaussian 0.03172877
+d=16 k=6: optimised 6-component Gaussian scale mixture 0.02339476 >= floor 0.02339438; best Gaussian 0.02596178
+CHECK PASS

@@ -1,0 +1,69 @@
+path_cert
+     : forall (s w : nat -> R) (c e : R) (m : nat),
+       e * e = 1 ->
+       s 0%nat = 0 ->
+       (forall i : nat, (1 <= i <= S m)%nat -> 0 < s i) ->
+       (forall i : nat, (1 <= i <= S m)%nat -> s (S i) + s (Init.Nat.pred i) = c * s i) ->
+       forall k : nat,
+       (k <= m)%nat -> 0 <= c * sq w (S k) - 2 * e * cr w k - s (S (S k)) / s (S k) * (w (S k) * w (S k))
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+delay_upper
+     : forall (w : nat -> R) (m : nat), cr w m <= cos (th m) * sq w (S m)
+Axioms:
+ClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+delay_lower
+     : forall (w : nat -> R) (m : nat), - (cos (th m) * sq w (S m)) <= cr w m
+Axioms:
+ClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+delay_loss_bound
+     : forall (w : nat -> R) (m : nat) (p : R),
+       sq w (S m) = 1 -> sin (th m) * sin (th m) <= 1 - 2 * p * cr w m + p * p
+Axioms:
+ClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+delay_min_attained
+     : forall m : nat,
+       exists (w : nat -> R) (p : R),
+         sq w (S m) = 1 /\
+         (forall i : nat, (1 <= i <= S m)%nat -> 0 < w i) /\
+         1 - 2 * p * cr w m + p * p = sin (th m) * sin (th m)
+Axioms:
+ClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+erase_loss_bound
+     : forall (w : nat -> R) (m : nat) (p : R),
+       w (S (S m)) = 0 -> sq w (S (S m)) = 1 -> sin (th m) * sin (th m) <= 1 - 2 * p * cr w (S m) + p * p
+Axioms:
+ClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+erase_strictly_worse
+     : forall m : nat, sin (th (S m)) * sin (th (S m)) < sin (th m) * sin (th m)
+Axioms:
+ClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+VERDICT: PASS (compiled; MAIN theorems: path_cert delay_upper delay_lower delay_loss_bound delay_min_attained erase_loss_bound erase_strictly_worse; only standard-library axioms)
+exit 0

@@ -1,0 +1,47 @@
+{
+  "agent": "m29",
+  "results": [
+    {
+      "id": "R1",
+      "title": "SIGReg's global tangent bound at collapse and the exact collapse threshold of affine LeJEPA (local minimum = global minimum, any data distribution)",
+      "claim_type": "theorem",
+      "statement_one_line": "For any law, S(Y) >= S(0) - c Var(Y) with sharp c = int t^2 (1-phi) dnu (population: c = sqrt(2 pi)(1 - 2^(-3/2))); hence in affine LeJEPA with any data, collapse is a global minimiser iff it is a local minimiser iff (1-lam) D - (lam c/d) Sigma is PSD iff lam <= d mu_1/(c + d mu_1).",
+      "coq_main_theorems": ["one_minus_cos_le", "integrand_identity", "psi_modulus_bound", "integrand_tangent", "sigreg_tangent_bound", "sigreg_collapse_value", "threshold_equiv", "collapse_is_global_min"],
+      "coq_verdict": "PASS",
+      "coq_covers": "core",
+      "coq_gap": "Coq proves the tangent bound S(Y) >= S(0) - c Var(Y) in full for finitely supported laws and finite quadrature measures (the lab's 17-node statistic), plus the scalar threshold algebra and assembly. Not formalised: continuous measures and general laws, the sphere average E[u u^T] = I/d, matrix/inertia statements, the eps -> 0 limits (sharpness, not-a-local-minimum), uniqueness, and the Gaussian integrals for c_P and S(0).",
+      "check_script_passes": true,
+      "closest_prior_art": "Drive vs. Decay (arXiv 2610.02344): local linearised per-mode escape ratio at the trivial fixed point, no SIGReg constant, no global statement. LeJEPA (2511.08544): boundedness of the EP statistic only. BHEP dynamics paper (ICML 2026): eigenvalue ODEs, no threshold or global optimality (abstract only read).",
+      "confidence_true": 0.93,
+      "confidence_new": 0.6
+    },
+    {
+      "id": "R2",
+      "title": "Expected finite-batch SIGReg: batch size 1 makes collapse the unique global minimum for every lam; for N >= 2 the sharp anti-collapse constant is c_N = sqrt(pi)((N-1) sqrt 2 - N/2)",
+      "claim_type": "theorem",
+      "statement_one_line": "T_N(Y) = E EP_N = N S(Y) + sqrt(2 pi)(1 - E exp(-(Y-Y')^2/2)); T_1 is uniquely minimised by Y = 0; for N >= 2, T_N(Y) >= T_N(0) - c_N Var(Y) with sharp c_N = N c_P - sqrt(2 pi), giving the threshold lam*_N = d mu_1/(c_N + d mu_1) for affine LeJEPA.",
+      "coq_main_theorems": ["h_doubling", "kernel_identity", "kernel_bound", "cN_pos", "batch_one_kernel", "batch_tangent_assembly"],
+      "coq_verdict": "PASS",
+      "coq_covers": "core",
+      "coq_gap": "Coq proves the kernel inequality g_N(v) >= -(c_N/2) v^2 for N >= 2 with its exact remainder, c_N > 0, the N = 1 integrand sign and zero set, and the scalar assembly. Not formalised: the Gaussian integrals, the expectation over batches (closed form (a)), K(Y) >= 0 (a Gaussian integral of |1 - psi|^2), limits, equality cases, and the matrix dichotomy (d).",
+      "check_script_passes": true,
+      "closest_prior_art": "Epps and Pulley 1983 / BHEP V-statistic closed form and bias term (part (a) is in that tradition); LeJEPA minibatch estimator; Limits of SIGReg (NeurIPS 2026). None states the N = 1 collapse result, c_N, or a batch-size-dependent threshold.",
+      "confidence_true": 0.92,
+      "confidence_new": 0.5
+    }
+  ],
+  "ideas_considered": 11,
+  "ideas_discarded": [
+    "Boundedness of population SIGReg and its value at collapse as a standalone result: elementary Gaussian integrals, certainly known or rediscovered by others; kept only as input constants",
+    "Sharp supremum of population S equals sqrt(2 pi)(1 + 1/sqrt 3), not attained: true but trivial, dropped",
+    "Local linear stability of collapse for Gaussian data only: same type as Drive vs Decay (known in spirit); upgraded to the global, distribution-free statement",
+    "Global dichotomy for Gaussian data via convexity of s(v) on [0, 2.4]: superseded by the distribution-free Fourier proof",
+    "Pointwise-in-(y,y') proof of the tangent bound: false (fails at y' = -y); a positive-definiteness step is needed",
+    "Jensen-based proof of the tangent bound: only works for centred Y; replaced",
+    "Linear (non-identity) predictor: collapse threshold as a CCA-type quantity: could not finish within the budget, not claimed",
+    "Characterise the non-collapsed global minimiser for d > 1 (which directions are kept, variance shrinkage below 1): could not prove",
+    "Nonparametric version with maximal correlation / spectral gap of the augmentation operator: the lower bound holds for every encoder (stated), but the sharp iff needs extra closure assumptions; not claimed",
+    "Variance of the finite-batch Gaussian minimiser, (2r-1)/(2-r) with r = ((N-1)/N)^(2/3): belongs to areas A/C, dropped",
+    "Finite-batch tangent bound for the lab's truncated quadrature: the weight changes sign near t = 0; a crude argument only gives N >= 6, not claimed"
+  ]
+}

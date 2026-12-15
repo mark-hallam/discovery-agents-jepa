@@ -1,0 +1,239 @@
+{
+ "cluster": "C2",
+ "sub_claims": [
+  {
+   "claim": "Kernel (MMD) form of the population Epps-Pulley functional S(Q) = sqrt(2pi) E exp(-(y-y')^2/2) - 2 sqrt(pi) E exp(-y^2/4) + sqrt(2pi/3); its value at a point mass S0 = sqrt(2pi)(1 - sqrt2 + 1/sqrt3) = 0.40892; Gaussian closed form s(v) = sqrt(2pi)((2v+1)^(-1/2) - 2(v+2)^(-1/2) + 3^(-1/2)).",
+   "verdict": "KNOWN",
+   "nearest_sources": [
+    {
+     "title": "KerJEPA: Kernel Discrepancies for Euclidean Self-Supervised Learning (arXiv 2512.19605)",
+     "url": "https://arxiv.org/html/2512.19605",
+     "opened": true,
+     "what_it_states": "Sec. 3.4: the univariate Epps-Pulley statistic is an MMD with a Gaussian kernel; Sec. 4 Theorem 1: sliced SIGReg equals an MMD against N(0, sigma^2 I) with a 1F1 kernel; Theorem 2 gives a closed-form estimator.",
+     "difference": "Does not print the number S0 or the one-dimensional s(v); both are Gaussian integrals of the stated kernel form."
+    },
+    {
+     "title": "Anisotropic Representations Improve Planning in JEPA World Models (arXiv 2609.37441)",
+     "url": "https://arxiv.org/pdf/2609.37441",
+     "opened": true,
+     "what_it_states": "Eq. (17), App. B.2: closed-form expected finite-batch SIGReg as a function of projected variance s for Gaussian features, r_N(s) = sum_k w_k (1 + (N-1) e^{-t_k^2 s} - 2N e^{-t_k^2 (s+1)/2} + N e^{-t_k^2}) (as reported by the fetch summary; the appendix text itself was beyond the readable part).",
+     "difference": "Quadrature and finite batch instead of the continuous population integral; integrating the same expression against exp(-t^2/2) dt gives s(v) and, at s = 0, S0."
+    },
+    {
+     "title": "Expanding SPHERE-JEPA (arXiv 2606.17603)",
+     "url": "https://arxiv.org/pdf/2606.17603",
+     "opened": true,
+     "what_it_states": "Eq. (3)-(4): direction-averaged sliced Epps-Pulley equals a deterministic MMD; Sec. 6 normalises each objective so that total collapse to a Dirac gives loss exactly 1.",
+     "difference": "Hypersphere setting; shows the value at a Dirac is routinely computed."
+    },
+    {
+     "title": "Limits of SIGReg for Label-Free Model Selection (NeurIPS 2026)",
+     "url": "https://neurips.cc/virtual/2026/162774",
+     "opened": true,
+     "what_it_states": "Abstract: for centred Gaussian embeddings the population direction-averaged score depends only on the covariance eigenvalues.",
+     "difference": "Abstract only; formula not seen."
+    }
+   ],
+   "reason": "The agents themselves list this as an input, not a contribution. The kernel form is classical (Epps and Pulley 1983, BHEP literature) and restated for SIGReg in KerJEPA; the Gaussian-in-variance closed form is in the Anisotropic paper in finite-batch form. The specific decimal S0 was not found printed, but it is a three-term Gaussian integral. Depth: none; textbook computation."
+  },
+  {
+   "claim": "Local slope at collapse: for centred Y with finite variance, (S(eps Y) - S0)/eps^2 -> -c0 Var(Y) with c0 = sqrt(2pi) - sqrt(pi)/2 = sqrt(2pi)(1 - 2^(-3/2)) = 1.62040 (general window: c = int t^2 (1 - phi) dnu), for every law, and -(c0/d) tr Cov after averaging over directions.",
+   "verdict": "PARTLY_KNOWN",
+   "nearest_sources": [
+    {
+     "title": "Anisotropic Representations Improve Planning in JEPA World Models (arXiv 2609.37441)",
+     "url": "https://arxiv.org/pdf/2609.37441",
+     "opened": true,
+     "what_it_states": "Eq. (17): r_N(s) for Gaussian features. Differentiating at s = 0 gives r_N'(0) = -sum_k w_k t_k^2 ((N-1) - N e^{-t_k^2/2}), whose per-sample population limit is exactly -sum w t^2 (1 - e^{-t^2/2}) = -c.",
+     "difference": "The paper does not evaluate the derivative at 0 or name the constant (fetch summary: no discussion of r_N(0) or r_N'(0)); Gaussian features only. Our claim is the same number for arbitrary laws, stated explicitly."
+    },
+    {
+     "title": "Drive vs. Decay: On the Training Dynamics of JEPAs (arXiv 2610.02344, NeurIPS 2026)",
+     "url": "https://arxiv.org/pdf/2610.02344",
+     "opened": true,
+     "what_it_states": "Table 3 / Appendix J: SIGReg written as a term of the linearised model that 'lowers the predictor factor: p_l - rho' with escape condition mu > 1 - rho/p_l; Appendix A.5: all statements are local at the collapsed fixed point.",
+     "difference": "Appendix J could not be read (page text cut at 120k characters), so I cannot say whether rho is derived from the Epps-Pulley functional. In the readable 100k characters no sqrt(2pi), sqrt(pi)/2 or 1/d projection factor appears."
+    },
+    {
+     "title": "LeJEPA (arXiv 2511.08544)",
+     "url": "https://arxiv.org/html/2511.08544v3",
+     "opened": true,
+     "what_it_states": "Claims bounded loss, gradient and curvature of the Epps-Pulley statistic (Sec. 4.2, not reachable through the fetch; known from the abstract and contribution list).",
+     "difference": "Bounds only; no slope at the point mass."
+    }
+   ],
+   "reason": "The fact that SIGReg has a finite negative slope in variance at collapse is implicit in published closed forms (one derivative of a published Gaussian formula) and in the linearised treatment of SIGReg in Drive vs Decay. I did not find the constant sqrt(2pi)(1 - 2^(-3/2)), the general formula c = int t^2 (1 - phi) dnu, or the 1/d factor stated anywhere. Depth: a two-line Taylor expansion of the characteristic function; a specialist would call it an exercise."
+  },
+  {
+   "claim": "Global tangent inequality: for every real Y with finite variance, S(Y) >= S0 - c Var(Y), with the exact remainder identity S(Y) - S0 + c Var(Y) = int (1-phi) E[cos(tV) - 1 + t^2 V^2/2] dnu + int phi |1 - psi_Y|^2 dnu >= 0, optimal constant, equality only for Y = 0; hence SIGReg(z) >= SIGReg(0) - (c/d) tr Cov(z) for every encoder, also for truncated and quadrature windows.",
+   "verdict": "NOT_FOUND",
+   "nearest_sources": [
+    {
+     "title": "Three Necessary Principles for Self-Supervised Visual Representation Learning (arXiv 2608.08309)",
+     "url": "https://arxiv.org/html/2608.08309",
+     "opened": true,
+     "what_it_states": "Lemma 25: at a collapsed encoder the batch law is a Dirac and L_SIGReg > 0; Remark 26: regularisers are strictly positive at every Dirac mass.",
+     "difference": "Positivity at collapse only; no comparison of SIGReg near collapse with variance, no lower bound."
+    },
+    {
+     "title": "KerJEPA (arXiv 2512.19605)",
+     "url": "https://arxiv.org/html/2512.19605",
+     "opened": true,
+     "what_it_states": "SIGReg as an MMD (Theorem 1).",
+     "difference": "No lower bound in terms of variance or trace of covariance (checked both readable parts of the page)."
+    },
+    {
+     "title": "LeJEPA (arXiv 2511.08544)",
+     "url": "https://arxiv.org/html/2511.08544v3",
+     "opened": true,
+     "what_it_states": "Bounded loss/gradient/curvature claims.",
+     "difference": "No variance lower bound (readable part: only Lemma 2 on probe variance)."
+    }
+   ],
+   "reason": "Searched SIGReg/LeJEPA follow-ups, kernel-discrepancy papers and (by search snippets only) the Epps-Pulley/BHEP statistics literature; no statement of a variance lower bound for a weighted L2 characteristic-function distance at the point mass was found. Depth: short. The m29 proof is five lines (|psi|^2 = E cos(tV), 1 - cos x <= x^2/2, one algebraic identity). It is clean and apparently unstated, but it is the kind of inequality a specialist would call folklore-level once asked; the value is in noticing that the local slope is also a global bound."
+  },
+  {
+   "claim": "Collapse dichotomy for linear/affine LeJEPA with identity predictor, any data law with finite second moments: with M = (1-lam) D - (lam c/d) Sigma, collapse is a global minimiser iff it is a local minimiser iff M is PSD iff lam <= lam* = d mu_1/(d mu_1 + c0), mu_1 the smallest generalised eigenvalue of (D, Sigma) (= 2(1 - rho_max) for exchangeable views); unique below the threshold; number of escape directions = #{mu_i < lam c/((1-lam) d)}.",
+   "verdict": "PARTLY_KNOWN",
+   "nearest_sources": [
+    {
+     "title": "Drive vs. Decay (arXiv 2610.02344, NeurIPS 2026)",
+     "url": "https://arxiv.org/pdf/2610.02344",
+     "opened": true,
+     "what_it_states": "Linearised gradient flow at the collapsed point; per-mode ratio mu_i = drive/decay, mode escapes iff mu_i > 1; number of unstable modes tracks emergent rank; Table 3 gives a SIGReg-modified escape condition mu > 1 - rho/p_l; Appendix A.5: local only, 'say nothing about non-trivial equilibria elsewhere'.",
+     "difference": "Local and dynamical, for stop-gradient/EMA/predictor JEPA; SIGReg enters as a generic term (Appendix J unread). Ours: static loss landscape of LeJEPA, explicit Epps-Pulley constant, closed-form lam*, and local = global for every data law. The mode-count statement is the same kind of result."
+    },
+    {
+     "title": "Three Necessary Principles for SSL (arXiv 2608.08309)",
+     "url": "https://arxiv.org/html/2608.08309",
+     "opened": true,
+     "what_it_states": "Theorem 8: constant encoder is a global minimiser without a regulariser. Theorem 24 (VCReg): for any gamma > 0 collapse is not a global minimiser; after Lemma 25 it says the theorem 'applies with L_reg replaced accordingly' for SIGReg. Sec. 6: empirically 'the MSE loss collapses more aggressively than SIGReg can counteract at gamma = 0.05'.",
+     "difference": "No threshold. Its extension of Theorem 24 to SIGReg is asserted, not proved, and concerns expressive encoders that can drive prediction error to zero; our claim shows that in the linear population model with irreducible view disagreement the opposite holds below lam*."
+    },
+    {
+     "title": "Anisotropic Representations Improve Planning in JEPA World Models (arXiv 2609.37441)",
+     "url": "https://arxiv.org/pdf/2609.37441",
+     "opened": true,
+     "what_it_states": "Proposition 1 (linear Gaussian model, linear encoder and predictor, finite-batch SIGReg): for fixed lam_B > 0 and all sufficiently small noise eta, every minimiser is invertible; App. B.5 noncollapse bound c_i > q/2.",
+     "difference": "Covers only the noncollapsed side (small eta); no critical value and no statement that K = 0 wins for large eta or small lam_B."
+    },
+    {
+     "title": "When Does LeJEPA Learn a World Model? (arXiv 2605.26379)",
+     "url": "https://arxiv.org/pdf/2605.26379",
+     "opened": true,
+     "what_it_states": "Assumes SIGReg has succeeded; Sec. 6.1 reports a lambda grid empirically.",
+     "difference": "No minimum lambda and no collapse analysis."
+    },
+    {
+     "title": "What shapes the loss landscape of self-supervised learning? (arXiv 2210.00638)",
+     "url": "https://arxiv.org/abs/2210.00638",
+     "opened": true,
+     "what_it_states": "Analytic linear SSL landscapes and causes of complete/dimensional collapse (abstract only read).",
+     "difference": "Other losses (contrastive / non-contrastive), not SIGReg; body not opened, so its exact collapse conditions were not compared."
+    }
+   ],
+   "reason": "The phenomenon (collapse is stable below a regulariser strength, modes escape one by one, SIGReg at low weight loses) and the method (second-moment generalised eigenproblem at the origin) are established for neighbouring objectives, and Drive vs Decay tabulates a local SIGReg escape condition. I did not find the closed-form threshold d mu/(d mu + c0), the Epps-Pulley constant in it, or the local = global equivalence. Depth: given the tangent inequality, the theorem is a Rayleigh-quotient assembly (a few lines); the substantive content is the pairing 'sharp local slope is a global bound', which makes the threshold exact and distribution-free. Modest but real. Caveat for the lab: the result is for the unnormalised population functional; implemented SIGReg carries a factor N and mean-over-coordinates conventions, which move lam* a lot."
+  },
+  {
+   "claim": "Predictor and nonlinear extensions: (i) with a linear predictor the threshold uses mu_lin = 1 - max_i rho_i^2 (canonical correlations) and is sharp; (ii) for every measurable encoder and predictor with equal marginals, J(f,g) >= J_0 + [alpha (1 - rho_m^2) - beta tau/d] tr Cov f(x) with rho_m the Hirschfeld-Gebelein-Renyi maximal correlation, so collapse is a global optimum iff alpha d (1 - rho_m^2) >= beta tau (d >= 2); (iii) scalar case with kappa_meas = inf E Var(z'|z)/Var z.",
+   "verdict": "NOT_FOUND",
+   "nearest_sources": [
+    {
+     "title": "The JEPA Paradox in Language (arXiv 2607.23531)",
+     "url": "https://arxiv.org/pdf/2607.23531",
+     "opened": true,
+     "what_it_states": "Prop. B.12: squared-error loss = reducible error + irreducible conditional variance; Prop. B.17: lower bound on Var(z*|z_C) under separated alternatives; Prop. B.10: low-rank (merged) encodings reach zero JEPA loss. SIGReg only in related work and Appendix K (cut off).",
+     "difference": "Qualitative 'keep variance or merge'; no SIGReg weight, no threshold, no maximal correlation."
+    },
+    {
+     "title": "Preserving Unstable Modes Through Inverse Dynamics in JEPA World Models (arXiv 2610.07540)",
+     "url": "https://arxiv.org/pdf/2610.07540",
+     "opened": true,
+     "what_it_states": "Lemma 2: for some linear systems, prediction + SIGReg is minimised by an encoder that drops the unstable subspace, for every lam_reg >= 0.",
+     "difference": "Partial (subspace) collapse with a standard Gaussian embedding, independent of lambda; not total collapse and no threshold."
+    },
+    {
+     "title": "Drive vs. Decay (arXiv 2610.02344)",
+     "url": "https://arxiv.org/pdf/2610.02344",
+     "opened": true,
+     "what_it_states": "Per-mode ratio factorises into data-side and predictor-side parts.",
+     "difference": "Local, linear; no maximal-correlation statement for arbitrary encoders."
+    }
+   ],
+   "reason": "No source ties a SIGReg collapse boundary to canonical or maximal correlation. Depth: routine once the tangent inequality is available: E|g(f(x)) - f(x')|^2 >= E Var(f(x')|x) >= (1 - rho_m^2) Var f is the textbook property of maximal correlation, and the linear-predictor case is completing the square. The reach (all encoders, all predictors) is the most quotable part of the cluster, but it is a corollary, not a new technique."
+  },
+  {
+   "claim": "Dimension dilution: the anti-collapse slope of sliced SIGReg at collapse is c0/d per unit of total embedding variance, so with a summed prediction loss lam* -> 1 as d grows and collapse becomes the global optimum once d >= lam c0/((1-lam) mu).",
+   "verdict": "PARTLY_KNOWN",
+   "nearest_sources": [
+    {
+     "title": "LeJEPA Features Are Not Isotropic, and Should Not Be (arXiv 2611.31216)",
+     "url": "https://arxiv.org/html/2611.31216v1",
+     "opened": true,
+     "what_it_states": "Sec. 2.1 / Prop. B.1: SIGReg is weak in practice; the variance of slice projections across random slices is 2(d-r)/(r(d+2)), falling as 1/d for fixed r/d, so SIGReg is less discriminative in higher dimension, independent of the number of slices.",
+     "difference": "About detecting rank-deficient Gaussians at unit scale, not about the slope at total collapse; no threshold in lambda. (This is the paper at arXiv 2611.31216; it is not 'Limits of SIGReg'.)"
+    },
+    {
+     "title": "Limits of SIGReg for Label-Free Model Selection (NeurIPS 2026)",
+     "url": "https://neurips.cc/virtual/2026/162774",
+     "opened": true,
+     "what_it_states": "Abstract: the score gap from Gaussian noise decreases sharply with dimension; rescaling moves the raw score by 162x.",
+     "difference": "Abstract only; model-selection setting."
+    },
+    {
+     "title": "KerJEPA (arXiv 2512.19605)",
+     "url": "https://arxiv.org/html/2512.19605",
+     "opened": true,
+     "what_it_states": "Theorem 1 discussion: slicing makes the kernel bandwidth dimension-dependent.",
+     "difference": "No collapse statement."
+    }
+   ],
+   "reason": "That sliced SIGReg weakens with dimension is published in two November 2026 papers in other forms. The exact c0/d slope at collapse and its consequence for lam* were not found. Depth: immediate from E_u[u u^T] = I/d; also an artefact of comparing a summed prediction loss with a direction-averaged regulariser, so it depends on normalisation conventions."
+  },
+  {
+   "claim": "Gaussian world, d = 1, above the threshold (m34 (c)): the optimal embedding variance v* in (0,1] is the unique root of (2v+1)^(-3/2) - (v+2)^(-3/2) = (1-lam) kappa_G/(lam sqrt(2pi)), with minimum value (1-lam) kappa_G v* + lam s(v*); v* < 1 whenever kappa_G > 0 (variance shrinkage).",
+   "verdict": "PARTLY_KNOWN",
+   "nearest_sources": [
+    {
+     "title": "Anisotropic Representations Improve Planning in JEPA World Models (arXiv 2609.37441)",
+     "url": "https://arxiv.org/pdf/2609.37441",
+     "opened": true,
+     "what_it_states": "Lemma 2 (App. B.2): unique q in (0,1) with r_N'(q) = 0 and R_N uniquely minimised at q I_D; Proposition 1: in the linear Gaussian model the Gram matrix tends to q I as eta -> 0; prediction pushes towards shrinkage in high-noise directions; reduced objective F_eta(K) = (eta/2) tr(K R_0) + lam_B R_N(K) (Eq. 32).",
+     "difference": "Their q < 1 comes from finite-batch bias in the small-noise limit; ours is the population statistic (optimum exactly 1 without noise) with shrinkage driven by the prediction term, and an explicit stationarity equation valid for all lam above the threshold. Same reduced scalar problem, different regime."
+    }
+   ],
+   "reason": "The reduced problem 'prediction cost linear in variance plus Gaussian closed-form SIGReg' and the resulting shrinkage below unit variance are published for the linear Gaussian model. The explicit equation for v* was not found. Depth: one-variable calculus on a known closed form; exercise."
+  }
+ ],
+ "queries_run": [
+  "SIGReg collapse threshold lambda linear LeJEPA \"collapse\" global minimum Epps-Pulley variance lower bound",
+  "\"Drive vs. Decay\" JEPA linearised gradient flow per-mode stability ratio SIGReg arXiv",
+  "\"Understanding Feature Learning Dynamics in Isotropic Regularizers via BHEP Statistics\"",
+  "\"Limits of SIGReg\" NeurIPS 2026 arXiv",
+  "Epps-Pulley statistic point mass degenerate distribution value \"sqrt(2 pi)\" SIGReg collapsed embedding loss value slope variance small-variance expansion",
+  "SIGReg \"does not prevent collapse\" OR \"collapse is a minimizer\" OR \"collapsed solution is optimal\" small lambda LeJEPA theory threshold",
+  "SIGReg LeJEPA \"phase transition\" OR \"critical\" lambda collapse linear encoder closed form analysis 2026",
+  "Ziyin \"What shapes the loss landscape of self-supervised learning\" collapse threshold linear local minimum origin",
+  "Lee \"BHEP\" SIGReg eigenvalue dynamics \"Explosion Phase\" \"Shrinking Phase\" arXiv",
+  "SIGReg stochastic dynamics world model collapse \"maximal correlation\" OR \"unpredictable\" JEPA regularizer loses to prediction loss theorem",
+  "\"Epps-Pulley\" OR \"BHEP\" statistic lower bound variance \"degenerate\" OR \"point mass\" characteristic function distance to normal weighted L2 \"t^2\" tangent bound small scale expansion",
+  "MMD regularizer collapse threshold \"global minimum\" linear encoder kernel bounded penalty finite slope at point mass self-supervised \"characteristic function\" regularizer weight below which representation collapses",
+  "LeJEPA SIGReg lambda too small collapse embedding dimension \"1/d\" OR \"scales with dimension\" sliced regularizer strength theory arXiv 2026",
+  "Lucas \"Don't Blame the ELBO\" linear VAE posterior collapse threshold global optimum eigenvalue sigma^2",
+  "\"SIGReg\" \"collapse\" \"global minimizer\" OR \"global minimum\" OR \"trivial solution is optimal\" prediction loss weight threshold \"Epps-Pulley\" bounded regularizer cannot prevent collapse",
+  "\"early collapse\" bound JEPA ICLR 2026 workshop EMA predictor collapse time bound",
+  "\"0.4089\" OR \"1.6204\" SIGReg OR \"Epps-Pulley\" collapse value constant",
+  "SADL SIGReg collapse shared direction BatchNorm projector arXiv 2611.21596"
+ ],
+ "could_not_open": [
+  "https://openreview.net/forum?id=28Lu8kziKP (ICML 2026 BHEP dynamics paper, Lee and Lee: browser verification wall; only the ICML abstract page was read. Main residual risk: its closed-form eigenvalue ODEs may contain the slope at zero for Gaussian embeddings.)",
+  "https://openreview.net/forum?id=1ykWB6zkgH (Limits of SIGReg full text: verification wall; abstract page only)",
+  "https://arxiv.org/pdf/2610.02344 Appendix J and I.9 (Drive vs Decay: page text cut at 120k characters, ending in Appendix C; the SIGReg derivation and the definition of rho were not read)",
+  "https://arxiv.org/html/2511.08544v3 Sec. 4.2-4.3 and Appendix B (LeJEPA boundedness theorems: outside the readable 120k characters)",
+  "https://arxiv.org/html/2611.31216v1 Prop. B.1 and Remark B.4 in full (appendix beyond the readable part)",
+  "https://arxiv.org/pdf/2609.37441 App. B.2 and B.5 text (Eq. 17 and the noncollapse bound are quoted from the fetch summary of the first 100k characters; the last part read covered App. E-F only)",
+  "https://haiyuwu.github.io/visreg/index.html (client error)",
+  "github.com/jose-melo/drive-vs-decay (repository access not enabled in this session)"
+ ],
+ "search_limits": "About 25 minutes, 18 web queries, roughly 25 pages opened through a summarising fetch tool that reads at most 100k characters per call and 120k per page, so long appendices were not seen; direct downloads from arXiv were blocked, so no full-text grep for the constants. Not checked: the body of the ICML 2026 BHEP paper, Drive vs Decay Appendix J, the classical statistics literature beyond search snippets (Epps and Pulley 1983, Baringhaus and Henze 1988, Henze and Wagner 1997, fixed-alternative limit theory were not opened), Ziyin et al. beyond the abstract, C-JEPA, VICReg/Barlow Twins/DirectPred theory papers, MCR2/TCR, non-English sources, theses, blog posts and code repositories. The posterior-collapse literature for linear VAEs (arXiv 1911.02469, opened) is a structural analogue (threshold on a variance parameter against data eigenvalues) but was not used as prior art. Numerical note: m51 prints kappa = 1.620415 and s0 = 0.408864; the exact values are 1.6204013 and 0.4089231 (m63, m29, m79, m34 agree with these)."
+}

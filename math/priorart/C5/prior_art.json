@@ -1,0 +1,76 @@
+{
+ "cluster": "C5",
+ "sub_claims": [
+  {
+   "claim": "(1) Closed forms. For any law, S_P(u) = sqrt(2pi)(E exp(-(y-y')^2/2) - sqrt2 E exp(-y^2/4) + 1/sqrt3) (Gaussian-kernel form). For z ~ N(0,Sigma), SIGReg_pop = E_u G(u^T Sigma u) with G(v) = sqrt(2pi)((1+2v)^-1/2 - 2(2+v)^-1/2 + 3^-1/2), so it depends only on the eigenvalues; collapse value kappa_0 = sqrt(2pi)(1 - sqrt2 + 1/sqrt3) = 0.40892. (m74 a, b, e; m05 a)",
+   "verdict": "KNOWN",
+   "nearest_sources": [
+    {"title": "KerJEPA: Kernel Discrepancies for Euclidean Self-Supervised Learning, arXiv 2512.19605", "url": "https://arxiv.org/html/2512.19605v1", "opened": true, "what_it_states": "Prop. 1 (Sec. 3.2.1): the Epps-Pulley statistic is a squared MMD with a Gaussian kernel against N(0, sigma^2), univariate.", "difference": "none in substance; the three Gaussian expectations of that MMD between N(0,v) and N(0,1) give G(v) by a textbook integral"},
+    {"title": "Limits of SIGReg for Label-Free Model Selection (Pandya), NeurIPS 2026", "url": "https://neurips.cc/virtual/2026/162774", "opened": true, "what_it_states": "Abstract: for centred Gaussian embeddings the averaged population SIGReg depends only on the covariance eigenvalues (full text not readable; formula presumably inside).", "difference": "explicit formula, if absent from that paper, is routine"},
+    {"title": "Anisotropic Representations Improve Planning in JEPA World Models, arXiv 2609.37441", "url": "https://arxiv.org/pdf/2609.37441", "opened": true, "what_it_states": "App. B.2, Eq. 17: quadrature SIGReg for Gaussian features as r_N(s) in the projected variance s = v^T C v, and R_N(C) = E_v r_N(v^T C v) over uniform directions; Lemma 2 proof uses E v_i^4 = 3/(D(D+2)), E v_i^2 v_j^2 = 1/(D(D+2)).", "difference": "theirs is the 17-knot quadrature at finite batch; full-line population version is the same computation with the integral done"},
+    {"title": "Baringhaus, Ebner, Henze (2017), limit distribution of weighted L2 statistics under fixed alternatives, AISM", "url": "https://www.ism.ac.jp/editsec/aism/pdf/s10463-016-0567-8.pdf", "opened": true, "what_it_states": "Eq. 3: BHEP statistic in Gaussian-kernel double-sum form; Eq. 5/13: population Delta as weighted L2 integral; alternatives standardised, no normal-alternative Delta computed.", "difference": "classical setting is standardised (scale-invariant); the unstandardised closed form is a direct evaluation"}
+   ],
+   "reason": "Both agents disclaim novelty here. The kernel form is KerJEPA Prop. 1 / classical BHEP; the Gaussian formula is the textbook MMD between two centred Gaussians; Limits of SIGReg states the eigenvalue-only dependence. Folklore-level computation."
+  },
+  {
+   "claim": "(2) Scale/shape sandwich. g(v) = rho(v)(v-1)^2 with rho explicit, positive, decreasing; hence for every PSD Sigma, sqrt(2pi) rho(lambda_max) M <= SIGReg_pop <= sqrt(2pi) rho(0) M with M = (tau-1)^2 + 2V/(d+2) (tau = mean eigenvalue, V = spectral variance), constants attained; trace-normalised version is a sandwich around (2/(d+2))(d/PR - 1) with PR the participation ratio. (m05 b, c, d)",
+   "verdict": "PARTLY_KNOWN",
+   "nearest_sources": [
+    {"title": "LeJEPA Features Are Not Isotropic, and Should Not Be (Das, Chaudhari), arXiv 2611.31216", "url": "https://arxiv.org/pdf/2611.31216", "opened": true, "what_it_states": "Prop. B.1: for N(0,Sigma) with tr Sigma = d, omega = ||Sigma - I||_F, slice variance 1+eps_a with E eps_a^2 = 2 omega^2/(d(d+2)); expected finite-batch statistic E T = c_0 + c_1 (batch - 2) 2 omega^2/(d(d+2)) up to third-order terms in eps, c_1 = (1/4) int w(t) t^4 e^{-t^2} dt. Sec. 2.1 gives 2(d-r)/(r(d+2)) for the rank-r family and the participation ratio as effective dimension.", "difference": "Their result is a local second-order expansion with trace fixed at d. With w = e^{-t^2/2}, c_1 = sqrt(2pi)/(12 sqrt3) = sqrt(2pi) rho(1) (checked numerically), so (2)'s scale-free form is the exact, global, two-sided version of their leading term. New: the exact factorisation, attained constants rho(0) and rho(lambda_max), and the added scale term (tau-1)^2."},
+    {"title": "Some facts about random orthonormal vectors and matrices (blog)", "url": "https://jiechenjiechen.github.io/blog/2026/random-orthonormal", "opened": true, "what_it_states": "Items 2.5 and 2.8: E (x^T A x)^2 = (2 tr A^2 + (tr A)^2)/(n(n+2)) and Var(x^T A x) = (2n tr A^2 - 2(tr A)^2)/(n^2(n+2)) for x uniform on the sphere.", "difference": "the moment step is textbook"},
+    {"title": "VISReg: Variance-Invariance-Sketching Regularization for JEPA training, arXiv 2606.02572", "url": "https://arxiv.org/html/2606.02572v1", "opened": true, "what_it_states": "Sec. 1: SIGReg 'does not decouple scale from shape'; Sec. 3.1 builds a regulariser with separate scale and shape terms.", "difference": "qualitative only; no formula for SIGReg"}
+   ],
+   "reason": "The 1/d dilution and the 2V/(d+2) slice-variance quantity, including its leading constant, are in Das and Chaudhari Prop. B.1 as a local expansion. The global sandwich is new as far as I found, but it is a neat algebraic exercise (a difference-of-reciprocals identity plus monotonicity, then textbook sphere moments). Modest depth; the cleanest new item is the exact identity g = rho (v-1)^2 with explicit sharp constants."
+  },
+  {
+   "claim": "(3) Scale law for arbitrary laws. For any law P, L_P(c) = SIGReg_pop(cz) satisfies L_P(0) = kappa_0 and L_P(c) -> sqrt(2pi)(sum_x P({x})^2 - sqrt2 P({0}) + 1/sqrt3) as c -> infinity; for atomless P the limit is kappa_inf = sqrt(2pi/3) = 1.4472 > kappa_0 (ratio 3.539), so every atomless encoder rescaled enough is ranked below the collapsed encoder, in every dimension. (m74 b, c, d)",
+   "verdict": "PARTLY_KNOWN",
+   "nearest_sources": [
+    {"title": "Limits of SIGReg for Label-Free Model Selection (Pandya), NeurIPS 2026", "url": "https://neurips.cc/virtual/2026/162774", "opened": true, "what_it_states": "Abstract: rescaling unchanged features shifts the raw SIGReg score by 162x, motivating an explicit normalisation convention (empirical).", "difference": "no limit, no comparison with the collapsed encoder, no distribution-free statement in the abstract; full text not read"},
+    {"title": "Wiener's atom-detection formula (Lean eval problem page)", "url": "https://leanprover.github.io/lean-eval-leaderboard/problems/wiener_atom_detection/", "opened": true, "what_it_states": "Cesaro averages of |mu_hat_k|^2 converge to sum_x mu({x})^2.", "difference": "the c -> infinity limit is the Gaussian-smoothed analogue of Wiener's formula; same mechanism, obtained by bounded convergence"},
+    {"title": "LeJEPA, arXiv 2511.08544", "url": "https://arxiv.org/pdf/2511.08544v2", "opened": true, "what_it_states": "Sec. 4.2.3: EP has uniformly bounded gradients and curvature regardless of input distribution; no value at collapse, no large-scale limit, no rescaling analysis.", "difference": "the scale profile is absent"}
+   ],
+   "reason": "Scale sensitivity of SIGReg is published empirically (162x). The explicit limit and the 'every atomless encoder, rescaled far enough, loses to collapse' statement were not found, but they follow in a few lines from the kernel form by bounded convergence (Wiener-type atom formula). Folklore-level for a kernel-methods specialist; useful as a clean, quotable fact."
+  },
+  {
+   "claim": "(4) Gaussian threshold. G is strictly decreasing on [0,1], strictly increasing on [1,inf), G < kappa_inf; unique v* in (6.7158, 6.7159) with G(v*) = G(0), so N(0, c^2 I_d) beats the collapsed encoder iff c < c* = 2.59149, independent of d. (m74 f)",
+   "verdict": "NOT_FOUND",
+   "nearest_sources": [
+    {"title": "Anisotropic Representations Improve Planning in JEPA World Models, arXiv 2609.37441", "url": "https://arxiv.org/pdf/2609.37441", "opened": true, "what_it_states": "Lemma 2 proof: sign structure of r_N' (strictly increasing on [0,1], unique zero q in (0,1)) for the finite-batch quadrature form; App. C.2: on a rescaling path the regulariser is strictly above its baseline.", "difference": "no comparison with collapse and no threshold constant"},
+    {"title": "Limits of SIGReg for Label-Free Model Selection (Pandya), NeurIPS 2026", "url": "https://neurips.cc/virtual/2026/162774", "opened": true, "what_it_states": "Abstract: 162x score shift under rescaling.", "difference": "the full text might tabulate G(c^2); not readable (OpenReview verification wall)"}
+   ],
+   "reason": "Constants 2.5915 / 6.7158 not found in any source opened or in searches. Verified numerically here: v* = 6.715829, c* = 2.591492, kappa_0 = 0.408923, kappa_inf = 1.447203, ratio 3.539058. Depth: one-variable calculus plus root finding, a short exercise. Main residual risk: the unread Limits of SIGReg text."
+  },
+  {
+   "claim": "(5) Ranking reversal with dimensional collapse. With latent s ~ N(0,I_d), the information-preserving but mis-scaled encoder z = sqrt2 s has strictly larger population SIGReg (hence worse LeJEPA population loss, L_pred = 0 for both) than the rank-r encoder z = sqrt(d/r)(s_1..s_r,0..0) for every 14 <= r < d, although the linear probe for s_d is perfect for the first and at chance for the second. General condition 2 rho(0)(d-r)/(r(d+2)) < g(c^2). (m05 e)",
+   "verdict": "PARTLY_KNOWN",
+   "nearest_sources": [
+    {"title": "Limits of SIGReg for Label-Free Model Selection (Pandya), NeurIPS 2026", "url": "https://neurips.cc/virtual/2026/162774", "opened": true, "what_it_states": "Abstract: minimising SIGReg can prefer a chance-level representation over a perfect-probe one (controlled mixtures at identity covariance, selection regret 0.892); 162x rescaling shift.", "difference": "same headline phenomenon; their construction uses non-Gaussian mixtures at identity covariance, ours a deterministic pair (rescaling vs rank collapse) with a proof"},
+    {"title": "LeJEPA Features Are Not Isotropic, and Should Not Be (Das, Chaudhari), arXiv 2611.31216", "url": "https://arxiv.org/html/2611.31216v1", "opened": true, "what_it_states": "Sec. 2.1: SIGReg values on rank-collapsed batches are lower than on any control batch; SIGReg accepts 90% of batches spanning 32 of 64 dimensions as isotropic; less discriminative in higher dimension.", "difference": "they compare against isotropic controls, not against a rescaled perfect encoder"}
+   ],
+   "reason": "The phenomenon (SIGReg prefers a probe-useless representation; weak against rank collapse; strongly scale-sensitive) is published. The specific pair and the r >= 14 bound were not found, but they are an immediate corollary of (1) and (2) with numbers plugged in (checked: g(2) = 0.024564 > 2 g(0)/14 = 0.023305). Exercise level; value is as a crisp counterexample."
+  }
+ ],
+ "queries_run": [
+  "\"Limits of SIGReg\" label-free model selection",
+  "\"Limits of SIGReg\" Pandya OpenReview population Gaussian covariance eigenvalues 162 (extended)",
+  "SIGReg scale sensitivity rescaled embeddings collapsed encoder lower loss threshold \"Epps-Pulley\" normal alternative variance closed form (extended)",
+  "Epps-Pulley statistic normal alternative with variance sigma^2 limit \"(1+2\" \"3^{-1/2}\" population value Gaussian weight closed form scale alternative",
+  "SIGReg LeJEPA embedding norm scale normalization checkpoint selection rescaling invariance trace-normalized participation ratio effective rank (extended)",
+  "closed form MMD between two Gaussian distributions Gaussian kernel determinant formula squared maximum mean discrepancy normal distributions",
+  "MMD with bounded translation-invariant kernel distribution scaled to infinity limit atoms kernel mean embedding vanishes sum of squared atom masses",
+  "Wiener theorem characteristic function average |phi(t)|^2 limit sum of squares of atoms",
+  "moments of quadratic form uniform on sphere E (u^T A u)^2 = (2 tr(A^2) + (tr A)^2)/(d(d+2)) variance",
+  "LeJEPA SIGReg collapsed embedding loss value larger than scaled Gaussian embedding overscaled variance too large ranks worse than collapse (extended)",
+  "SIGReg Epps-Pulley upper bound sqrt(2pi/3) OR 1.447 OR 0.409 collapse value rescaling saturation isotropic Gaussian regularizer",
+  "LeJEPA SIGReg linear probe invariant to scale but SIGReg not; dimensional collapse ranked better than mis-scaled encoder; spectral variance effective rank bound"
+ ],
+ "could_not_open": [
+  "https://openreview.net/forum?id=1ykWB6zkgH (Limits of SIGReg full text: browser-verification wall; only NeurIPS abstract pages read). Main residual risk for sub-claims 1, 4 and 5.",
+  "arXiv 2611.31216 is Das and Chaudhari, not Limits of SIGReg; its Prop. B.1 was read via the fetch tool's summary of the PDF, the final ~20k characters were not read.",
+  "LeJEPA Sec. 4.2-4.3 and appendices only partly retrievable; KerJEPA appendices (beyond 100k characters) not read.",
+  "Closed-form MMD paper arXiv 1901.03227: read, gives Gaussian-vs-sample formula only, not two-Gaussian closed form.",
+  "Epps and Pulley 1983, Baringhaus and Henze 1988, Henze and Wagner 1997 originals not opened (classical setting is standardised, so scale results would not appear there)."
+ ],
+ "search_limits": "No access to the Limits of SIGReg full text, which is the single most likely place for an explicit G(v) table, a rescaling curve and possibly a collapse comparison. Did not read Drive vs Decay App. J, Shared Gaussianization beyond 100k chars, or Bahadur-efficiency papers on Epps-Pulley (2106.13962). Did not re-verify proofs beyond numerical checks of the constants (v*, c*, kappa_0, kappa_inf, ratio, rho(1), Das-Chaudhari c_1 = sqrt(2pi) rho(1), and the r >= 14 inequality, all confirmed)."
+}

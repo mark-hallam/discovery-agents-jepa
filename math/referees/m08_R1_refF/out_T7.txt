@@ -1,0 +1,17 @@
+ok   N formula vs definition d=2,k=1  relerr=6.3e-13
+ok   N formula vs definition d=3,k=1  relerr=1.69e-21
+ok   N formula vs definition d=3,k=2  relerr=6.51e-13
+ok   N formula vs definition d=5,k=4  relerr=6.92e-13
+ok   N formula vs definition d=7,k=3  relerr=0.0
+ok   N formula vs definition d=16,k=8  relerr=9.13e-16
+ok   E1 example (3,1)  err=8.64e-18
+ok   m(2,1)>0 and < pointmass  m=0.0775590053224  delta0=0.408923
+ok   m(3,1)>0 and < pointmass  m=0.0934022658181  delta0=0.408923
+ok   m(3,2)>0 and < pointmass  m=0.0364625313911  delta0=0.408923
+ok   m(5,4)>0 and < pointmass  m=0.0127713305551  delta0=0.408923
+ok   m(8,2)>0 and < pointmass  m=0.0655441472378  delta0=0.408923
+ok   m(16,8)>0 and < pointmass  m=0.014793599617  delta0=0.408923
+ok   T' Laplace transform CM d=2,k=1  bad=[] mineig=8.17e-13 h(0+)=0.992595 h(inf)=0.7071068 2^-b=0.70710678
+ok   T' Laplace transform CM d=3,k=1  bad=[] mineig=1.53e-12 h(0+)=0.992484 h(inf)=0.50000005 2^-b=0.5
+ok   T' Laplace transform CM d=3,k=2  bad=[] mineig=1.11e-12 h(0+)=1.0 h(inf)=0.70710682 2^-b=0.70710678
+ok   T' Laplace transform CM d=4,k=1  bad=[] mineig=2.01e-12 h(0+)=0.992433 h(inf)=0.35355347 2^-b=0.35355339

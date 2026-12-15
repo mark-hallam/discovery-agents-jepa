@@ -1,0 +1,78 @@
+# IDEA: SGD canonical-correlation JEPA with a linear floor. With a diagonal-gain predictor and an exact second-moment constraint, latent prediction is CCA between views, so a linear encoder path already recovers a PCA-like, noise-ordered basis; a zero-initialised MLP residual then only adds what linear cannot. encode() returns gain-weighted axes (Wiener shrinkage) so low-predictability axes are shrunk rather than whitened up.
+# TAGS: architecture, predictor, regularizer, objective
+import time, math, numpy as np, torch, torch.nn as nn, torch.nn.functional as F
+
+EMB_DIM = 16
+
+def shift(x, gen):
+    # per-sample random shift by up to 1 pixel (vectorised)
+    B = x.shape[0]
+    img = F.pad(x.view(B, 1, 8, 8), (1, 1, 1, 1))
+    win = img.unfold(2, 8, 1).unfold(3, 8, 1)            # (B,1,3,3,8,8)
+    dy = torch.randint(0, 3, (B,), generator=gen); dx = torch.randint(0, 3, (B,), generator=gen)
+    return win[torch.arange(B), 0, dy, dx].reshape(B, 64)
+
+def patch_keep(B, n_drop, gen):
+    # (B,16) 0/1 keep map over 2x2 patches; n_drop is an int or a (B,) tensor of per-sample drop counts
+    r = torch.rand(B, 16, generator=gen).argsort(1).argsort(1)
+    if not torch.is_tensor(n_drop): n_drop = torch.full((B,), n_drop)
+    return (r >= n_drop.unsqueeze(1)).float()
+
+def up(keep):
+    B = keep.shape[0]
+    return keep.view(B, 1, 4, 4).repeat_interleave(2, 2).repeat_interleave(2, 3).reshape(B, 64)
+
+def view(img, mask):
+    return torch.cat([img * mask, mask], 1)
+
+def set_lr(opt, frac, base=1e-3):
+    lr = base * min(1.0, frac / 0.03 + 0.05) * (0.5 * (1 + math.cos(math.pi * min(frac, 1.0)))) + 1e-5
+    for g in opt.param_groups: g["lr"] = lr
+
+def moment_reg(z):
+    # second moments only: per-dim std pinned to 1, off-diagonal covariance penalised. Shape left free.
+    z = z - z.mean(0)
+    std = (z.var(0) + 1e-4).sqrt()
+    cov = (z.T @ z) / (z.shape[0] - 1)
+    off = cov - torch.diag(torch.diag(cov))
+    return F.relu(1 - std).pow(2).mean() + (std - 1).pow(2).mean() * 0.1 + off.pow(2).sum() / z.shape[1]
+
+class Encoder(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.lin = nn.Linear(128, EMB_DIM)
+        self.mlp = nn.Sequential(nn.Linear(128, 256), nn.GELU(), nn.Linear(256, 256), nn.GELU(), nn.Linear(256, EMB_DIM))
+        nn.init.zeros_(self.mlp[-1].weight); nn.init.zeros_(self.mlp[-1].bias)   # start exactly linear
+    def forward(self, v): return self.lin(v) + self.mlp(v)
+
+def train(X, seed, time_budget_s):
+    """X: (N, 64) float32 unlabeled images in [0,1]. Return encode(np (M,64)) -> np (M, <=16)."""
+    torch.manual_seed(seed); gen = torch.Generator().manual_seed(seed)
+    enc = Encoder()
+    gain = nn.Parameter(torch.full((EMB_DIM,), 0.5))         # diagonal predictor: a_i -> cross-view correlation of axis i
+    opt = torch.optim.AdamW([{"params": enc.lin.parameters(), "weight_decay": 0.0},
+                             {"params": enc.mlp.parameters(), "weight_decay": 1e-3},
+                             {"params": [gain], "weight_decay": 0.0}], lr=1e-3)
+    Xt = torch.from_numpy(X); t0 = time.time(); T = time_budget_s * 0.8; B = 256
+    ones = torch.ones(B, 64)
+    while True:
+        frac = (time.time() - t0) / T
+        if frac >= 1: break
+        set_lr(opt, frac)
+        b = Xt[torch.randint(0, len(Xt), (B,), generator=gen)]
+        na = torch.randint(2, 9, (B,), generator=gen); nb = torch.randint(2, 9, (B,), generator=gen)
+        va = view(shift(b, gen), up(patch_keep(B, na, gen)))
+        vb = view(shift(b, gen), up(patch_keep(B, nb, gen)))
+        z = enc(torch.cat([va, vb, view(b, ones)], 0)); za, zb, zf = z.split(B)
+        loss_pred = (F.mse_loss(gain * za, zb) + F.mse_loss(gain * zb, za)
+                     + 0.5 * (F.mse_loss(gain * za, zf) + F.mse_loss(gain * zb, zf)))
+        reg = (moment_reg(za) + moment_reg(zb) + moment_reg(zf)) / 3
+        loss = loss_pred + 2.0 * reg
+        opt.zero_grad(); loss.backward(); opt.step()
+    enc.eval()
+    g = gain.detach().abs().clamp(0.05, 1.0)
+    def encode(Xnp):
+        with torch.no_grad():
+            x = torch.from_numpy(Xnp.astype(np.float32))
+            return (enc(torch.cat([x, torch.ones_like(x)], 1)) * g).numpy()
+    return encode

@@ -1,0 +1,10 @@
+== T5: QP over mixtures sum_i w_i N(0, tau_i P), tau grid includes tau < 1 (tests 'T >= 1' and the floor)
+[ok  ] mixture QP >= S* and close, k=1 d=2 minQP=0.0775600919 S*=0.0775590053 gap=1.09e-06 mass(tau<1)=1.2e-01 mass(tau=1)=0.0853 2^-b=0.7071
+[ok  ] best isotropic Gaussian strictly above S*, k=1 d=2 bestGauss=0.0984642558 excess=2.091e-02
+[ok  ] mixture QP >= S* and close, k=1 d=3 minQP=0.0934040750 S*=0.0934022658 gap=1.81e-06 mass(tau<1)=8.7e-02 mass(tau=1)=0.0499 2^-b=0.5000
+[ok  ] best isotropic Gaussian strictly above S*, k=1 d=3 bestGauss=0.1266436690 excess=3.324e-02
+[ok  ] mixture QP >= S* and close, k=1 d=10 minQP=0.1084417583 S*=0.1084371555 gap=4.60e-06 mass(tau<1)=5.2e-03 mass(tau=1)=0.0081 2^-b=0.0442
+[ok  ] best isotropic Gaussian strictly above S*, k=1 d=10 bestGauss=0.1580556327 excess=4.962e-02
+      (info, no S*) k=1 d=200 minQP=0.1125345907 mass(tau<1)=5.5e-05 mass(tau=1)=0.0000
+
+TOTAL tests run: 6   failed: 0   counterexamples: 0   time 57s

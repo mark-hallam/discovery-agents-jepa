@@ -1,0 +1,6 @@
+item1 adversarial min slacks  B,V,kappa: -4.169136400450661e-16 -2.4369289630517787e-15 -8.392730954653871e-13
+item2: local-min cases 80 not-local-min cases 80 | descent found at fixed radius 1e-2 (all with kappa(P)<=theta): 14
+explicit: w^2* = 2.38157894737  h = -0.724439193691  sqrt(1.81)= 1.34536240471
+TESTS RUN: 13073  FAILURES: 0
+it 0
+exit 0

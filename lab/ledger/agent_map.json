@@ -1,0 +1,110 @@
+{
+ "a55": {
+  "arm": "plain",
+  "profile": "P1",
+  "prompt_sha": "bf935dcff724",
+  "prompt_words": 487
+ },
+ "a25": {
+  "arm": "plain",
+  "profile": "P2",
+  "prompt_sha": "ef7b0e1b14ca",
+  "prompt_words": 487
+ },
+ "a72": {
+  "arm": "plain",
+  "profile": "P3",
+  "prompt_sha": "70f626a79546",
+  "prompt_words": 487
+ },
+ "a44": {
+  "arm": "plain",
+  "profile": "P4",
+  "prompt_sha": "930e1a5c3dce",
+  "prompt_words": 487
+ },
+ "a75": {
+  "arm": "plain",
+  "profile": "P5",
+  "prompt_sha": "41314586447c",
+  "prompt_words": 487
+ },
+ "a77": {
+  "arm": "plain",
+  "profile": "P6",
+  "prompt_sha": "c80b28e59e53",
+  "prompt_words": 487
+ },
+ "a91": {
+  "arm": "scientist",
+  "profile": "S1",
+  "prompt_sha": "99410e787489",
+  "prompt_words": 626
+ },
+ "a52": {
+  "arm": "scientist",
+  "profile": "S2",
+  "prompt_sha": "85e90e4eb8b9",
+  "prompt_words": 620
+ },
+ "a78": {
+  "arm": "scientist",
+  "profile": "S3",
+  "prompt_sha": "cd285b2e1985",
+  "prompt_words": 618
+ },
+ "a27": {
+  "arm": "scientist",
+  "profile": "S4",
+  "prompt_sha": "00a380681a4c",
+  "prompt_words": 622
+ },
+ "a39": {
+  "arm": "scientist",
+  "profile": "S5",
+  "prompt_sha": "7644435d69b6",
+  "prompt_words": 618
+ },
+ "a18": {
+  "arm": "scientist",
+  "profile": "S6",
+  "prompt_sha": "ef7b14beb261",
+  "prompt_words": 612
+ },
+ "a80": {
+  "arm": "control",
+  "profile": "C1",
+  "prompt_sha": "c9fb9b77ea70",
+  "prompt_words": 546
+ },
+ "a43": {
+  "arm": "control",
+  "profile": "C2",
+  "prompt_sha": "b92891d1729b",
+  "prompt_words": 538
+ },
+ "a21": {
+  "arm": "control",
+  "profile": "C3",
+  "prompt_sha": "2b73496a1b8b",
+  "prompt_words": 536
+ },
+ "a46": {
+  "arm": "control",
+  "profile": "C4",
+  "prompt_sha": "371c445021fd",
+  "prompt_words": 537
+ },
+ "a15": {
+  "arm": "control",
+  "profile": "C5",
+  "prompt_sha": "6abb3a425a2c",
+  "prompt_words": 540
+ },
+ "a41": {
+  "arm": "control",
+  "profile": "C6",
+  "prompt_sha": "0b9bedb892e0",
+  "prompt_words": 540
+ }
+}

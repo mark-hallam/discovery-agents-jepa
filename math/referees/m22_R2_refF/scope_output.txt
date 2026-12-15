@@ -1,0 +1,4 @@
+cr weight_decay=0.0: |grad_A|=9.0e-16  ||E - claim(K)||_F=1.353e-15  ||E + lam*A A^T - claim(K)||_F=1.353e-15
+cr weight_decay=0.05: |grad_A|=2.8e-16  ||E - claim(K)||_F=4.911e-01  ||E + lam*A A^T - claim(K)||_F=2.312e-16
+mo weight_decay=0.0: |grad_A|=2.8e-16  ||E - claim(K)||_F=1.322e-16  ||E + lam*A A^T - claim(K)||_F=1.322e-16
+mo weight_decay=0.05: |grad_A|=2.8e-16  ||E - claim(K)||_F=7.215e-02  ||E + lam*A A^T - claim(K)||_F=1.443e-16

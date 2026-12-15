@@ -1,0 +1,38 @@
+ok   T1 closed form s=0.0  0.0
+ok   T1 closed form s=0.05  5.10939293483e-13
+ok   T1 closed form s=0.2  3.55765446976e-8
+ok   T1 closed form s=0.37  5.73756689966e-6
+ok   T1 closed form s=0.5  7.78274123345e-5
+ok   T1 closed form s=0.75  0.00369198690127
+ok   T1 closed form s=0.9  0.0282501407097
+ok   T1 closed form s=0.999  0.107867260294
+ok   T1 closed form s=1.0  0.109357376104
+ok   T2 F(0)=0
+ok   T2 F strictly increasing on grid of 2001 points
+ok   T2 F(1) value  0.109357376104
+ok   T3 S(u)=F(a<u,m>) d=1 rep=0 a=0.867  relerr=4.4e-17
+ok   T3 S(u)=F(a<u,m>) d=1 rep=1 a=0.870  relerr=1.2e-16
+ok   T3 S(u)=F(a<u,m>) d=2 rep=0 a=0.226  relerr=1.3e-12
+ok   T3 S(u)=F(a<u,m>) d=2 rep=1 a=0.435  relerr=2.2e-13
+ok   T3 S(u)=F(a<u,m>) d=3 rep=0 a=0.343  relerr=6.3e-10
+ok   T3 S(u)=F(a<u,m>) d=3 rep=1 a=0.244  relerr=9.4e-11
+ok   T3 S(u)=F(a<u,m>) d=6 rep=0 a=0.991  relerr=2.5e-10
+ok   T3 S(u)=F(a<u,m>) d=6 rep=1 a=0.679  relerr=8.3e-10
+ok   T4 accuracy formula d=2  mc=0.5921 th=0.5917 best_perturbed=0.5910
+ok   T4 accuracy formula d=3  mc=0.5999 th=0.5994 best_perturbed=0.5987
+ok   T4 accuracy formula d=6  mc=1.0000 th=1.0000 best_perturbed=1.0000
+ok   T5 G_1 strictly increasing (41 pts), G_d(0)=0  G_d(1)=0.10935738
+ok   T5 G_2 strictly increasing (41 pts), G_d(0)=0  G_d(1)=0.023897169
+ok   T5 G_3 strictly increasing (41 pts), G_d(0)=0  G_d(1)=0.0080496701
+ok   T5 G_8 strictly increasing (41 pts), G_d(0)=0  G_d(1)=0.0003125399
+ok   T5 G_64 strictly increasing (41 pts), G_d(0)=0  G_d(1)=8.4071785e-8
+ok   T5 ranking by whitened SIGReg == ranking by accuracy (lower loss <=> lower accuracy), 12 random pairs
+ok   T6 empirical whitened SIGReg (N=2500, 24 dirs) vs G_2(a)  emp=0.01806 pop=0.01812 a=0.979
+ok   T6 affine invariance of whitened SIGReg (same sample, 180 dirs)  0.018168 vs 0.018168
+     (raw, unwhitened SIGReg of the same two probe-equivalent encoders: 1.0441 vs 1.4635)
+ok   T7 d^4 G_d(1.0) / limit -> 1  [1.02142, 1.00237, 1.00024, 1.00002]
+ok   T7 d^4 G_d(0.6) / limit -> 1  [0.93365, 0.9932, 0.99932, 0.99993]
+ok   T7 F(s)/s^8 -> (35/3888)sqrt(2pi/3)
+ok   T8 Phi nondecreasing on [0,pi]
+ok   T8 tail comparison  1.720e-08 < 7.880e-03
+CHECK PASS

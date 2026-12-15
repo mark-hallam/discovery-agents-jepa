@@ -1,0 +1,40 @@
+== (a) closed form vs brute-force expectation of quadrature of the definition ==
+  worst abs error over discrete instances: 5.329070518200751e-15
+  Gaussian N=2 mu=0.0 s=1.0: MC 1.06093 +- 0.00134  formula 1.05943
+  Gaussian N=3 mu=0.7 s=0.5: MC 1.94802 +- 0.00150  formula 1.94946
+  Gaussian N=5 mu=-1.0 s=2.0: MC 3.66682 +- 0.00386  formula 3.66975
+== (b) N=1 ==
+  min T_1(Y)-T_1(0) over nonzero Y: 3.5647537894332044e-10
+  edge: z=0 a.s., z'=+-1, lam=1/2: loss=0.704462 vs lam*T_1(0)=0.204462 -> equality FAILS although z=0 a.s.
+== (c) search for T_N(Y) < T_N(0) - c_N Var(Y) ==
+  N=2: min normalised gap F/(sqrt(pi) Var min(1,Var)) = 0.376181 at atoms [ -0.445  402.5529   0.4451] p [0.5001 0.     0.4999]
+  N=3: min normalised gap F/(sqrt(pi) Var min(1,Var)) = 1.119577 at atoms [-17.7364  65.7327  -0.5593   0.6344] p [0.000e+00 1.000e-04 5.261e-01 4.738e-01]
+  N=4: min normalised gap F/(sqrt(pi) Var min(1,Var)) = 1.834380 at atoms [ -25.1675 -130.8087    0.6556  206.5096  262.1043   -0.6555] p [0.  0.  0.5 0.  0.  0.5]
+  N=10: min normalised gap F/(sqrt(pi) Var min(1,Var)) = 5.994555 at atoms [ 0.323   1.5643 15.6251 -0.9547] p [0.4861 0.1503 0.001  0.3626]
+  N=1000: min normalised gap F/(sqrt(pi) Var min(1,Var)) = 684.292558 at atoms [-1.8271  0.1827 -1.1942  1.5958 -1.0094 -1.509 ] p [0.0776 0.4967 0.0216 0.1845 0.2196 0.    ]
+  N=1000000: min normalised gap F/(sqrt(pi) Var min(1,Var)) = 684024.205988 at atoms [-2.6362  1.6322 -1.0753  0.1579  1.4839  0.2771] p [0.0325 0.0021 0.2897 0.4829 0.192  0.0009]
+  two-point grid N=2: min normalised gap 0.4154397714714553
+  Gaussian/uniform families: min normalised gap 0.4144674847032099
+  strict positivity at tiny / constant nonzero Y (60 digits): ok
+  sharpness (T_N(eps Y)-T_N(0))/eps^2 -> -c_N Var(Y):
+    N=1 discrete: eps=1e-10 value 1.51553666522 target 1.51553666522
+    N=2 discrete: eps=1e-10 value -1.25551168201 target -1.25551168201
+    N=5 discrete: eps=1e-10 value -9.5686567237 target -9.5686567237
+    N=2 Student-t3: eps=1e-1..1e-4 -> ['-1.5020701', '-2.1327115', '-2.1955892', '-2.2018304'] target -2.2025233
+    N=5 Student-t3: eps=1e-1..1e-4 -> ['-13.028942', '-16.403856', '-16.748016', '-16.782325'] target -16.786135
+== (d) affine LeJEPA ==
+  instances: 51 with M_N PSD, 127 with M_N not PSD, 62 borderline (inequality only)
+  inequality violations: 0; min relative slack -4.192e-16
+  PSD case: lowest L-L0 reached by optimiser: 6.114e-255 (claim: >= 0)
+  non-PSD case: instances where no descent direction was found: 0
+  most negative PSD-case value, float: 6.113651036441604e-255  40-digit (same W,b, rounded inputs): 6.11365e-255
+  edges:
+    lam=1, x constant (Sigma=0): min L-L0 on grid = 8.684970673883042e-05
+    at lam*=0.335092 (d=n=1,N=2): min L-L0 on grid = 7.657e-17
+    lam*+1e-6: L-L0 at w=0.0001 is -1.0965e-14 (claim <0 possible);  at lam* exactly: 7.6571e-17 (claim >=0)
+    lam*+1e-12: L-L0 at w=1.0e-7 is -1.0965e-26 (claim <0 possible);  at lam* exactly: 7.6571e-29 (claim >=0)
+
+TOTAL tests: 88480
+FAILS: 0
+(b) literal-iff edge (z=0 a.s., z'!=0, lam<1 => equality fails): True
+exit 0

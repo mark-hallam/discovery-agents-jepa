@@ -1,0 +1,33 @@
+sigreg_gauss_slope
+     : forall v w : R, 0 <= w -> w < v -> - (1 - / (2 * sqrt 2)) * (v - w) < st v - st w
+Axioms:
+ClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+sigreg_gauss_slope_weak
+     : forall v w : R, 0 <= w -> w <= v -> - (1 - / (2 * sqrt 2)) * (v - w) <= st v - st w
+Axioms:
+ClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+drop_direction_assembly
+     : forall a b d kappa mu r c2 Lp Lp' Sg Sg' : R,
+       0 < a ->
+       0 < b ->
+       0 < d ->
+       0 <= r ->
+       0 <= c2 ->
+       Lp - Lp' = r * mu * c2 ->
+       (- kappa * r * c2 / d <= Sg - Sg' ->
+        r * (a * mu - b * kappa / d) * c2 <= a * Lp + b * Sg - (a * Lp' + b * Sg')) /\
+       (- kappa * r * c2 / d < Sg - Sg' -> b * kappa / d <= a * mu -> a * Lp' + b * Sg' < a * Lp + b * Sg)
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+VERDICT: PASS (compiled; MAIN theorems: sigreg_gauss_slope sigreg_gauss_slope_weak drop_direction_assembly; only standard-library axioms)

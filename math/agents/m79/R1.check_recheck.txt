@@ -1,0 +1,2 @@
+tau = 1.620401349178, tau_trapezoid17 = 1.620337630310, worst gaps: A_pop 6.56e-12, A_quad 6.56e-12, B 4.05e-09
+CHECK PASS

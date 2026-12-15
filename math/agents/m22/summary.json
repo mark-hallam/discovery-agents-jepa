@@ -1,0 +1,43 @@
+{
+  "agent": "m22",
+  "results": [
+    {
+      "id": "R1",
+      "title": "Reverse water-filling over predictability modes: exact global minimisers, rank law and collapse threshold of linear JEPA with a coding-rate regulariser",
+      "claim_type": "theorem",
+      "statement_one_line": "For L(W) = tr(W D W^T) - (mu/2) log det(I + alpha W Sigma W^T) with generalised eigenvalues m_1 <= ... <= m_n of (D, Sigma): min L = sum_{j<=d} h(m_j); every minimiser has Cov(z) spectrum v_j = max(0, mu/(2 m_j) - 1/alpha) and row space spanned by the lowest-m generalised eigenvectors; W = 0 is the unique optimum iff mu*alpha <= 2 m_1; inf L = -infinity iff m_1 = 0; for exchangeable views m_j = 2(1 - rho_j), and with isotropic view noise the optimum is truncated PCA with an affine spectrum.",
+      "coq_main_theorems": ["wf_active_optimal", "wf_active_attained", "wf_collapse_optimal", "wf_collapse_strict", "wf_unbounded", "pairing_two", "pairing_three", "water_level_nonneg_iff"],
+      "coq_verdict": "PASS",
+      "coq_covers": "core",
+      "coq_gap": "Coq proves the scalar per-mode optimisation (water level, collapse case, unboundedness at m = 0) and the trace/rearrangement inequality for n = 2 and n = 3 only. The matrix reduction, the Ky Fan bound and Abel summation for general n, the equality analysis giving the row space, and parts (e), (f) are in the written proof only.",
+      "check_script_passes": true,
+      "closest_prior_art": "Linear SSL = CCA / generalised eigenproblems (Balestriero and LeCun 2022; Van Assel et al. 2505.12477); MCR2 / TCR water-filling optima and the global MCR2 landscape analysis (2406.01909); Ziyin et al. 2023 collapse thresholds for linear contrastive losses; Gaussian information bottleneck (Chechik et al. 2005). None states the minimisers, rank law and collapse threshold for the JEPA prediction loss plus coding rate; the technique is classical.",
+      "confidence_true": 0.95,
+      "confidence_new": 0.5
+    },
+    {
+      "id": "R2",
+      "title": "A virial identity for covariance-regularised JEPA: at every stationary point of any encoder with a free linear output layer, the prediction-error covariance is a fixed function of the embedding covariance",
+      "claim_type": "theorem",
+      "statement_one_line": "An encoder is stationary under output maps z -> (I+B)z iff E[(z-z')(z-z')^T] = (mu*alpha/2) K (I + alpha K)^{-1} (coding rate) or = 2 nu K (I - K) (moments-only), K = Cov(z); hence L_pred < mu d/2 (resp. <= nu d/2), the loss at any stationary point is a function of the spectrum of K only, K <= I for moments-only, and for exchangeable views each active embedding mode obeys kappa = mu/(4(1-r)) - 1/alpha with r > 1 - mu*alpha/4 (resp. kappa = 1 - (1-r)/nu).",
+      "coq_main_theorems": ["virial_cr_derive", "virial_cr_stationary_iff", "virial_cr_pred_bound", "virial_cr_water_level", "virial_cr_loss_value", "psi_derive", "virial_mo_derive", "virial_mo_stationary_iff", "virial_mo_variance_le_one", "virial_mo_level", "virial_mo_loss_value"],
+      "coq_verdict": "PASS",
+      "coq_covers": "core",
+      "coq_gap": "Coq proves the whole theorem for embedding dimension d = 1 (scalar e, k), including the derivative along output scaling and the level laws. The matrix calculus for general d, the simultaneous diagonalisation, the identity E = 2K - C - C^T under exchangeability and the remark linking parameter stationarity to output stationarity are in the written proof only.",
+      "check_script_passes": true,
+      "closest_prior_art": "Limits of SIGReg (NeurIPS 2026, loss is unsafe for model selection, by example, for SIGReg); Drive vs Decay (NeurIPS 2026) and Tian et al. 2021 (per-mode dynamics of linear JEPA/BYOL); MCR2/TCR water-filling. The identity is a short first-order condition (virial / scaling argument); I did not find it stated for JEPA with coding-rate or VICReg-style regularisers.",
+      "confidence_true": 0.95,
+      "confidence_new": 0.5
+    }
+  ],
+  "ideas_considered": 9,
+  "ideas_discarded": [
+    "Regulariser-independence of the subspace for an arbitrary spectral regulariser Phi (incl. population SIGReg on Gaussian data): true by the same trace inequality, but too close to the known 'linear SSL = CCA'; not written up as a separate result.",
+    "Free linear predictor (no stop-gradient) changes the per-mode cost from 2(1-rho) to 1-rho^2 and ranks by |rho|: derived for symmetric cross-covariance only, non-symmetric case unresolved, no time to prove and test carefully.",
+    "JEPA subspace is better than PCA for linear probes: false in general (average-case optimal subspace for isotropic latent targets is the reduced-rank-regression one, ranked by rho^2 times variance; tiny clean feature vs large noisy feature is a counterexample); the positive worst-case version is known (Kakade and Foster 2007; Van Assel et al. 2025).",
+    "Benign landscape (every local minimum of the linear coding-rate JEPA is global, other critical points strict saddles): believed true, could not prove within budget; left as conjecture, not claimed.",
+    "Finite-batch bias of the log det regulariser via Wishart expectations: no closed form with the identity shift; dropped.",
+    "Exact equivalence with the Gaussian information bottleneck: only an analogy (InfoMax with a quadratic cost), structure already known; dropped.",
+    "Tuning rule 'full rank needs mu*alpha > 4(1 - rho_d)' as a separate result: it is a corollary of R1, folded in."
+  ]
+}

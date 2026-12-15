@@ -1,0 +1,6 @@
+n=2 minimisers (sympy): [(-sqrt(2)/2, -sqrt(2)/2), (-sqrt(2)/2, sqrt(2)/2), (sqrt(2)/2, -sqrt(2)/2), (sqrt(2)/2, sqrt(2)/2)]
+FAIL C3 n=2 statement 'optimum is w=+-(1,1)/sqrt2' complete? 4 minimisers: includes +-(1,-1)/sqrt2 with p=-1/2
+tests 385 fails 1
+  ("C3 n=2 statement 'optimum is w=+-(1,1)/sqrt2' complete?", '4 minimisers: includes +-(1,-1)/sqrt2 with p=-1/2')
+
+[exited with code 0]

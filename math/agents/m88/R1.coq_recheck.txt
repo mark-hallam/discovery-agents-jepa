@@ -1,0 +1,109 @@
+coding_rate_mode_opt
+     : forall c mu alpha g : R, 0 < c -> 0 < mu -> 0 < alpha -> 0 <= g -> phi c mu alpha <= f c mu alpha g
+Axioms:
+ClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+Classical_Prop.classic : forall P : Prop, P \/ ~ P
+coding_rate_mode_inactive
+     : forall c mu alpha g : R,
+       0 < mu -> 0 < alpha -> mu * alpha / 2 <= c -> 0 <= g -> 0 <= f c mu alpha g /\ f c mu alpha 0 = 0
+Axioms:
+ClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+Classical_Prop.classic : forall P : Prop, P \/ ~ P
+coding_rate_mode_unique
+     : forall c mu alpha g : R,
+       0 < c ->
+       0 < mu ->
+       0 < alpha -> 0 <= g -> c < mu * alpha / 2 -> f c mu alpha g <= phi c mu alpha -> g = gstar c mu alpha
+Axioms:
+ClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+Classical_Prop.classic : forall P : Prop, P \/ ~ P
+moments_mode_opt
+     : forall c nu g : R,
+       0 < nu ->
+       0 <= c ->
+       0 <= g ->
+       (c < 2 * nu -> c - c * c / (4 * nu) <= c * g + nu * (g - 1) * (g - 1)) /\
+       (2 * nu <= c -> nu <= c * g + nu * (g - 1) * (g - 1)) /\
+       c * (1 - c / (2 * nu)) + nu * (1 - c / (2 * nu) - 1) * (1 - c / (2 * nu) - 1) = c - c * c / (4 * nu)
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+predictor_mode_cost
+     : forall g p rho : R,
+       0 <= g ->
+       g * (1 - rho * rho) <= g * (p * p - 2 * p * rho + 1) /\
+       g * (rho * rho - 2 * rho * rho + 1) = g * (1 - rho * rho)
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+predictor_cost_le_identity
+     : forall rho : R, 1 - rho * rho <= 2 * (1 - rho) /\ (1 - rho * rho = 2 * (1 - rho) -> rho = 1)
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+predictor_selects_abs
+     : forall rho1 rho2 : R,
+       0 <= rho1 ->
+       rho2 < 0 -> rho1 < - rho2 -> 2 * (1 - rho1) < 2 * (1 - rho2) /\ 1 - rho2 * rho2 < 1 - rho1 * rho1
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+rearrangement_two
+     : forall a1 a2 g1 g2 w : R,
+       a1 <= a2 ->
+       g2 <= g1 ->
+       0 <= w <= 1 -> a1 * g1 + a2 * g2 <= a1 * (w * g1 + (1 - w) * g2) + a2 * ((1 - w) * g1 + w * g2)
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+critical_coupling_rate
+     : forall rho alpha : R,
+       0 < alpha ->
+       rho * rho < 1 ->
+       let c := 1 - rho * rho in
+       let mu := 2 / alpha in
+       gstar c mu alpha = rho * rho / ((1 - rho * rho) * alpha) /\
+       / 2 * ln (1 + alpha * gstar c mu alpha) = - / 2 * ln (1 - rho * rho) /\
+       c * gstar c mu alpha = rho * rho / alpha
+Axioms:
+ClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+Classical_Prop.classic : forall P : Prop, P \/ ~ P
+example_three_way
+     : let r1 := 1 / 10 in
+       let r2 := 1 / 2 in
+       let r3 := - (9 / 10) in
+       (2 * (1 - r2) < 2 * (1 - r1) /\ 2 * (1 - r2) < 2 * (1 - r3) /\ 2 * (1 - r2) < 1 * 4 / 2) /\
+       (1 - r3 * r3 < 1 - r1 * r1 /\ 1 - r3 * r3 < 1 - r2 * r2 /\ 1 - r3 * r3 < 1 * 4 / 2) /\
+       gstar (2 * (1 - r2)) 1 4 = 1 / 4 /\ gstar (1 - r3 * r3) 1 4 = 100 / 38 - 1 / 4 /\ 1 < 4
+Axioms:
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop, (forall n : nat, {P n} + {~ P n}) -> {n : nat | ~ P n} + {forall n : nat, P n}
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x), (forall x : A, f x = g x) -> f = g
+VERDICT: PASS (compiled; MAIN theorems: coding_rate_mode_opt coding_rate_mode_inactive coding_rate_mode_unique moments_mode_opt predictor_mode_cost predictor_cost_le_identity predictor_selects_abs rearrangement_two critical_coupling_rate example_three_way; only standard-library axioms)

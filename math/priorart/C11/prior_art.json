@@ -1,0 +1,62 @@
+{"cluster": "C11",
+ "sub_claims": [
+  {"claim": "(A) For a shared whitened linear encoder (W W^T = I_d, Cov(x)=Cov(x')=I) and linear predictor P, L(W,P) = ||P - W K W^T||_F^2 + d - ||W K W^T||_F^2, so min_P L = d - ||W K W^T||_F^2 at P = W K W^T.",
+   "verdict": "KNOWN",
+   "nearest_sources": [
+    {"title": "The Content-Geometry Tradeoff in World Models: When JEPA Learns Latent Maps (arXiv 2611.35007)", "url": "https://arxiv.org/pdf/2611.35007", "opened": true, "what_it_states": "Theorem 2.1(1): linear encoder, no stop-gradient, optimal predictor A* = C_z^T Sigma_z^{-1}, encoder loss tr(W Sigma11 W^T) - tr(C_z^T Sigma_z^{-1} C_z); App. A.6 notes whitened case reduces to r - sum rho_i^2 (VAMP-2 link).", "difference": "none of substance; (A) is the special case Sigma_z = I, Sigma11 = I."},
+    {"title": "Understanding Self-Predictive Learning for Reinforcement Learning (Tang et al., ICML 2023, arXiv 2212.03319)", "url": "https://ar5iv.labs.arxiv.org/html/2212.03319", "opened": true, "what_it_states": "Linear shared encoder Phi, Phi^T Phi = I, optimal predictor P = Phi^T T Phi (Eq. 5); trace objective f(Phi) = ||Phi^T T Phi||_F^2 (Thm 6), maximised by top-|eigenvalue| principal subspace when T symmetric.", "difference": "Tang et al. use stop-gradient dynamics and do not write the loss identity explicitly; the quantity d - ||W K W^T||_F^2 is the same object."}
+   ],
+   "reason": "Routine least-squares elimination of the predictor; published in a more general form (2611.35007 Thm 2.1) and the same Frobenius objective appears in Tang et al. Folklore-level exercise."},
+  {"claim": "(B) For d = 1 the minimum over unit w and scalar p is 1 - rho(S)^2 with S = (K+K^T)/2; minimisers are unit eigenvectors of S with |eigenvalue| = rho(S), p = eigenvalue; the optimum sees only the symmetric (time-reversible) part of K.",
+   "verdict": "PARTLY_KNOWN",
+   "nearest_sources": [
+    {"title": "Extracting Common Time Trends from Concurrent Time Series: Maximum Autocorrelation Factors (arXiv 1502.01073)", "url": "https://ar5iv.labs.arxiv.org/html/1502.01073", "opened": true, "what_it_states": "MAF (Switzer and Green 1984): w = argmax Cor(w'Z_t, w'Z_{t+1}) (Eq. 2.1), solved as a generalised eigenproblem w'S_delta w / w'S w (Eq. 2.18).", "difference": "MAF maximises signed lag-1 autocorrelation; (B) is the same Rayleigh quotient with |q| (free p), recast as a JEPA loss. The quadratic form only sees the symmetric part of S_delta."},
+    {"title": "Understanding Self-Predictive Learning for RL (Tang et al. 2023)", "url": "https://arxiv.org/pdf/2212.03319", "opened": true, "what_it_states": "Thm 6: symmetric T, maximiser of ||Phi^T T Phi||_F^2 under orthonormality is top-|eigenvalue| subspace; Sec. 5: for non-symmetric T left and right singular vectors differ and one representation must interpolate; proposes separate left/right (bidirectional) representations (Thm 11, SVD).", "difference": "Tang et al. do not state the d = 1 optimum as the top-|eigenvalue| of the symmetric part for non-symmetric T."},
+    {"title": "TICA / VAMP literature (Wu and Noe, Variational approach for learning Markov processes, arXiv 1707.04659)", "url": "https://arxiv.org/pdf/1707.04659", "opened": false, "what_it_states": "Search result only: VAMP uses separate left/right singular functions for non-reversible dynamics; TICA symmetrises the lagged covariance.", "difference": "Same mechanism in a different community."}
+   ],
+   "reason": "One-line consequence of w^T K w = w^T S w plus the Rayleigh quotient; equivalent to MAF / TICA with a signed-to-absolute change. Folklore; the JEPA framing is the only addition."},
+  {"claim": "(C1) On the n-tap delay line (K = shift J), min over unit w and p equals sin^2(pi/(n+1)), with exactly four minimisers (+-h, cos(pi/(n+1))) and (+-h~, -cos(pi/(n+1))), h_i proportional to sin(i pi/(n+1)).",
+   "verdict": "PARTLY_KNOWN",
+   "nearest_sources": [
+    {"title": "On the numerical radius of the truncated adjoint shift (arXiv 1202.3963)", "url": "https://ar5iv.arxiv.org/html/1202.3963", "opened": true, "what_it_states": "Introduction, Eq. (1.1): Haagerup and de la Harpe (1992) proved W(S_n) is a disc with numerical radius cos(pi/(n+1)).", "difference": "C1 = 1 - w(J_n)^2 plus the path-graph eigenvectors; the JEPA reading is new framing only."},
+    {"title": "O. D. Anderson, On a paper by Davies, Pate and Frost concerning maximum autocorrelations for moving average processes (Aust. J. Statist. 1975)", "url": "https://portal.mardi4nfdi.de/wiki/Item:Q4091318", "opened": true, "what_it_states": "Catalog entry only (no statement visible). The cited Davies, Pate and Frost (Biometrika 1974) result, as I recall it but did not verify in an opened source, is that the maximal lag-1 autocorrelation of an MA(q) process is cos(pi/(q+2)).", "difference": "w^T x_t on the delay line is an MA(n-1) process and q = w^T J w is its lag-1 autocorrelation, so C1 is 1 - (that maximum)^2."}
+   ],
+   "reason": "Direct corollary of the numerical radius of the Jordan block (and of the classical MA(q) maximum-autocorrelation bound, not verified in text). Textbook exercise once (B) is written down."},
+  {"claim": "(C2)+(C3) Every optimal shared encoder puts weight (2/(n+1)) sin^2(pi/(n+1)) > 0 on the unpredictable future coordinate x'_n; encoders that erase it (w_n = 0) have minimum loss sin^2(pi/n), strictly worse by sin(pi/(n(n+1))) sin((2n+1)pi/(n(n+1))). Hence a shared-encoder whitened linear JEPA does not 'collapse the unpredictable'.",
+   "verdict": "NOT_FOUND",
+   "nearest_sources": [
+    {"title": "Understanding Self-Predictive Learning for RL (Tang et al. 2023), Section 5", "url": "https://arxiv.org/pdf/2212.03319", "opened": true, "what_it_states": "A single shared representation must interpolate between distinct left and right singular vectors of a non-symmetric transition matrix; shown with a three-state example (Fig. 5), motivates separate left/right representations.", "difference": "Phenomenon (shared encoder cannot follow non-symmetric structure) is known qualitatively; the explicit statement that the optimum keeps a pure-noise target coordinate and the exact erase penalty are not there."},
+    {"title": "Koopman Invariants as Drivers of Emergent Time-Series Clustering in JEPA (arXiv 2511.09783)", "url": "https://arxiv.org/html/2511.09783v2", "opened": true, "what_it_states": "Thm 3.4: idealised (shared) JEPA loss minimised by eigenvalue-1 Koopman eigenfunctions; loss split into mean prediction error and an irreducible stochasticity term.", "difference": "Suggests unpredictable directions are dropped; does not treat the context/target conflict or non-reversible dynamics."},
+    {"title": "The Content-Geometry Tradeoff in World Models (arXiv 2611.35007)", "url": "https://arxiv.org/pdf/2611.35007", "opened": true, "what_it_states": "Unconstrained encoder without stop-gradient penalises unexplained target variance, so unpredictable directions are removed (Thm 2.1).", "difference": "No whitening constraint; our claim is that under hard whitening this conclusion fails."},
+    {"title": "How JEPA Avoids Noisy Features (Littwin et al., arXiv 2407.03475)", "url": "https://arxiv.org/html/2407.03475v1", "opened": false, "what_it_states": "Search result only (known content per lab prior-art list): deep linear stop-gradient JEPA prioritises high-regression-coefficient features.", "difference": "Different setting (separate dynamics, stop-gradient, symmetric-view data)."},
+    {"title": "Bridging State and History Representations: Understanding Self-Predictive RL (Ni et al., arXiv 2401.08898)", "url": "https://www.arxiv.org/pdf/2401.08898", "opened": true, "what_it_states": "Thm 3: stop-gradient preserves Phi^T Phi in linear models; Prop. 3: online-target loss lacks the guarantee, extra gradient term in stochastic environments.", "difference": "No optimum characterisation for the shared online objective."}
+   ],
+   "reason": "The specific counterexample and closed forms were not found. Mathematically it is (B) plus the numerical radii of the n and n-1 Jordan blocks, so a specialist would call it an exercise; the value is the clean JEPA-relevant counterexample, consistent with the known TICA/VAMP and Tang et al. message that one shared map symmetrises non-reversible dynamics."},
+  {"claim": "(C4) With separate unit context and target encoders the delay-line loss is 0 (a = e_2, b = e_1, p = 1).",
+   "verdict": "KNOWN",
+   "nearest_sources": [
+    {"title": "Understanding Self-Predictive Learning for RL (Tang et al. 2023), Section 5", "url": "https://arxiv.org/pdf/2212.03319", "opened": true, "what_it_states": "Separate left/right representations recover top singular vector pairs (Thm 11) for non-symmetric transitions.", "difference": "C4 is a trivial instance (singular value 1 of J)."}
+   ],
+   "reason": "Trivial; the CCA/VAMP/SVD picture with separate maps is standard."}
+ ],
+ "queries_run": [
+  "Understanding self-predictive learning for reinforcement learning linear orthogonality predictor eigenvectors transition matrix non-symmetric",
+  "numerical radius nilpotent Jordan block cos(pi/(n+1)) Haagerup de la Harpe",
+  "maximum autocorrelation factors symmetrized lag covariance single projection slow feature analysis non-reversible bias TICA",
+  "Bootstrapped representations in reinforcement learning Le Lan non-symmetric transition self-predictive representation characterization",
+  "linear JEPA shared encoder time series prediction unpredictable noise retained symmetric part lagged covariance whitening theorem",
+  "maximum autocorrelation factors Switzer Green symmetrized lagged covariance generalized eigenproblem",
+  "self-predictive representation learning without stop-gradient online target orthogonal encoder optimal solution non-symmetric dynamics Khetarpal Ni",
+  "shared encoder latent prediction cannot discard unpredictable innovation noise ... slow feature analysis",
+  "Wu Noe variational approach for Markov processes VAMP non-reversible left right singular functions TICA symmetrization bias",
+  "sin^2(pi/(n+1)) / cos(pi/(n+1)) prediction loss single linear feature shift register lag-one autocorrelation",
+  "maximum first autocorrelation of moving average process MA(q) cos(pi/(q+2)) bound",
+  "Maximum autocorrelations for moving average processes Davies Pate Frost"
+ ],
+ "could_not_open": [
+  "Davies, Pate and Frost (Biometrika 1974) full text: only catalog entries of Anderson's follow-ups were reachable; the cos(pi/(q+2)) formula is from memory, unverified.",
+  "VAMP (arXiv 1707.04659) and Littwin et al. (2407.03475) not opened in this pass (search results only).",
+  "VJEPA (arXiv 2601.14354) not opened."
+ ],
+ "search_limits": "About 25 minutes. Did not open VJEPA/Var-JEPA, Le Lan et al. beyond one fetch (2306.10171, which has no shared-encoder analysis), Wiskott SFA papers, Box-Tiao canonical analysis, or Khetarpal et al. appendices in full. Did not search Google Scholar or books on MA autocorrelation bounds. Classical statistics leads (Epps-Pulley, BHEP) are irrelevant to this cluster and were skipped."
+}

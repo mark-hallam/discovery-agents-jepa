@@ -1,0 +1,103 @@
+A: S closed form, max abs err vs quadrature: 5.9165e-31 on 34 points
+A: R_N closed form (exact enumeration over batches), max abs err: 1.5777e-30
+A: Monte Carlo R_6 = 0.21104 +- 0.00302, claim 0.20755
+A: L_pred closed form ok
+FAIL: scan root count in (0,1) = 0 != 1; params (0.09085408493602871, 1.0, 1.0, 0.5)
+FAIL: scan root count in (0,1) = 0 != 1; params (0.09168003116271989, 1.0, 1.0, 0.5)
+FAIL: scan root count in (0,1) = 0 != 1; params (0.09177171119388261, 1.0, 1.0, 0.5)
+FAIL: scan root count in (0,1) = 0 != 1; params (0.19425250126455745, 1.0, 1.0, 0.6666666666666666)
+FAIL: scan root count in (0,1) = 0 != 1; params (0.19601843309423525, 1.0, 1.0, 0.6666666666666666)
+FAIL: scan root count in (0,1) = 0 != 1; params (0.19621445152732947, 1.0, 1.0, 0.6666666666666666)
+FAIL: scan root count in (0,1) = 0 != 1; params (0.19621464774197722, 1.0, 1.0, 0.6666666666666666)
+FAIL: scan root count in (0,1) = 0 != 1; params (0.24595170942882189, 1.0, 1.0, 0.75)
+FAIL: scan root count in (0,1) = 0 != 1; params (0.248187634059993, 1.0, 1.0, 0.75)
+FAIL: scan root count in (0,1) = 0 != 1; params (0.24843582169405298, 1.0, 1.0, 0.75)
+FAIL: scan root count in (0,1) = 0 != 1; params (0.2769712343273805, 1.0, 1.0, 0.8)
+FAIL: scan root count in (0,1) = 0 != 1; params (0.2794891546394476, 1.0, 1.0, 0.8)
+FAIL: scan root count in (0,1) = 0 != 1; params (0.27976864379408706, 1.0, 1.0, 0.8)
+FAIL: scan root count in (0,1) = 0 != 1; params (0.3390102841244978, 1.0, 1.0, 0.9)
+FAIL: scan root count in (0,1) = 0 != 1; params (0.34209219579835687, 1.0, 1.0, 0.9)
+FAIL: scan root count in (0,1) = 0 != 1; params (0.3424342879941552, 1.0, 1.0, 0.9)
+FAIL: scan root count in (0,1) = 0 != 1; params (0.3948454289419033, 1.0, 1.0, 0.99)
+FAIL: scan root count in (0,1) = 0 != 1; params (0.3984349328413751, 1.0, 1.0, 0.99)
+FAIL: scan root count in (0,1) = 0 != 1; params (0.39883336777421646, 1.0, 1.0, 0.99)
+FAIL: scan root count in (0,1) = 0 != 1; params (0.3988337666079831, 1.0, 1.0, 0.99)
+FAIL: scan root count in (0,1) = 0 != 1; params (0.40104871353111704, 1.0, 1.0, 0.999999)
+FAIL: scan root count in (0,1) = 0 != 1; params (0.40469461092685444, 1.0, 1.0, 0.999999)
+FAIL: scan root count in (0,1) = 0 != 1; params (0.4050993055377813, 1.0, 1.0, 0.999999)
+FAIL: scan root count in (0,1) = 0 != 1; params (0.401049333921615, 1.0, 1.0, 1.0)
+FAIL: scan root count in (0,1) = 0 != 1; params (0.40469523695726606, 1.0, 1.0, 1.0)
+FAIL: scan root count in (0,1) = 0 != 1; params (0.4050999321942233, 1.0, 1.0, 1.0)
+FAIL: rand root count in (0,1) = 0 != 1; params (28.348167705627024, 311.8160257850653, np.float64(1.0), np.float64(0.5))
+B: 310 parameter instances checked by 361x361 grid (step 0.05/0.025) + 7 Nelder-Mead starts each
+FAIL: at threshold, split d=0.00000001 not worse than collapse (kappa=0.5)
+FAIL: at threshold, split d=1.0e-12 not worse than collapse (kappa=0.5)
+FAIL: below threshold should be split with unique root
+FAIL: below threshold should be split with unique root
+FAIL: below threshold should be split with unique root
+FAIL: below threshold eps=1.0e-15: claimed min not better than collapse (kappa=0.5)
+FAIL: at threshold, split d=0.00000001 not worse than collapse (kappa=0.666666666666666666666666666667)
+FAIL: at threshold, split d=1.0e-12 not worse than collapse (kappa=0.666666666666666666666666666667)
+FAIL: below threshold should be split with unique root
+FAIL: below threshold should be split with unique root
+FAIL: below threshold should be split with unique root
+FAIL: below threshold eps=1.0e-15: claimed min not better than collapse (kappa=0.666666666666666666666666666667)
+FAIL: at threshold, split d=1.0e-12 not worse than collapse (kappa=0.9)
+FAIL: below threshold should be split with unique root
+FAIL: below threshold should be split with unique root
+FAIL: below threshold should be split with unique root
+FAIL: below threshold eps=1.0e-15: claimed min not better than collapse (kappa=0.9)
+FAIL: at threshold, split d=0.00000001 not worse than collapse (kappa=1.0)
+FAIL: at threshold, split d=1.0e-12 not worse than collapse (kappa=1.0)
+FAIL: below threshold should be split with unique root
+FAIL: below threshold should be split with unique root
+FAIL: below threshold should be split with unique root
+FAIL: below threshold eps=1.0e-15: claimed min not better than collapse (kappa=1.0)
+B: threshold behaviour checked at 40 digits
+B: far-field and per-dl slices ok
+C: closed form ok; (6/7)ln2 = 0.594126154766
+FAIL: D mismatch p=0.001 lam=0.00246244562775297692938364823342
+D: lam_c(1/2) = 0.5524249405
+
+TOTAL tests: 2005  failures: 51
+   scan root count in (0,1) = 0 != 1; params (0.09085408493602871, 1.0, 1.0, 0.5)
+   scan root count in (0,1) = 0 != 1; params (0.09168003116271989, 1.0, 1.0, 0.5)
+   scan root count in (0,1) = 0 != 1; params (0.09177171119388261, 1.0, 1.0, 0.5)
+   scan root count in (0,1) = 0 != 1; params (0.19425250126455745, 1.0, 1.0, 0.6666666666666666)
+   scan root count in (0,1) = 0 != 1; params (0.19601843309423525, 1.0, 1.0, 0.6666666666666666)
+   scan root count in (0,1) = 0 != 1; params (0.19621445152732947, 1.0, 1.0, 0.6666666666666666)
+   scan root count in (0,1) = 0 != 1; params (0.19621464774197722, 1.0, 1.0, 0.6666666666666666)
+   scan root count in (0,1) = 0 != 1; params (0.24595170942882189, 1.0, 1.0, 0.75)
+   scan root count in (0,1) = 0 != 1; params (0.248187634059993, 1.0, 1.0, 0.75)
+   scan root count in (0,1) = 0 != 1; params (0.24843582169405298, 1.0, 1.0, 0.75)
+   scan root count in (0,1) = 0 != 1; params (0.2769712343273805, 1.0, 1.0, 0.8)
+   scan root count in (0,1) = 0 != 1; params (0.2794891546394476, 1.0, 1.0, 0.8)
+   scan root count in (0,1) = 0 != 1; params (0.27976864379408706, 1.0, 1.0, 0.8)
+   scan root count in (0,1) = 0 != 1; params (0.3390102841244978, 1.0, 1.0, 0.9)
+   scan root count in (0,1) = 0 != 1; params (0.34209219579835687, 1.0, 1.0, 0.9)
+   scan root count in (0,1) = 0 != 1; params (0.3424342879941552, 1.0, 1.0, 0.9)
+   scan root count in (0,1) = 0 != 1; params (0.3948454289419033, 1.0, 1.0, 0.99)
+   scan root count in (0,1) = 0 != 1; params (0.3984349328413751, 1.0, 1.0, 0.99)
+   scan root count in (0,1) = 0 != 1; params (0.39883336777421646, 1.0, 1.0, 0.99)
+   scan root count in (0,1) = 0 != 1; params (0.3988337666079831, 1.0, 1.0, 0.99)
+   scan root count in (0,1) = 0 != 1; params (0.40104871353111704, 1.0, 1.0, 0.999999)
+   scan root count in (0,1) = 0 != 1; params (0.40469461092685444, 1.0, 1.0, 0.999999)
+   scan root count in (0,1) = 0 != 1; params (0.4050993055377813, 1.0, 1.0, 0.999999)
+   scan root count in (0,1) = 0 != 1; params (0.401049333921615, 1.0, 1.0, 1.0)
+   scan root count in (0,1) = 0 != 1; params (0.40469523695726606, 1.0, 1.0, 1.0)
+   scan root count in (0,1) = 0 != 1; params (0.4050999321942233, 1.0, 1.0, 1.0)
+   rand root count in (0,1) = 0 != 1; params (28.348167705627024, 311.8160257850653, np.float64(1.0), np.float64(0.5))
+   at threshold, split d=0.00000001 not worse than collapse (kappa=0.5)
+   at threshold, split d=1.0e-12 not worse than collapse (kappa=0.5)
+   below threshold should be split with unique root
+   below threshold should be split with unique root
+   below threshold should be split with unique root
+   below threshold eps=1.0e-15: claimed min not better than collapse (kappa=0.5)
+   at threshold, split d=0.00000001 not worse than collapse (kappa=0.666666666666666666666666666667)
+   at threshold, split d=1.0e-12 not worse than collapse (kappa=0.666666666666666666666666666667)
+   below threshold should be split with unique root
+   below threshold should be split with unique root
+   below threshold should be split with unique root
+   below threshold eps=1.0e-15: claimed min not better than collapse (kappa=0.666666666666666666666666666667)
+   at threshold, split d=1.0e-12 not worse than collapse (kappa=0.9)
+exit 0

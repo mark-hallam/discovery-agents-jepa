@@ -1,0 +1,23 @@
+{"result": "m03/R1", "referee": "refO",
+ "numeric_attack": {"tests_run": 400, "counterexample_found": false, "detail": "attack.py: 385 checks of (A),(B),(C1)-(C4) on random, orthogonal, antisymmetric, zero and +-rho-degenerate K, n up to 101, Monte Carlo with non-Gaussian laws, 50-digit identity check: all pass except one wording defect (n=2 optimum set omits +-(1,-1)/sqrt2, p=-1/2). attack_d2.py: 15 (n,d) cases with 2<=d<n<=7 show erasing e_n also strictly worse, supporting but not proving the Consequence for d>=2."},
+ "proof": {"verdict": "correct_with_minor_gaps", "first_error": "none in the proof; statement (C3) n=2 sentence lists only +-(1,1)/sqrt2 as optimum though +-(1,-1)/sqrt2 with p=-1/2 is also optimal (as C1 itself says)", "gaps": ["Consequence is stated without restricting d but step 13 proves it only for d=1", "n=2 optimum set in C3 incomplete (wording)"], "citations_relied_on_unverified": []},
+ "coq": {"what_coq_proves_plain": "For every n>=1 and real w: |sum_{i<n} w_i w_{i+1}| <= cos(pi/(n+1)) |w|^2; for |w|=1 and any p, 1-2p w^TJw+p^2 >= sin^2(pi/(n+1)) and this value is attained by a positive unit w; if w_n=0, |w|=1, n>=2 then 1-2p w^TJw+p^2 >= sin^2(pi/n); sin^2(pi/(n+1)) < sin^2(pi/n) for n>=2.", "covers": "core", "fidelity_issues": ["Loss is taken as the algebraic expression 1-2p w^TJw+p^2; the expectation evaluation (steps 1-3,5) is not formalised, as the file states", "(A), (B), minimiser uniqueness/count, C2, attainment in C3, product formula and C4 are not formalised, as stated in R1.md"]},
+ "parts": [
+  {"part": "(A) reduction L = ||P-WKW^T||^2 + d - ||WKW^T||^2, unique optimal P", "status": "written_proof_checked_by_referee"},
+  {"part": "(B) d=1 min = 1-rho(S)^2, minimisers = extreme eigenvectors of S", "status": "written_proof_checked_by_referee"},
+  {"part": "(C1) delay line min value sin^2(pi/(n+1))", "status": "machine_checked"},
+  {"part": "(C1) exactly four minimisers (+-h, cos theta), (+-h~, -cos theta)", "status": "written_proof_checked_by_referee"},
+  {"part": "(C2) w_n^2 = (2/(n+1)) sin^2(pi/(n+1)) > 0 at every minimiser", "status": "written_proof_checked_by_referee"},
+  {"part": "(C3) erasing min = sin^2(pi/n): lower bound and strict gap", "status": "machine_checked"},
+  {"part": "(C3) attainment of sin^2(pi/n) and product formula for the gap", "status": "written_proof_checked_by_referee"},
+  {"part": "(C3) n=2 example: optimum w=+-(1,1)/sqrt2, loss 3/4; erasing loss 1", "status": "written_proof_checked_by_referee"},
+  {"part": "(C4) separate encoders reach loss 0", "status": "written_proof_checked_by_referee"},
+  {"part": "Consequence for d=1", "status": "written_proof_checked_by_referee"},
+  {"part": "Consequence for 2<=d<n", "status": "unproven_or_conjecture"}],
+ "objections": [
+  {"claim": "n=2 sentence of C3 ('the optimum is w=+-(1,1)/sqrt2') omits the optimal pairs w=+-(1,-1)/sqrt2, p=-1/2", "test": "attack.py sympy block: 1-(w1 w2)^2 on the unit circle has minimum 3/4 at all four (+-1,+-1)/sqrt2; also w=(1,-1)/sqrt2, p=-1/2 gives loss 1-1/4=3/4", "outcome": "confirmed"},
+  {"claim": "Consequence is stated for shared-encoder linear JEPA generally but proven only for d=1 (step 13 cites C2, C3 which are d=1)", "test": "proof step 13; attack_d2.py finds no counterexample for 2<=d<n<=7 (erasing strictly worse in all 15 cases), so the claim is unproven, not false", "outcome": "confirmed"},
+  {"claim": "Step 4 might mishandle S with both +rho and -rho eigenvalues or S=0", "test": "attack.py B tests with K=diag(1,-1,0.3,..) and antisymmetric K", "outcome": "refuted"}],
+ "overall": "PASS_NARROWED",
+ "narrowed_statement": "(A), (B), (C1), (C2), (C3) value sin^2(pi/n) and gap formula, and (C4) exactly as stated; in the n=2 example the optimal pairs are (w,p) = (+-(1,1)/sqrt2, 1/2) and (+-(1,-1)/sqrt2, -1/2), each with loss 3/4, and every noise-erasing encoder has loss 1. Consequence certified for d=1: on D_n (n>=2) every optimal shared unit encoder under w^Tw=1 puts positive weight on the unpredictable coordinate, and every encoder with w_n=0 is strictly worse by sin^2(pi/n)-sin^2(pi/(n+1)).",
+ "one_line_reason": "All mathematics checks numerically and by hand and the Coq core is faithful; only the n=2 optimum list is incomplete and the Consequence is proven for d=1 only."}

@@ -1,0 +1,40 @@
+== T3: is s -> psi*(|eta|) a characteristic function, T >= 1, atom, complete monotonicity
+[ok  ] (-1)^n R^(n) >= 0, n<=6, k=1 d=2 
+[ok  ] R(0+) -> 1 k=1 d=2 R(1e-12)=0.9762076922
+[ok  ] Bochner PSD (40 random pts in R^1) d=2 min eig=4.361e-02
+[ok  ] (-1)^n R^(n) >= 0, n<=6, k=1 d=3 
+[ok  ] R(0+) -> 1 k=1 d=3 R(1e-12)=0.9750189799
+[ok  ] Bochner PSD (40 random pts in R^1) d=3 min eig=4.658e-02
+[ok  ] (-1)^n R^(n) >= 0, n<=6, k=2 d=3 
+[ok  ] R(0+) -> 1 k=2 d=3 R(1e-12)=0.9999996695
+[ok  ] Bochner PSD (40 random pts in R^2) d=3 min eig=1.259e-02
+[ok  ] (-1)^n R^(n) >= 0, n<=6, k=3 d=7 
+[ok  ] R(0+) -> 1 k=3 d=7 R(1e-12)=1.0
+[ok  ] Bochner PSD (40 random pts in R^3) d=7 min eig=2.051e-02
+Traceback (most recent call last):
+  File "./math/referees/m17_R1_refF/attack.py", line 186, in <module>
+    dn = mp.diff(o.R, x, n)
+  File "/usr/local/lib/python3.13/dist-packages/mpmath/calculus/differentiation.py", line 184, in diff
+    return f(ctx.convert(x))
+  File "./math/referees/m17_R1_refF/attack.py", line 68, in R
+    return self.ell(x) / self.ell(x / 2)
+                         ~~~~~~~~^^^^^^^
+  File "./math/referees/m17_R1_refF/attack.py", line 50, in ell
+    return mp.gamma(self.b) * mp.hyperu(self.b, mp.mpf(3 - self.k) / 2, x)
+                              ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/mpmath/functions/bessel.py", line 238, in hyperu
+    return ctx.hypercomb(h, [a,b], **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/mpmath/functions/hypergeometric.py", line 125, in hypercomb
+    v = ctx.fprod([ctx.hyper(a_s, b_s, z, **kwargs)] + \
+                   ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/mpmath/functions/hypergeometric.py", line 222, in hyper
+    if   q == 1: return ctx._hyp1f1(a_s, b_s, z, **kwargs)
+                        ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/mpmath/functions/hypergeometric.py", line 342, in _hyp1f1
+    v = ctx.hypsum(1, 1, (atype, btype), [a, b], z, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/mpmath/ctx_mp.py", line 708, in hypsum
+    raise ValueError(ctx._hypsum_msg % (prec, prec+extraprec))
+ValueError: hypsum() failed to converge to the requested 80 bits of accuracy
+using a working precision of 3595 bits. Try with a higher maxprec,
+maxterms, or set zeroprec.

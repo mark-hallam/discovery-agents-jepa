@@ -1,0 +1,92 @@
+== T1: ell = Gamma(b) U(b,(3-k)/2,x); probabilistic forms of psi*, D
+[ok  ] ell U-form k=1 d=2 x=0.03 
+[ok  ] ell U-form k=1 d=2 x=0.7 
+[ok  ] ell U-form k=1 d=2 x=5.0 
+[ok  ] prob form psi* k=1 d=2 s=0.2 0.844771609637 vs 0.844771609637
+[ok  ] prob form D    k=1 d=2 s=0.2 
+[ok  ] prob form psi* k=1 d=2 s=1.3 0.324431883321 vs 0.324431883321
+[ok  ] prob form D    k=1 d=2 s=1.3 
+[ok  ] ell U-form k=1 d=3 x=0.03 
+[ok  ] ell U-form k=1 d=3 x=0.7 
+[ok  ] ell U-form k=1 d=3 x=5.0 
+[ok  ] prob form psi* k=1 d=3 s=0.2 0.799254022173 vs 0.799254022173
+[ok  ] prob form D    k=1 d=3 s=0.2 
+[ok  ] prob form psi* k=1 d=3 s=1.3 0.264311896074 vs 0.264311896074
+[ok  ] prob form D    k=1 d=3 s=1.3 
+[ok  ] ell U-form k=2 d=3 x=0.03 
+[ok  ] ell U-form k=2 d=3 x=0.7 
+[ok  ] ell U-form k=2 d=3 x=5.0 
+[ok  ] prob form psi* k=2 d=3 s=0.2 0.92372590435 vs 0.92372590435
+[ok  ] prob form D    k=2 d=3 s=0.2 
+[ok  ] prob form psi* k=2 d=3 s=1.3 0.340866346599 vs 0.340866346599
+[ok  ] prob form D    k=2 d=3 s=1.3 
+[ok  ] ell U-form k=3 d=4 x=0.03 
+[ok  ] ell U-form k=3 d=4 x=0.7 
+[ok  ] ell U-form k=3 d=4 x=5.0 
+[ok  ] prob form psi* k=3 d=4 s=0.2 0.954709120437 vs 0.954709120437
+[ok  ] prob form D    k=3 d=4 s=0.2 
+[ok  ] prob form psi* k=3 d=4 s=1.3 0.353860355197 vs 0.353860355197
+[ok  ] prob form D    k=3 d=4 s=1.3 
+[ok  ] ell U-form k=1 d=10 x=0.03 
+[ok  ] ell U-form k=1 d=10 x=0.7 
+[ok  ] ell U-form k=1 d=10 x=5.0 
+[ok  ] prob form psi* k=1 d=10 s=0.2 0.678680274246 vs 0.678680274246
+[ok  ] prob form D    k=1 d=10 s=0.2 
+[ok  ] prob form psi* k=1 d=10 s=1.3 0.112789597199 vs 0.112789597199
+[ok  ] prob form D    k=1 d=10 s=1.3 
+[ok  ] ell U-form k=2 d=5 x=0.03 
+[ok  ] ell U-form k=2 d=5 x=0.7 
+[ok  ] ell U-form k=2 d=5 x=5.0 
+[ok  ] prob form psi* k=2 d=5 s=0.2 0.866334433342 vs 0.866334433342
+[ok  ] prob form D    k=2 d=5 s=0.2 
+[ok  ] prob form psi* k=2 d=5 s=1.3 0.244254173006 vs 0.244254173006
+[ok  ] prob form D    k=2 d=5 s=1.3 
+[ok  ] ell U-form k=3 d=7 x=0.03 
+[ok  ] ell U-form k=3 d=7 x=0.7 
+[ok  ] ell U-form k=3 d=7 x=5.0 
+[ok  ] prob form psi* k=3 d=7 s=0.2 0.90299059931 vs 0.90299059931
+[ok  ] prob form D    k=3 d=7 s=0.2 
+[ok  ] prob form psi* k=3 d=7 s=1.3 0.231981877586 vs 0.231981877586
+[ok  ] prob form D    k=3 d=7 s=1.3 
+[ok  ] ell U-form k=4 d=5 x=0.03 
+[ok  ] ell U-form k=4 d=5 x=0.7 
+[ok  ] ell U-form k=4 d=5 x=5.0 
+[ok  ] prob form psi* k=4 d=5 s=0.2 0.966504280547 vs 0.966504280547
+[ok  ] prob form D    k=4 d=5 s=0.2 
+[ok  ] prob form psi* k=4 d=5 s=1.3 0.364163076892 vs 0.364163076892
+[ok  ] prob form D    k=4 d=5 s=1.3 
+[ok  ] ell U-form k=4 d=9 x=0.03 
+[ok  ] ell U-form k=4 d=9 x=0.7 
+[ok  ] ell U-form k=4 d=9 x=5.0 
+[ok  ] prob form psi* k=4 d=9 s=0.2 0.922610760555 vs 0.922610760555
+[ok  ] prob form D    k=4 d=9 s=0.2 
+[ok  ] prob form psi* k=4 d=9 s=1.3 0.223687887468 vs 0.223687887468
+[ok  ] prob form D    k=4 d=9 s=1.3 
+== T2: Pythagoras identity (i), LHS computed from the raw definition
+[ok  ] S* in (0, S(delta_0)) k=1 d=2 S*=0.0775590053224101
+[ok  ] Pythagoras N(0,0.0P) k=1 d=2 lhs=0.40892308193649 rhs=0.4089230819365
+[ok  ] Pythagoras N(0,0.3P) k=1 d=2 lhs=0.2461354186395 rhs=0.24613541863951
+[ok  ] Pythagoras N(0,1.0P) k=1 d=2 lhs=0.12154176368712 rhs=0.12154176368712
+[ok  ] Pythagoras N(0,2.0P) k=1 d=2 lhs=0.099381173403724 rhs=0.099381173403729
+[ok  ] Pythagoras N(0,7.0P) k=1 d=2 lhs=0.23810914819263 rhs=0.23810914819264
+[ok  ] Pythagoras two-point rho=0.8 k=1 d=2 lhs=0.15320420251684 rhs=0.15320420251681
+[ok  ] Pythagoras point mass (complex cf) rho=0.8 k=1 d=2 lhs=0.67623066349615 rhs=0.67623066349614
+[ok  ] Pythagoras two-point rho=2.5 k=1 d=2 lhs=1.0247281247803 rhs=1.0247281247803
+[ok  ] Pythagoras point mass (complex cf) rho=2.5 k=1 d=2 lhs=2.0735984626458 rhs=2.0735984626458
+[ok  ] S* in (0, S(delta_0)) k=1 d=3 S*=0.0934022658181151
+[ok  ] Pythagoras N(0,0.0P) k=1 d=3 lhs=0.4089230819365 rhs=0.4089230819365
+[ok  ] Pythagoras N(0,0.3P) k=1 d=3 lhs=0.29177584538308 rhs=0.29177584538308
+[ok  ] Pythagoras N(0,1.0P) k=1 d=3 lhs=0.17769327851194 rhs=0.17769327851195
+[ok  ] Pythagoras N(0,3.0P) k=1 d=3 lhs=0.12728122431587 rhs=0.12728122431588
+[ok  ] Pythagoras N(0,7.0P) k=1 d=3 lhs=0.18412479059314 rhs=0.18412479059315
+[ok  ] Pythagoras two-point rho=0.8 k=1 d=3 lhs=0.21008050436647 rhs=0.21008050436645
+[ok  ] Pythagoras point mass (complex cf) rho=0.8 k=1 d=3 lhs=0.58924509507595 rhs=0.58924509507593
+[ok  ] Pythagoras two-point rho=2.5 k=1 d=3 lhs=0.69517472134049 rhs=0.69517472134047
+[ok  ] Pythagoras point mass (complex cf) rho=2.5 k=1 d=3 lhs=1.6343297734055 rhs=1.6343297734055
+[ok  ] S* in (0, S(delta_0)) k=2 d=3 S*=0.0364625313911254
+[ok  ] Pythagoras N(0,0.0P) k=2 d=3 lhs=0.4089230819365 rhs=0.4089230819365
+[ok  ] Pythagoras N(0,0.3P) k=2 d=3 lhs=0.19785984822581 rhs=0.19785984822582
+[ok  ] Pythagoras N(0,1.0P) k=2 d=3 lhs=0.054899447315668 rhs=0.054899447315668
+[ok  ] Pythagoras N(0,1.5P) k=2 d=3 lhs=0.041216556402146 rhs=0.041216556402147
+[ok  ] Pythagoras N(0,7.0P) k=2 d=3 lhs=0.27830593962173 rhs=0.27830593962173
+[ok  ] Pythagoras two-point rho=0.8 k=2 d=3 lhs=0.21008050436647 rhs=0.21008050436645

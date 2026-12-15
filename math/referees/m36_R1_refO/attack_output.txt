@@ -1,0 +1,28 @@
+== (B) per-direction closed form
+  max abs err 2.7575164374127326e-14
+== (C) probe accuracy
+  max(optimised - claimed) = 6.661338147750939e-16
+  MC acc 0.99035 claim 0.9902702964603123
+== (A) affine invariance
+== (B) sphere average vs G_d (MC over directions, exact S per direction)
+  d=2 a=0.8613: MC 0.00394746 +- 4e-05, G_d 0.00395206
+  d=3 a=0.9589: MC 0.00478717 +- 8e-05, G_d 0.0048062
+  d=6 a=0.9658: MC 0.000620093 +- 2e-05, G_d 0.000594641
+== (D) monotonicity of F on [0,1] and F(1)
+  F(1) = 0.109357376103794  stated closed form 0.109357376103794
+  min F'(s)/s^7 on grid: 0.10422246
+== (E) dimension law
+  Taylor coeffs of F at 0 (orders 0..10): ['0.0', '0.0', '0.0', '0.0', '0.0', '0.0', '0.0', '0.0', '0.0130278', '0.0', '0.0208445']
+  claimed limit const 1.367919038
+   a=0.3 d=10: d^4 G_d / a^8 = 0.547492524
+   a=0.3 d=100: d^4 G_d / a^8 = 1.231259641
+   a=0.3 d=1000: d^4 G_d / a^8 = 1.353379401
+   a=0.3 d=10000: d^4 G_d / a^8 = 1.366455849
+   a=0.3 d=100000: d^4 G_d / a^8 = 1.367772627
+   a=1.0 d=10: d^4 G_d / a^8 = 1.355226037
+   a=1.0 d=100: d^4 G_d / a^8 = 1.397223247
+   a=1.0 d=1000: d^4 G_d / a^8 = 1.371167734
+   a=1.0 d=10000: d^4 G_d / a^8 = 1.368246997
+   a=1.0 d=100000: d^4 G_d / a^8 = 1.367951865
+
+TESTS RUN: 273, FAILURES: 0

@@ -1,0 +1,7 @@
+closed form check 0.03215356334684981 0.032153563346849934
+s0 0.4089230819365037 kappa 1.6204013491782423
+min over discrete laws of (S-s0+kappa*Ey^2)/Ey^2 : -0.08468535673021425 (should be >=0, infimum 0 as scale->0)
+candidate failures (double precision): 206 types {'ratio': 206}
+failures surviving 60-digit re-evaluation: 0
+tests 634 failures 0
+Gaussian family min of (S-s0+kappa s)/s: 3.427169610556197e-06
